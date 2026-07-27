@@ -4,10 +4,8 @@
         <meta charset="utf-8"/>
         <title>The Weight of Atmosphere | Journal | MDKG Portfolio</title>
         <meta content="Maybe creative life is simply learning how to leave traces of feeling inside the things we make." name="description"/>
-        <meta content="The Weight of Atmosphere | Journal | MDKG" property="og:title"/>
+        <meta content="The Weight of Atmosphere | Journal | MDKG Portfolio" property="og:title"/>
         <meta content="Maybe creative life is simply learning how to leave traces of feeling inside the things we make." property="og:description"/>
-        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" property="og:image"/>
-        <meta content="summary_large_image" name="twitter:card"/>
         <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
         <!-- Canonical URL -->
@@ -59,149 +57,112 @@
         }
         </script>
 
-        <!-- Font Preconnect for Instant Loading -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        <link href="https://cdn.prod.website-files.com/6933c25a0996b0f96f5c2bc3/css/mdkg.webflow.shared.4d3ebba11.css" rel="stylesheet" type="text/css" crossorigin="anonymous"/>
-        <link rel="stylesheet" href="../css/style.css?v=1">
-        <link rel="stylesheet" href="../widget.css?v=1">
-        
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-        
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-57RMNL3S4P"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-57RMNL3S4P');
+        </script>
+
         <!-- Preload Hero Image for faster LCP -->
         <link rel="preload" as="image" href="../assets/images/project/torch/bts-5.webp" fetchpriority="high">
-        <link id="favicon" href="https://cdn.prod.website-files.com/6933c25a0996b0f96f5c2bc3/6939173702790dddc188071e_favicon.png" rel="shortcut icon" type="image/x-icon"/>
-        <link href="https://cdn.prod.website-files.com/6933c25a0996b0f96f5c2bc3/6939173b132ad27a1b8886b4_webclip.png" rel="apple-touch-icon"/>
-        
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                const footerPromise = fetch('../footer.html').then(response => response.text());
-                const preloader = document.getElementById('preloader');
-                
-                let currentProgress = 0;
-                const counter = document.getElementById('counter');
-                const bar = document.getElementById('bar');
-                
-                function updateCounter() {
-                    const jump = Math.floor(Math.random() * 45) + 25;
-                    currentProgress += jump;
-                    if (currentProgress > 100) currentProgress = 100;
 
-                    if(counter) counter.innerText = currentProgress.toString().padStart(2, '0') + "%";
-                    if(bar) bar.style.width = currentProgress + "%";
+        <link href="https://cdn.prod.website-files.com/6933c25a0996b0f96f5c2bc3/css/mdkg.webflow.shared.4d3ebba11.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="../css/style.css?v=1">
+        <link rel="stylesheet" href="../widget.css?v=1">
 
-                    if (currentProgress < 100) {
-                        setTimeout(updateCounter, Math.floor(Math.random() * 150) + 20);
-                    } else {
-                        const counterWrapper = document.querySelector('.counter-wrapper');
-                        if (counterWrapper) counterWrapper.classList.add('fade-out');
-                        footerPromise.then((footerData) => {
-                            const tempDiv = document.createElement('div');
-                            tempDiv.innerHTML = footerData;
-                            tempDiv.querySelectorAll('[data-w-id]').forEach(el => el.removeAttribute('data-w-id'));
-                            const footerContainer = document.getElementById('footer-container');
-                            if (footerContainer) footerContainer.innerHTML = tempDiv.innerHTML;
-                            requestAnimationFrame(() => {
-                                if (typeof window.initFooterGSAP === 'function') window.initFooterGSAP();
-                                if (window.ScrollTrigger) ScrollTrigger.refresh();
-                                setTimeout(finishLoading, 200);
-                            });
-                        }).catch(() => finishLoading());
-                    }
-                }
-                function finishLoading() {
-                    if(preloader) preloader.classList.add('finished');
-                    document.body.style.overflow = "auto";
-                    if (window.lenis) window.lenis.start();
-                    window.dispatchEvent(new CustomEvent('preloaderDone'));
-                }
-                document.body.classList.add('preloader-active');
-                setTimeout(updateCounter, 500);
-            });
-        </script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     </head>
     <body class="body-2">
-        <div id="preloader">
-            <div class="top-corners">
-                <div class="corner-text">LOADING</div>
-                <div class="corner-text">PLEASE WAIT</div>
-            </div>
-            <div class="counter-wrapper"><span id="counter">0%</span></div>
-            <div class="bottom-corners">
-                <div class="corner-text">SYSTEM CHECK</div>
-                <div class="corner-text">FETCHING ARTICLE</div>
-            </div>
-            <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
-        </div>
-        
-        <div class="body-wrapper">
+        <main class="body-wrapper">
+            <!-- Navbar Injection -->
             <div id="navbar-container"></div>
-            
-            <a href="../journal" class="back-to-journal" aria-label="Back to Journal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+
+            <!-- Back Button -->
+            <a href="../index.html#journal" class="back-to-journal" aria-label="Back to Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span class="back-text">Back</span>
             </a>
 
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <article class="article-container fade-in-section">
-                    <header class="article-header">
-                        <h1 class="article-title cs-anim-el" style="opacity:0;">The Weight of Atmosphere</h1>
-                        <div class="article-author-block cs-anim-el" style="opacity:0;">
-                            <img src="../assets/images/home/dimas1.webp" alt="Dimas Avatar" class="article-author-avatar">
-                            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
-                                <span class="article-author-name">M. Dimas K.G.</span>
-                                <span class="article-meta">May 15, 2025 • 3 Min Read</span>
+            <section class="section-margin fade-in-section">
+                <div class="w-layout-blockcontainer global-wrapper w-container">
+                    <div class="article-container">
+
+                        <header class="article-header cs-anim-el" style="opacity: 0;">
+                            <h1 class="article-title">The Weight of Atmosphere</h1>
+                            <div class="article-author-block">
+                                <img src="../assets/images/home/dimas-profile-2.webp" alt="M. Dimas K. G." class="article-author-avatar" width="32" height="32" onerror="this.style.display='none'">
+                                <span class="article-author-name">M. Dimas K. G.</span>
                             </div>
+                            <div class="article-meta">
+                                <span>May 15, 2025</span>
+                                <span>•</span>
+                                <span>3 Min Read</span>
+                            </div>
+                        </header>
+
+                        <!-- Hero Image -->
+                        <div class="article-hero-image cs-anim-el" style="opacity: 0; margin-bottom: 16px;">
+                            <img src="../assets/images/project/torch/bts-5.webp" alt="Cinematic Atmosphere" title="The Weight of Atmosphere - Torch x Gundam BTS" width="1600" height="900">
                         </div>
-                    </header>
-                    
-                    <figure class="article-hero-image cs-anim-el" style="opacity:0;">
-                        <img src="../assets/images/project/torch/bts-5.webp" alt="Cinematic Atmosphere" loading="lazy" decoding="async">
-                    </figure>
 
-                    <div class="article-content fade-in-section">
-                        <p class="lead-paragraph">I used to think editing was mostly about cutting clips together. Rhythm, transitions, pacing. The technical side of making things look polished enough to hold attention for a few seconds longer.</p>
-                        <p>But the longer I work, the more I realize I’m not really editing videos. I’m translating feelings into something visible.</p>
-                        <p>Sometimes the process starts with visuals. Sometimes with sound. Sometimes with a strange atmosphere I can’t even explain properly yet. A dim hallway. Mechanical noises from an old train station. The silence after rain. The blue glow of a monitor at 2AM. I collect these things without really meaning to, like fragments waiting for somewhere to belong.</p>
-                        <p>And eventually they appear again inside the work.</p>
-                        <p>I think that’s why I’m drawn to cinematic storytelling. Not because I want everything to feel dramatic, but because atmosphere says things words can’t. A frame can whisper tension. A color can carry memory. A pause between cuts can feel lonelier than dialogue ever could.</p>
-                        <p>Honestly, most of what I experience isn’t constant inspiration. It’s more like sensitivity. Paying attention long enough for ordinary things to reveal texture. The problem is, once you start noticing details everywhere, it becomes difficult to stop.</p>
-                        <p>You begin seeing stories inside lighting. Personality inside pacing. Emotion inside sound design. Even brands stop feeling like products. They start feeling like worlds with their own language and mood.</p>
-                        <p>I’m still figuring out how to use that. Still learning when to follow a feeling and when to let it go. Still making work that sometimes lands and sometimes doesn’t, and trying to understand the difference.</p>
-                        <p>That’s also why creative work can feel strangely personal. Because every project quietly absorbs parts of your inner life. Your references. Your obsessions. Your exhaustion. Your nostalgia. Even your silence.</p>
+                        <div class="article-content cs-anim-el" style="opacity: 0; margin-top: 60px;">
+                            <p class="lead-paragraph">I used to think editing was mostly about cutting clips together. Rhythm, transitions, pacing. The technical side of making things look polished enough to hold attention for a few seconds longer.</p>
 
-                        <blockquote>Maybe that’s why some works feel alive while others only look impressive. One is assembled. The other is felt.</blockquote>
+                            <p>But the longer I work, the more I realize I’m not really editing videos. I’m translating feelings into something visible.</p>
 
-                        <p>I don’t think audiences always consciously notice these things. Most people will never pause a video and say, “the atmosphere carried emotional restraint beautifully.” But they feel it anyway. Humans are strangely good at sensing intention.</p>
-                        <p>And maybe that’s enough.</p>
-                        <p>Maybe creative life is simply learning how to leave traces of feeling inside the things we make, hoping someone else recognizes them without needing them explained.<span class="end-mark">■</span></p>
+                            <p>Sometimes the process starts with visuals. Sometimes with sound. Sometimes with a strange atmosphere I can’t even explain properly yet. A dim hallway. Mechanical noises from an old train station. The silence after rain. The blue glow of a monitor at 2AM. I collect these things without really meaning to, like fragments waiting for somewhere to belong.</p>
+
+                            <p>And eventually they appear again inside the work.</p>
+
+                            <p>I think that’s why I’m drawn to cinematic storytelling. Not because I want everything to feel dramatic, but because atmosphere says things words can’t. A frame can whisper tension. A color can carry memory. A pause between cuts can feel lonelier than dialogue ever could.</p>
+
+                            <p>Honestly, most of what I experience isn’t constant inspiration. It’s more like sensitivity. Paying attention long enough for ordinary things to reveal texture. The problem is, once you start noticing details everywhere, it becomes difficult to stop.</p>
+
+                            <p>You begin seeing stories inside lighting. Personality inside pacing. Emotion inside sound design. Even brands stop feeling like products. They start feeling like worlds with their own language and mood.</p>
+
+                            <p>I’m still figuring out how to use that. Still learning when to follow a feeling and when to let it go. Still making work that sometimes lands and sometimes doesn’t, and trying to understand the difference.</p>
+
+                            <p>That’s also why creative work can feel strangely personal. Because every project quietly absorbs parts of your inner life. Your references. Your obsessions. Your exhaustion. Your nostalgia. Even your silence.</p>
+
+                            <blockquote>Maybe that’s why some works feel alive while others only look impressive. One is assembled. The other is felt.</blockquote>
+
+                            <p>I don’t think audiences always consciously notice these things. Most people will never pause a video and say, “the atmosphere carried emotional restraint beautifully.” But they feel it anyway. Humans are strangely good at sensing intention.</p>
+
+                            <p>And maybe that’s enough.</p>
+
+                            <p>Maybe creative life is simply learning how to leave traces of feeling inside the things we make, hoping someone else recognizes them without needing them explained.<span class="end-mark">◼</span></p>
+                        </div>
                     </div>
-                </article>
-            </div>
+                </div>
+            </section>
 
+            <!-- Footer Injection -->
             <div id="footer-container"></div>
-        </div>
+        </main>
 
-        <div id="mdkg-widget-container"></div>
+        <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js" type="text/javascript" crossorigin="anonymous"></script>
+        <script defer src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+        <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-        <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6933c25a0996b0f96f5c2bc3" type="text/javascript" crossorigin="anonymous"></script>
-        <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-        <script src="../script.js?v=7"></script>
-        <script src="../custom.js"></script>
-        <script src="../widget.js"></script>
-        
+        <script defer src="../script.js?v=11"></script>
+        <script defer src="../custom.js"></script>
+
         <script>
-            window.addEventListener('preloaderDone', () => {
-                if (typeof gsap !== 'undefined') {
-                    gsap.fromTo('.cs-anim-el', 
-                        { y: 30, opacity: 0, filter: 'blur(10px)', scale: 0.98 },
-                        { y: 0, opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.5, stagger: 0.2, ease: "power3.out", delay: 0.1 }
-                    );
-                }
+            // Auto trigger fade-in elements sequentially (matches portfolio UX)
+            document.addEventListener('DOMContentLoaded', () => {
+                const initAnim = () => {
+                    if (typeof gsap === 'undefined') { setTimeout(initAnim, 50); return; }
+                    gsap.fromTo('.cs-anim-el', { y: 30, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.15, ease: "power3.out", delay: 0.1 });
+                };
+                initAnim();
             });
         </script>
     </body>
-</html>>
+</html>
