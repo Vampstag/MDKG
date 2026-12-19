@@ -100,17 +100,23 @@ as code.
 
 ## Deployment
 The live site is on Hostinger. Hostinger does not run the build, so GitHub Actions does it
-(`.github/workflows/deploy.yml`) on every push to `main`, then uploads `dist/` over FTP.
-Only files that changed since the last deploy are uploaded.
+(`.github/workflows/deploy.yml`) on every push to `main`, then uploads `dist/` with `lftp`
+over FTPS. Media files are uploaded only when their size changed; html, js, css, json and
+other small text files are re-sent every time. Nothing on the server is deleted, so remove
+retired files by hand in the Hostinger File Manager.
+
+Hostinger's FTP certificate is issued for `*.hstgr.io`, which does not match the server's
+address, so the workflow verifies the certificate but skips the hostname check.
 
 One-time setup:
-1. In Hostinger hPanel, turn off Git auto-deployment for the site (Websites > Advanced > Git),
-   otherwise a push makes Hostinger overwrite the built site with the raw source.
+
+1. In Hostinger hPanel, turn off Git auto-deployment for the site (delete the Hostinger
+   webhook in GitHub > Settings > Webhooks), otherwise a push makes Hostinger overwrite the
+   built site with the raw source.
 2. In hPanel > Files > FTP Accounts, note the FTP host, username and password.
 3. In GitHub > Settings > Secrets and variables > Actions, add the secrets `FTP_SERVER`,
    `FTP_USERNAME` and `FTP_PASSWORD`. If the FTP account's root is not the folder above
-   `public_html/`, add a variable `FTP_SERVER_DIR` with the right path (ending in `/`).
-   If the server refuses FTPS, add a variable `FTP_PROTOCOL` = `ftp`.
+   `public_html/`, add a variable `FTP_SERVER_DIR` with the right path.
 4. Run the workflow once from the Actions tab (Build and deploy > Run workflow) to check.
 
 `vercel.json` is kept in sync for Vercel, which builds Astro by itself (turn on Git LFS in

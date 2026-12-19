@@ -1,10 +1,9 @@
 # Builds the Astro site on every push to main and uploads the result (dist/) to Hostinger
-# over FTP. Only files that changed since the last deploy are uploaded: the action keeps a
-# record of what it uploaded in .ftp-deploy-sync-state.json on the server.
+# over FTPS with lftp (see the upload step for what is re-sent).
 #
 # One-time setup (see README > Deployment):
 #   - Repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Hostinger hPanel > Files > FTP Accounts)
-#   - Optional repository variables: FTP_SERVER_DIR (default public_html/), FTP_PROTOCOL (default ftps)
+#   - Optional repository variable: FTP_SERVER_DIR (default public_html)
 #   - Turn off Hostinger's own Git auto-deployment, or it will overwrite the site with the source.
 name: Build and deploy
 
@@ -56,15 +55,31 @@ jobs:
       - run: npm run build
 
       - name: Upload to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        # lftp over explicit FTPS. (SamKirkland/FTP-Deploy-Action's client got
+        # its FTPS data connections reset by Hostinger.)
+        # Hostinger's FTP certificate is a valid CA-issued *.hstgr.io cert, but
+        # no hstgr.io name points at our server, so the chain is verified and
+        # only the hostname match is skipped (user decision, 2026-12-19).
+        # Pass 1 uploads media/binary files only when their size changed, so
+        # large videos are not re-sent on every build (build output has fresh
+        # timestamps). Pass 2 re-sends the small text files (html, js, css,
+        # json, ...), where a same-size edit is possible. Nothing on the server
+        # is deleted.
         env:
-          # The FTP client fails on FTPS data connections over TLS 1.3
-          # (Hostinger resets them), so cap TLS at 1.2. Still encrypted.
-          NODE_OPTIONS: --tls-max-v1.2
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html' }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          TEXT='--include-glob=*.html --include-glob=*.js --include-glob=*.mjs --include-glob=*.css --include-glob=*.json --include-glob=*.xml --include-glob=*.txt --include-glob=*.webmanifest --include-glob=*.svg --include-glob=.htaccess'
+          EXCL=$(echo "$TEXT" | sed 's/--include-glob/--exclude-glob/g')
+          lftp -c "
+            set ftp:ssl-force true; set ftp:ssl-protect-data true
+            set ssl:verify-certificate true; set ssl:check-hostname false
+            set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 5
+            set cmd:fail-exit true
+            open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\"
+            mirror -R --ignore-time --no-perms --parallel=4 $EXCL dist/ \"$FTP_SERVER_DIR\"
+            mirror -R --no-perms --parallel=4 $TEXT dist/ \"$FTP_SERVER_DIR\"
+          "
