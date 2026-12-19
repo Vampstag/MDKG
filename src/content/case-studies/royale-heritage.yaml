@@ -1,0 +1,30 @@
+# Royale Heritage
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+# No case study page yet: this entry is only a portfolio card.
+
+id: 16
+year: "2026"
+listed: true
+linked: false
+card:
+  title: Royale Heritage
+  category: Motion Design
+  industry: Beauty
+  roles:
+    - Motion Design
+  clientName: PT Royale Heritage Innv
+  description: A month of social motion across four brands, turning existing static designs into 40 animated pieces with a distinct motion language for each brand.
+  brandInfo: PT Royale Heritage Innv is a dynamic Indonesian beauty and lifestyle company managing a fast-growing brand portfolio that includes Pink Roulette (skincare), Noomi Matcha (matcha treatments), Gelluna (fragrances), and Kerys (hair care).
+  image: /assets/images/project/royale-heritage/card-gelluna.jpg
+  images:
+    - src: /assets/images/project/royale-heritage/card-gelluna.jpg
+      position: center 35%
+    - src: /assets/images/project/royale-heritage/card-noomi-matcha.jpg
+      position: center
+    - src: /assets/images/project/royale-heritage/card-kerys.jpg
+      position: center 0%
+    - src: /assets/images/project/royale-heritage/card-pink-roulette.jpg
+      position: center 30%
+  ongoing: true

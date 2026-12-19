@@ -1,0 +1,97 @@
+# Tsukamie Noodle Bar
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 5
+year: "2025"
+listed: true
+linked: true
+card:
+  title: Tsukamie Noodle Bar
+  category: Video Production · Photo Production · Post Production · Social Content
+  industry: F&B
+  roles:
+    - Video Production
+    - Photo Production
+    - Post Production
+    - Social Content
+  clientName: Tsukamie
+  description: Social media content and digital marketing that grew an F&B brand's reach by +10,896%.
+  brandInfo: Established in 2022, Tsukamie is a Halal-certified Asian fusion noodle bar in Bandung that positions itself as a lifestyle ecosystem rather than just an F&B brand.
+  image: /assets/images/project/tsukamie/tsukamie1.webp
+page:
+  accent: "#c0392b"
+  hero:
+    title: Tsukamie
+    tagline: Reframing a noodle bar's digital presence through cinematic, community-led storytelling.
+    meta:
+      - label: Industry
+        value:
+          - F&B
+      - label: Year
+        value:
+          - "2025"
+      - label: Role
+        value:
+          - Video Production
+          - Photo Production
+          - Post Production
+          - Social Content
+      - label: Timeframe
+        value:
+          - 3 Months
+    image:
+      src: /assets/images/project/tsukamie/tsukamie1.webp
+      alt: Tsukamie Noodle Bar
+  waitForHeroImage: true
+  sections:
+    # hidden: in the page source but commented out.
+    # Uncomment together with the #testimonial section further down, once there is a real quote to publish. Left in place so the pair stays visible as one task.
+    - id: overview
+      label: Overview
+    - id: showreel
+      label: Showreel
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: The Solution
+    - id: outputs
+      label: Outputs
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: testimonial
+      label: Testimonial
+      hidden: true
+    - id: key-takeaways
+      label: Takeaways
+    - id: credits
+      label: Credits
+  sectionsLabel: Case Study Navigation
+  next: torch-x-gundam
+  nextLabel: Next Case Study
+  seo:
+    title: Tsukamie Noodle Bar | Portfolio | MDKG Portfolio
+    description: "Case study: Reshaping Tsukamie Noodle Bar's digital presence through cinematic storytelling, relatable video content, and structured visual execution. Resulting in +10,896% impressions growth."
+    ogTitle: Tsukamie Noodle Bar | Portfolio
+    ogImage: /assets/images/project/tsukamie/tsukamie1.webp
+    preload:
+      - as: image
+        href: /assets/images/project/tsukamie/tsukamie1.webp
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Tsukamie Noodle Bar Visual Execution
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Tsukamie Noodle Bar
+      description: "Case study: Reshaping Tsukamie Noodle Bar's digital presence through cinematic storytelling, relatable video content, and structured visual execution. Resulting in +10,896% impressions growth."
+      image: https://hellodimas.my.id/assets/images/project/tsukamie/tsukamie1.webp
+      url: https://hellodimas.my.id/portfolio/2025/tsukamie
+      keywords: Tsukamie, Tsukamie Noodle Bar, F&B content, cinematic food video, social media video production, video case study

@@ -1,0 +1,88 @@
+# Asritektur
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 14
+year: "2026"
+listed: true
+linked: false
+card:
+  title: Asritektur
+  category: Art Direction · Content Strategy · Social Content
+  industry: Architecture
+  roles:
+    - Art Direction
+    - Content Strategy
+    - Social Content
+  clientName: Asritektur
+  description: Building a more premium voice for an architecture studio from its own design archive. Still in progress.
+  brandInfo: Indonesian architecture & interior design studio, offering flexible, remote-friendly design services nationwide.
+  image: /assets/images/project/asritektur/home-ibu-niluh.webp
+  imagePosition: center 100%
+  ongoing: true
+page:
+  accent: "#8B7355"
+  hero:
+    # One row of four: Industry | Year | Role | Timeframe (2x2 on mobile). No Client entry: the title already names the client.
+    # Full-bleed hero photo. Not delivered yet: shows its file name as a placeholder until hero.webp exists.
+    title: Asritektur
+    tagline: Turning a studio’s finished design work into a more elegant way of speaking.
+    meta:
+      - label: Industry
+        value:
+          - Architecture
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Art Direction
+          - Content Strategy
+          - Social Content
+      - label: Timeframe
+        value:
+          - Ongoing since September 2026
+    image:
+      src: /assets/images/project/asritektur/hero.webp
+      alt: A published Asritektur render
+      placeholderFile: hero.webp
+  sections:
+    - id: overview
+      label: Overview
+    - id: essence
+      label: Project Essence
+    - id: solution
+      label: Creative Approach
+    - id: outputs
+      label: Outputs
+    - id: key-takeaways
+      label: Key Insights
+    - id: credits
+      label: Credits
+  next: pink-roulette
+  nextTitle: Pink Roulette
+  seo:
+    title: Asritektur | Portfolio | MDKG Portfolio
+    description: "Asritektur case study: art direction, content strategy and social content for an Indonesian architecture and interior design studio. Work in progress."
+    ogTitle: Asritektur | Portfolio
+    ogImage: /assets/images/project/asritektur/home-ibu-niluh.webp
+    noindex: true
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Asritektur
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Asritektur
+      creator:
+        "@type": Organization
+        name: Asritektur
+      description: "Asritektur case study: art direction, content strategy and social content for an Indonesian architecture and interior design studio. Work in progress."
+      image: https://hellodimas.my.id/assets/images/project/asritektur/home-ibu-niluh.webp
+      url: https://hellodimas.my.id/portfolio/2026/asritektur
+      keywords: Asritektur, architecture studio, interior design, Instagram content, art direction, content strategy, social content, case study

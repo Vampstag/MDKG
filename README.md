@@ -36,14 +36,19 @@ Requires Node.js 22.23.4 or newer.
 │   │   ├── journal/            /journal and the articles
 │   │   └── portfolio/
 │   │       ├── index.astro     /portfolio (the grid)
-│   │       ├── 2025/, 2026/    /portfolio/<year>/<slug>, one file per case study
+│   │       ├── 2025/, 2026/    /portfolio/<year>/<slug>: each case study's own sections
 │   │       └── _template-case-study.astro   Starting point for a new case study (not built: "_" prefix)
-│   ├── layouts/BaseLayout.astro    <head>, stylesheets, analytics and scripts shared by every page
+│   ├── content/case-studies/   One YAML file per project: portfolio card, hero, SEO, section nav
+│   ├── content.config.ts       Schema for those files (the build fails on a missing or mistyped field)
+│   ├── layouts/
+│   │   ├── BaseLayout.astro        <head>, stylesheets, analytics and scripts shared by every page
+│   │   └── CaseStudyLayout.astro   Case study shell rendered from the project's YAML
+│   ├── lib/caseStudies.ts      Helpers for reading the collection (URLs, grid cards)
 │   ├── components/
 │   │   ├── Navbar.astro, Footer.astro   Rendered into every page at build time
 │   │   ├── SiteScripts.astro            Picks which scripts a page loads
 │   │   └── scripts/                     One tiny component per script bundle
-│   ├── scripts/                script.js (site), custom.js, widget.js, case-study.js, portfolio.js (grid data)
+│   ├── scripts/                script.js (site), custom.js, widget.js, case-study.js, portfolio.js (grid)
 │   │   └── vendor/             npm libraries, exposed on window for the site and inline scripts
 │   └── styles/                 style.css (site), widget.css (music widget), webflow.css (base styles)
 ├── public/                     Copied to the site as-is, served from "/"
@@ -89,13 +94,33 @@ the build, so it must pull the **built** site, not the source:
 
 `vercel.json` is kept in sync for Vercel, which builds Astro by itself.
 
-## Adding a case study
-1. Copy `src/pages/portfolio/_template-case-study.astro` to `src/pages/portfolio/<year>/<slug>.astro`
-   and replace the `[[...]]` placeholders, including `[[YEAR]]`.
-2. Add its card to `src/scripts/portfolio.js` (`year` and `link: "/portfolio/<year>/<slug>"`) and its URL to `public/sitemap.xml`.
+## Projects and case studies
+Every project is one file in `src/content/case-studies/<slug>.yaml`. It holds:
+
+- `card`: what the portfolio grid shows (title, badges, description, image). `listed` shows
+  the card, `linked` makes it open the case study.
+- `page` (only for projects with a case study): accent color, hero (title, tagline,
+  Industry/Year/Role/Timeframe, image), the sections listed in the sticky dot navigation,
+  the "Next Project" link, and SEO (title, description, share image, preloads, schema.org data).
+
+The case study's own sections (overview, approach, outputs, ...) are in
+`src/pages/portfolio/<year>/<slug>.astro`, wrapped in `CaseStudyLayout`, which renders
+everything above from the YAML. To change a title, badge, description or the hero, edit
+the YAML; the grid, the page and its search metadata all update together.
+
+### Adding a case study
+1. Copy `src/content/case-studies/_template.yaml` to `src/content/case-studies/<slug>.yaml`
+   and replace the `[[...]]` placeholders.
+2. Copy `src/pages/portfolio/_template-case-study.astro` to `src/pages/portfolio/<year>/<slug>.astro`,
+   set `slug="<slug>"`, and fill in its sections.
 3. Put its images and videos under `public/assets/images/project/<slug>/` and
    `public/assets/videos/project/<slug>/`, and reference them as `/assets/...`.
-4. Old flat URLs (`/portfolio/<slug>`) are 301-redirected to the year URLs in `public/.htaccess` and `vercel.json`. Keep those when renaming or moving a page again.
+4. Add its URL to `public/sitemap.xml`.
+
+A project with only a card (no page yet) just leaves out `page` and sets `linked: false`.
+
+### Redirects
+Old flat URLs (`/portfolio/<slug>`) are 301-redirected to the year URLs in `public/.htaccess` and `vercel.json`. Keep those when renaming or moving a page again.
 
 ---
 *Designed and developed to reflect cinematic pacing and thoughtful visual execution.*

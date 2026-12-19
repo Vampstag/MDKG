@@ -1,0 +1,84 @@
+# Torch Main Cantik
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 13
+year: "2026"
+listed: true
+linked: true
+card:
+  title: Torch Main Cantik
+  category: Post Production
+  industry: Fashion
+  roles:
+    - Post Production
+  clientName: Torch
+  description: Shaping the edit and visual tone of Torch's “Main Cantik” women's collection campaign.
+  brandInfo: Torch is a local Indonesian brand founded in Bandung, specializing in durable and stylish bags, apparel, and accessories designed for everyday use and travel.
+  image: /assets/images/project/torch-main-cantik/model-card-cover.webp
+page:
+  accent: "#C98A8A"
+  hero:
+    title: Torch
+    tagline: "#MainCantik, a celebration of women navigating everyday life with style and confidence."
+    meta:
+      - label: Industry
+        value:
+          - Fashion
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Post Production
+      - label: Timeframe
+        value:
+          - 1 Week
+    image:
+      src: /assets/images/project/torch-main-cantik/model-card-cover.webp
+      alt: Torch Main Cantik
+  waitForHeroImage: true
+  sections:
+    - id: overview
+      label: Overview
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: Creative Approach
+    - id: outputs
+      label: Outputs
+    - id: credits
+      label: Credits
+  next: torch-prestachill
+  seo:
+    title: Torch Main Cantik Campaign | Portfolio | MDKG Portfolio
+    description: Editing and color grading for Torch's Main Cantik campaign, the launch of its Women Collection, across two teasers and a launch film.
+    ogTitle: Torch Main Cantik Campaign | Portfolio
+    ogImage: /assets/images/project/torch-main-cantik/model-card-cover.webp
+    preload:
+      - as: image
+        href: /assets/images/project/torch-main-cantik/model-card-cover.webp
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Torch Main Cantik
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Torch
+        url: https://torch.id/
+        sameAs:
+          - https://torch.id/
+          - https://www.instagram.com/torch.id/
+      creator:
+        "@type": Organization
+        name: Torch
+        url: https://torch.id/
+      description: Editing and color grading for Torch's Main Cantik campaign, the launch of its Women Collection, across two teasers and a launch film.
+      image: https://hellodimas.my.id/assets/images/project/torch-main-cantik/model-card-cover.webp
+      url: https://hellodimas.my.id/portfolio/2026/torch-main-cantik
+      keywords: Torch, Torch Indonesia, Torch Main Cantik, Women Collection, video editing, color grading, video case study

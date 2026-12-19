@@ -1,0 +1,110 @@
+# Template for a new case study. Not built (file name starts with "_").
+#
+# 1. Copy this file to src/content/case-studies/<slug>.yaml and replace every [[...]].
+# 2. Copy src/pages/portfolio/_template-case-study.astro to
+#    src/pages/portfolio/<year>/<slug>.astro and set slug="<slug>" in it.
+# 3. Put images in public/assets/images/project/<slug>/ and videos in
+#    public/assets/videos/project/<slug>/.
+#
+# id: grid tie-break within a year, higher = added later (use the next free number).
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 0 # [[NEXT_FREE_ID]]
+year: "[[YEAR]]"
+listed: true
+linked: true
+card:
+  title: "[[PROJECT_NAME: e.g. Torch x Gundam]]"
+  category: "[[ROLES joined with · e.g. Video Production · Post Production]]"
+  industry: "[[INDUSTRY: e.g. Fashion]]"
+  roles:
+    - "[[ROLE]]"
+  clientName: "[[CLIENT_BRAND_NAME]]"
+  description: "[[CARD_DESCRIPTION: one sentence on the work]]"
+  brandInfo: "[[BRAND_INFO: one or two sentences about the client]]"
+  image: /assets/images/project/[[SLUG]]/[[CARD_IMAGE_FILENAME]]
+  # imagePosition: center 30%   # optional: crop of the card image
+  # ongoing: true               # optional: shows a lock and sorts the card last
+page:
+  accent: "[[ACCENT_HEX: a hex color pulled from the brand, e.g. #007291]]"
+  hero:
+    title: "[[BRAND: the brand or client name only, e.g. Torch]]"
+    tagline: "[[TAGLINE: one sentence naming the campaign, e.g. #MainCantik, the campaign for Torch's Women Collection.]]"
+    meta:
+      - label: Industry
+        value:
+          - "[[INDUSTRY: same as the portfolio card badge]]"
+      - label: Year
+        value:
+          - "[[YEAR]]"
+      - label: Role
+        value: # one line per role, same as the card badges
+          - "[[ROLE]]"
+      - label: Timeframe
+        value:
+          - "[[TIMEFRAME: e.g. 3 Weeks]]"
+    image:
+      src: /assets/images/project/[[SLUG]]/[[HERO_IMAGE_FILENAME]]
+      alt: "[[PROJECT_NAME: as on the portfolio card, e.g. Torch × Gundam]]"
+  # The preloader waits for the hero image before revealing the page.
+  waitForHeroImage: true
+  # One entry per <section id="..."> on the page, in order. Delete the ones you don't use,
+  # or set hidden: true to keep an entry out of the navigation for now.
+  sections:
+    - id: overview
+      label: Overview
+    - id: showreel
+      label: Showreel
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: The Approach
+    - id: outputs
+      label: Selected Outputs
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: testimonial
+      label: Testimonial
+    - id: key-takeaways
+      label: Insights
+    - id: credits
+      label: Credits
+  # Slug of the case study the "Next Project" link points to.
+  next: "[[NEXT_PROJECT_SLUG]]"
+  seo:
+    title: "[[PROJECT_NAME]] | Video Case Study by M. Dimas K. G."
+    description: "[[META_DESCRIPTION: one or two sentences: what it was, your scope, the standout public metric if you have one]]"
+    ogTitle: "[[PROJECT_NAME]] | Video Case Study by M. Dimas K. G."
+    ogImage: /assets/images/open-graphimage.png
+    # noindex: true   # keep an unfinished case study out of search results
+    preload:
+      - as: image
+        href: /assets/images/project/[[SLUG]]/[[HERO_IMAGE_FILENAME]]
+      - as: video
+        href: /assets/videos/project/[[SLUG]]/[[SHOWREEL_FILENAME]]
+        type: video/mp4
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: "[[PROJECT_NAME]]"
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: "[[CLIENT_BRAND_NAME]]"
+        url: "[[CLIENT_BRAND_URL]]"
+        sameAs:
+          - "[[CLIENT_BRAND_URL]]"
+          - "[[CLIENT_BRAND_INSTAGRAM_URL]]"
+      creator:
+        "@type": Organization
+        name: "[[CLIENT_BRAND_NAME]]"
+        url: "[[CLIENT_BRAND_URL]]"
+      description: "[[META_DESCRIPTION]]"
+      image: https://hellodimas.my.id/assets/images/project/[[SLUG]]/[[HERO_IMAGE_FILENAME]]
+      url: https://hellodimas.my.id/portfolio/[[YEAR]]/[[SLUG]]
+      keywords: "[[CLIENT_BRAND_NAME]], [[INDUSTRY: e.g. hospitality, F&B, hotel, event]], video production, video case study"

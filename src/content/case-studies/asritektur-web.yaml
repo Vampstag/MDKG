@@ -1,0 +1,83 @@
+# Asritektur Website
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 15
+year: "2026"
+listed: true
+linked: false
+card:
+  title: Asritektur Website
+  category: Art Direction · Web Design
+  industry: Architecture
+  roles:
+    - Art Direction
+    - Web Design
+  clientName: Asritektur
+  description: Rebuilding the website’s direction, structure, and user experience to better communicate Asritektur’s services, showcase its projects, and support ongoing brand growth.
+  brandInfo: Indonesian architecture & interior design studio, offering flexible, remote-friendly design services nationwide.
+  image: /assets/images/project/asritektur/web/cover-web-asritektur.png
+  ongoing: true
+page:
+  accent: "#8B7355"
+  hero:
+    # One row of four: Industry | Year | Role | Timeframe (2x2 on mobile). No Client entry: the title already names the client.
+    title: Asritektur
+    tagline: Rebuilding the website’s direction, structure and experience around what the studio actually does.
+    meta:
+      - label: Industry
+        value:
+          - Architecture
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Art Direction
+          - Web Design
+      - label: Timeframe
+        value:
+          - "{{Ongoing since MONTH 2026}}"
+    image:
+      src: /assets/images/project/asritektur/web/hero-web.webp
+      alt: The new Asritektur website shown on a laptop
+      placeholderFile: hero-web.webp
+  sections:
+    - id: overview
+      label: Overview
+    - id: essence
+      label: Project Essence
+    - id: solution
+      label: Creative Approach
+    - id: outputs
+      label: Outputs
+    - id: key-takeaways
+      label: Key Insights
+    - id: credits
+      label: Credits
+  next: asritektur
+  seo:
+    title: Asritektur Website | Portfolio | MDKG Portfolio
+    description: "Asritektur Website case study: art direction and web design for an Indonesian architecture and interior design studio. Work in progress."
+    ogTitle: Asritektur Website | Portfolio
+    ogImage: /assets/images/project/asritektur/web/cover-web-asritektur.png
+    noindex: true
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Asritektur Website
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Asritektur
+      creator:
+        "@type": Organization
+        name: Asritektur
+      description: "Asritektur Website case study: art direction and web design for an Indonesian architecture and interior design studio. Work in progress."
+      image: https://hellodimas.my.id/assets/images/project/asritektur/web/cover-web-asritektur.png
+      url: https://hellodimas.my.id/portfolio/2026/asritektur-web
+      keywords: Asritektur, architecture studio, website redesign, web design, art direction, UX, case study

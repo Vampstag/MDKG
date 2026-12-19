@@ -1,0 +1,86 @@
+# Studio Berka Website
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 6
+year: "2026"
+listed: true
+linked: false
+card:
+  title: Studio Berka Website
+  category: Web Design
+  industry: Architecture
+  roles:
+    - Web Design
+  clientName: Studio Berka
+  description: Web design and UX strategy for an architecture studio. Built to earn trust and make pricing feel transparent.
+  brandInfo: Studio Berka is an architecture and interior design studio based in Bandung, handling everything from planning and construction to custom furniture.
+  image: /assets/images/project/berka/cover-web-berka.webp
+  ongoing: true
+page:
+  accent: "#1a5fb4"
+  hero:
+    title: Studio Berka
+    tagline: Redesigning Studio Berka's digital presence around its work, ideas, and creative practice.
+    meta:
+      - label: Industry
+        value:
+          - Creative Agency
+      - label: Year
+        value:
+          - "2025"
+      - label: Role
+        value:
+          - Web Design
+    image:
+      src: /assets/images/project/berka/cover-web-berka.webp
+      alt: Studio Berka
+  waitForHeroImage: true
+  sections:
+    # hidden: in the page source but commented out.
+    # Uncomment together with the #outputs section further down, once this project's deliverables are exported. Left in place so the pair stays visible as one task.
+    - id: overview
+      label: Overview
+    - id: showreel
+      label: Showreel
+    - id: essence
+      label: Project Essence
+    - id: solution
+      label: The Solution
+    - id: outputs
+      label: Selected Outputs
+      hidden: true
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: testimonial
+      label: Testimonial
+    - id: key-takeaways
+      label: Takeaways
+    - id: credits
+      label: Credits
+  next: tsukamie
+  seo:
+    title: Studio Berka | Web Case Study by M. Dimas K. G.
+    description: "Case study: Immersive digital web experience and front-end development for Studio Berka by M. Dimas K.G. Featuring intuitive UI/UX, smooth GSAP animations, and perfect 100 Lighthouse performance scores."
+    ogTitle: Studio Berka | Web Case Study by M. Dimas K. G.
+    ogImage: /assets/images/open-graphimage.png
+    noindex: true
+    breadcrumbName: Studio Berka
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Studio Berka
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Studio Berka
+      description: "Case study: Immersive digital web experience and front-end development for Studio Berka by M. Dimas K.G. Featuring intuitive UI/UX, smooth GSAP animations, and perfect 100 Lighthouse performance scores."
+      image: https://hellodimas.my.id/assets/images/project/berka/cover-web-berka.webp
+      url: https://hellodimas.my.id/portfolio/2026/studio-berka
+      keywords: Studio Berka, web design, front-end development, GSAP animation, UI/UX, web case study

@@ -1,80 +1,13 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Navbar from '../../../components/Navbar.astro';
-import Footer from '../../../components/Footer.astro';
+import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
+// Title, SEO, hero, sticky nav and "next project" come from
+// src/content/case-studies/asritektur-web.yaml. This file holds the page's own sections.
 ---
-<BaseLayout
-    bodyAttrs={{"class":"body-2","style":"--page-accent: #8B7355;"}}
+<CaseStudyLayout
+    slug="asritektur-web"
     styles={["widget"]}
     scripts={["draggable","custom","widget","caseStudy"]}
 >
-    <Fragment slot="head-meta">
-        <title>Asritektur Website | Portfolio | MDKG Portfolio</title>
-        <meta name="robots" content="noindex, nofollow">
-        <meta content="Asritektur Website case study: art direction and web design for an Indonesian architecture and interior design studio. Work in progress." name="description">
-        <meta content="Asritektur Website | Portfolio" property="og:title">
-        <meta content="Asritektur Website case study: art direction and web design for an Indonesian architecture and interior design studio. Work in progress." property="og:description">
-        <meta content="https://hellodimas.my.id/assets/images/project/asritektur/web/cover-web-asritektur.png" property="og:image">
-        <meta content="Asritektur Website | Portfolio" property="twitter:title">
-        <meta content="Asritektur Website case study: art direction and web design for an Indonesian architecture and interior design studio. Work in progress." property="twitter:description">
-        <meta content="https://hellodimas.my.id/assets/images/project/asritektur/web/cover-web-asritektur.png" name="twitter:image">
-        <meta property="og:url" content="https://hellodimas.my.id/portfolio/2026/asritektur-web">
-        <meta property="og:site_name" content="MDKG Portfolio">
-        <meta property="og:locale" content="en_US">
-        <meta property="og:type" content="website">
-        <meta content="summary_large_image" name="twitter:card">
-                <meta content="Webflow" name="generator">
-
-        <link rel="canonical" href="https://hellodimas.my.id/portfolio/2026/asritektur-web">
-
-                        <script is:inline type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          "name": "Asritektur Website",
-          "author": {
-            "@type": "Person",
-            "name": "M. Dimas K. G.",
-            "url": "https://hellodimas.my.id"
-          },
-          "about": {
-            "@type": "Organization",
-            "name": "Asritektur"
-          },
-          "creator": {
-            "@type": "Organization",
-            "name": "Asritektur"
-          },
-          "description": "Asritektur Website case study: art direction and web design for an Indonesian architecture and interior design studio. Work in progress.",
-          "image": "https://hellodimas.my.id/assets/images/project/asritektur/web/cover-web-asritektur.png",
-          "url": "https://hellodimas.my.id/portfolio/2026/asritektur-web",
-          "keywords": "Asritektur, architecture studio, website redesign, web design, art direction, UX, case study"
-        }
-        </script>
-        <script is:inline type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://hellodimas.my.id"
-          },{
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Portfolio",
-            "item": "https://hellodimas.my.id/portfolio"
-          },{
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Asritektur Website",
-            "item": "https://hellodimas.my.id/portfolio/2026/asritektur-web"
-          }]
-        }
-        </script>
-    </Fragment>
-
     <Fragment slot="head">
         <style is:inline>
             /* ---------- Missing-media placeholder ----------
@@ -200,329 +133,238 @@ import Footer from '../../../components/Footer.astro';
         </style>
     </Fragment>
 
-    <div id="preloader">
-        <div class="top-corners">
-            <div class="corner-text">LOADING</div>
-            <div class="corner-text">PLEASE WAIT</div>
-        </div>
-        <div class="counter-wrapper"><span id="counter">0%</span></div>
-        <div class="bottom-corners">
-            <div class="corner-text">SYSTEM CHECK</div>
-            <div class="corner-text">FETCHING CASE STUDY</div>
-        </div>
-        <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
-    </div>
-
-    <!-- Sticky Dot Navigation -->
-    <nav class="cs-sticky-nav" aria-label="Portfolio Navigation">
-        <a href="#overview" class="cs-nav-item"><span class="cs-nav-label">Overview</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#essence" class="cs-nav-item"><span class="cs-nav-label">Project Essence</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#solution" class="cs-nav-item"><span class="cs-nav-label">Creative Approach</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#outputs" class="cs-nav-item"><span class="cs-nav-label">Outputs</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#key-takeaways" class="cs-nav-item"><span class="cs-nav-label">Key Insights</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#credits" class="cs-nav-item"><span class="cs-nav-label">Credits</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-    </nav>
-
-    <main class="body-wrapper">
-        <!-- MEDIA FILES this page expects (until they exist each slot shows its file name)
-             assets/images/project/asritektur/web/
-               hero-web.webp          landscape 16:9; full-bleed under the hero (the new home page on a laptop, or the cover)
-               before.webp            16:10 crop of the previous site's home page (only if the studio is fine with showing it)
-               after.webp             16:10 crop of the new home page, same viewport as before.webp
-               home-desktop.webp      16:10 full-page or above-the-fold shot of the new home page
-               projects-desktop.webp  16:10 the projects page (grid + a project detail if it fits)
-               services-desktop.webp  16:10 the services and pricing page
-               mobile-1.webp, mobile-2.webp   9:19 phone screens (e.g. home and a project page) -->
-        <div id="navbar-container"><Navbar /></div>
-
-        <!-- 1. Hero -->
-        <section id="top" class="ed-hero section-margin">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding ed-hero-inner">
-                    <h1 class="ed-hero-title cs-anim-el" style="opacity: 0;">Asritektur</h1>
-                    <div class="ed-hero-band">
-                        <div class="ed-hero-lead">
-                            <p class="ed-hero-tagline cs-anim-el" style="opacity: 0;">Rebuilding the website’s direction, structure and experience around what the studio actually does.</p>
-                            <button class="cs-share-btn cs-anim-el" style="opacity: 0;" aria-label="Share this project">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                Share Project
-                            </button>
-                        </div>
-                        <!-- One row of four: Industry | Year | Role | Timeframe (2x2 on mobile).
-                             No Client entry: the title already names the client. -->
-                        <dl class="ed-hero-meta cs-anim-el" style="opacity: 0;">
-                            <div><dt>Industry</dt><dd>Architecture</dd></div>
-                            <div><dt>Year</dt><dd>2026</dd></div>
-                            <div><dt>Role</dt><dd>Art Direction<br>Web Design</dd></div>
-                            <div><dt>Timeframe</dt><dd>&#123;&#123;Ongoing since MONTH 2026&#125;&#125;</dd></div>
-                        </dl>
+    <!-- 2. Overview -->
+    <section id="overview" class="home-about-section section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="about-layout-grid">
+                    <div class="about-sidebar">
+                        <div class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
                     </div>
-                </div>
-            </div>
-            <figure class="ed-hero-media cs-anim-el" style="opacity: 0;" data-file="hero-web.webp">
-                <img src="/assets/images/project/asritektur/web/hero-web.webp" alt="The new Asritektur website shown on a laptop" fetchpriority="high" decoding="async">
-            </figure>
-        </section>
+                    <div class="about-main-content">
+                        <!-- Audio Narrator Player: VO at assets/audio/vo-asritektur-web.mp3
+                             (script: docs/vo-scripts/asritektur-web-vo-script.md). The player JS
+                             (initAudioNarrator in script.js) picks up any
+                             .audio-narrator-wrapper automatically. -->
+                        <div class="audio-narrator-wrapper">
+                            <div class="audio-label">Listen to Project</div>
+                            <div class="audio-player-container">
+                                <audio id="audio-narrator" preload="metadata">
+                                    <source src="/assets/audio/vo-asritektur-web.mp3" type="audio/mpeg">
+                                </audio>
 
-        <!-- 2. Overview -->
-        <section id="overview" class="home-about-section section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="about-layout-grid">
-                        <div class="about-sidebar">
-                            <div class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
-                        </div>
-                        <div class="about-main-content">
-                            <!-- Audio Narrator Player: VO at assets/audio/vo-asritektur-web.mp3
-                                 (script: docs/vo-scripts/asritektur-web-vo-script.md). The player JS
-                                 (initAudioNarrator in script.js) picks up any
-                                 .audio-narrator-wrapper automatically. -->
-                            <div class="audio-narrator-wrapper">
-                                <div class="audio-label">Listen to Project</div>
-                                <div class="audio-player-container">
-                                    <audio id="audio-narrator" preload="metadata">
-                                        <source src="/assets/audio/vo-asritektur-web.mp3" type="audio/mpeg">
-                                    </audio>
+                                <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
+                                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                </button>
 
-                                    <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
-                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
-                                    </button>
-
-                                    <div class="audio-time-current">0:00</div>
-                                    <div class="audio-progress-container">
-                                        <div class="audio-progress-fill"></div>
-                                        <div class="audio-tooltip">0:00</div>
-                                    </div>
-                                    <div class="audio-time-total">0:00</div>
-
-                                    <button class="audio-control-btn speed-btn">1x</button>
+                                <div class="audio-time-current">0:00</div>
+                                <div class="audio-progress-container">
+                                    <div class="audio-progress-fill"></div>
+                                    <div class="audio-tooltip">0:00</div>
                                 </div>
-                            </div>
+                                <div class="audio-time-total">0:00</div>
 
-                            <div class="about-text-block">
-                                <p class="about-paragraph">
-                                    Asritektur is an Indonesian architecture and interior design studio, founded in 2024. Its website is where a client first sees the work, the services and what it costs to start.
-                                </p>
-                                <p class="about-paragraph">
-                                    &#123;&#123;What the studio asked for and who set the direction (for example the marketing lead). Then one sentence on your own role: you shaped the direction, structure and look of the site, and who built it if it was not you.&#125;&#125;
-                                </p>
+                                <button class="audio-control-btn speed-btn">1x</button>
                             </div>
                         </div>
+
+                        <div class="about-text-block">
+                            <p class="about-paragraph">
+                                Asritektur is an Indonesian architecture and interior design studio, founded in 2024. Its website is where a client first sees the work, the services and what it costs to start.
+                            </p>
+                            <p class="about-paragraph">
+                                &#123;&#123;What the studio asked for and who set the direction (for example the marketing lead). Then one sentence on your own role: you shaped the direction, structure and look of the site, and who built it if it was not you.&#125;&#125;
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 3. Project Essence -->
-        <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
-            <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
-                <div class="global-padding" style="position: relative;">
-                    <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111;">
-                        “&#123;&#123;One short line that holds the whole idea of the site.&#125;&#125;”
-                    </blockquote>
-                </div>
+    <!-- 3. Project Essence -->
+    <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
+        <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+            <div class="global-padding" style="position: relative;">
+                <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111;">
+                    “&#123;&#123;One short line that holds the whole idea of the site.&#125;&#125;”
+                </blockquote>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 4. Creative Approach (numbered editorial index; no separate Challenge section:
-             the real problem opens item 01). The three rows follow the card copy:
-             direction, structure, user experience. Rename or add rows to match what really happened. -->
-        <section id="solution" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="section-headline-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Creative Approach</h2>
-                        </div>
-                    </div>
-                    <div class="aw-approach">
-                        <div class="aw-approach-item">
-                            <span class="aw-approach-num">01</span>
-                            <h3>&#123;&#123;Direction: the idea the site is built on&#125;&#125;</h3>
-                            <p class="about-paragraph">&#123;&#123;The real problem with the previous site, stated as a clause inside your own role (what a visitor could not tell, find or do), then the direction it forced. Name the thing, not a general goal. Test: could this sentence be pasted onto any other website project? If yes, rewrite it.&#125;&#125;</p>
-                        </div>
-                        <div class="aw-approach-item">
-                            <span class="aw-approach-num">02</span>
-                            <h3>&#123;&#123;Structure: how the pages are organised&#125;&#125;</h3>
-                            <p class="about-paragraph">&#123;&#123;How the pages and navigation were reorganised so services, projects and the way to get in touch are each one step away. Say what moved, what was cut, and why.&#125;&#125;</p>
-                        </div>
-                        <div class="aw-approach-item">
-                            <span class="aw-approach-num">03</span>
-                            <h3>&#123;&#123;Experience: how it feels to use&#125;&#125;</h3>
-                            <p class="about-paragraph">&#123;&#123;One or two concrete interface decisions (type, spacing, how a project is presented, mobile behaviour) and the reason each one supports the studio's work.&#125;&#125;</p>
-                        </div>
-                    </div>
-                    <!-- Before and after: the same viewport of the old and the new home page.
-                         Delete this block if the studio does not want the previous site shown. -->
-                    <div class="aw-pair">
-                        <figure class="aw-figure">
-                            <div class="aw-frame aw-frame--desktop" data-file="before.webp"><img src="/assets/images/project/asritektur/web/before.webp" alt="The previous Asritektur home page" loading="lazy" decoding="async"></div>
-                            <p class="aw-output__meta" style="margin-top: 14px;">Before</p>
-                        </figure>
-                        <figure class="aw-figure">
-                            <div class="aw-frame aw-frame--desktop" data-file="after.webp"><img src="/assets/images/project/asritektur/web/after.webp" alt="The new Asritektur home page" loading="lazy" decoding="async"></div>
-                            <p class="aw-output__meta" style="margin-top: 14px;">After</p>
-                        </figure>
+    <!-- 4. Creative Approach (numbered editorial index; no separate Challenge section:
+         the real problem opens item 01). The three rows follow the card copy:
+         direction, structure, user experience. Rename or add rows to match what really happened. -->
+    <section id="solution" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Creative Approach</h2>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- 5. Selected Outputs: only what exists. Add, reorder or delete blocks to fit. -->
-        <section id="outputs" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="section-headline-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Outputs</h2>
-                        </div>
+                <div class="aw-approach">
+                    <div class="aw-approach-item">
+                        <span class="aw-approach-num">01</span>
+                        <h3>&#123;&#123;Direction: the idea the site is built on&#125;&#125;</h3>
+                        <p class="about-paragraph">&#123;&#123;The real problem with the previous site, stated as a clause inside your own role (what a visitor could not tell, find or do), then the direction it forced. Name the thing, not a general goal. Test: could this sentence be pasted onto any other website project? If yes, rewrite it.&#125;&#125;</p>
                     </div>
-                    <div class="aw-outputs">
+                    <div class="aw-approach-item">
+                        <span class="aw-approach-num">02</span>
+                        <h3>&#123;&#123;Structure: how the pages are organised&#125;&#125;</h3>
+                        <p class="about-paragraph">&#123;&#123;How the pages and navigation were reorganised so services, projects and the way to get in touch are each one step away. Say what moved, what was cut, and why.&#125;&#125;</p>
+                    </div>
+                    <div class="aw-approach-item">
+                        <span class="aw-approach-num">03</span>
+                        <h3>&#123;&#123;Experience: how it feels to use&#125;&#125;</h3>
+                        <p class="about-paragraph">&#123;&#123;One or two concrete interface decisions (type, spacing, how a project is presented, mobile behaviour) and the reason each one supports the studio's work.&#125;&#125;</p>
+                    </div>
+                </div>
+                <!-- Before and after: the same viewport of the old and the new home page.
+                     Delete this block if the studio does not want the previous site shown. -->
+                <div class="aw-pair">
+                    <figure class="aw-figure">
+                        <div class="aw-frame aw-frame--desktop" data-file="before.webp"><img src="/assets/images/project/asritektur/web/before.webp" alt="The previous Asritektur home page" loading="lazy" decoding="async"></div>
+                        <p class="aw-output__meta" style="margin-top: 14px;">Before</p>
+                    </figure>
+                    <figure class="aw-figure">
+                        <div class="aw-frame aw-frame--desktop" data-file="after.webp"><img src="/assets/images/project/asritektur/web/after.webp" alt="The new Asritektur home page" loading="lazy" decoding="async"></div>
+                        <p class="aw-output__meta" style="margin-top: 14px;">After</p>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Selected Outputs: only what exists. Add, reorder or delete blocks to fit. -->
+    <section id="outputs" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Outputs</h2>
+                    </div>
+                </div>
+                <div class="aw-outputs">
+                    <div class="aw-output">
+                        <div class="aw-frame aw-frame--desktop" data-file="home-desktop.webp"><img src="/assets/images/project/asritektur/web/home-desktop.webp" alt="The new Asritektur home page on desktop" loading="lazy" decoding="async"></div>
+                        <h3 class="aw-output__title">Home page</h3>
+                        <p class="aw-output__meta">Desktop · &#123;&#123;Live / In progress&#125;&#125;</p>
+                        <p class="aw-output__desc">&#123;&#123;What a visitor sees first and what it lets them do. My part: direction and layout.&#125;&#125;</p>
+                    </div>
+                    <div class="aw-pair" style="margin-top: 0;">
                         <div class="aw-output">
-                            <div class="aw-frame aw-frame--desktop" data-file="home-desktop.webp"><img src="/assets/images/project/asritektur/web/home-desktop.webp" alt="The new Asritektur home page on desktop" loading="lazy" decoding="async"></div>
-                            <h3 class="aw-output__title">Home page</h3>
+                            <div class="aw-frame aw-frame--desktop" data-file="projects-desktop.webp"><img src="/assets/images/project/asritektur/web/projects-desktop.webp" alt="The projects page of the new Asritektur website" loading="lazy" decoding="async"></div>
+                            <h3 class="aw-output__title">Projects</h3>
                             <p class="aw-output__meta">Desktop · &#123;&#123;Live / In progress&#125;&#125;</p>
-                            <p class="aw-output__desc">&#123;&#123;What a visitor sees first and what it lets them do. My part: direction and layout.&#125;&#125;</p>
-                        </div>
-                        <div class="aw-pair" style="margin-top: 0;">
-                            <div class="aw-output">
-                                <div class="aw-frame aw-frame--desktop" data-file="projects-desktop.webp"><img src="/assets/images/project/asritektur/web/projects-desktop.webp" alt="The projects page of the new Asritektur website" loading="lazy" decoding="async"></div>
-                                <h3 class="aw-output__title">Projects</h3>
-                                <p class="aw-output__meta">Desktop · &#123;&#123;Live / In progress&#125;&#125;</p>
-                                <p class="aw-output__desc">&#123;&#123;How a finished house is presented. My part: structure and layout.&#125;&#125;</p>
-                            </div>
-                            <div class="aw-output">
-                                <div class="aw-frame aw-frame--desktop" data-file="services-desktop.webp"><img src="/assets/images/project/asritektur/web/services-desktop.webp" alt="The services and pricing page of the new Asritektur website" loading="lazy" decoding="async"></div>
-                                <h3 class="aw-output__title">Services and pricing</h3>
-                                <p class="aw-output__meta">Desktop · &#123;&#123;Live / In progress&#125;&#125;</p>
-                                <p class="aw-output__desc">&#123;&#123;How a visitor learns what is offered and how to start. My part: structure and copy direction.&#125;&#125;</p>
-                            </div>
+                            <p class="aw-output__desc">&#123;&#123;How a finished house is presented. My part: structure and layout.&#125;&#125;</p>
                         </div>
                         <div class="aw-output">
-                            <div class="aw-phones">
-                                <div class="aw-frame aw-frame--mobile" data-file="mobile-1.webp"><img src="/assets/images/project/asritektur/web/mobile-1.webp" alt="The new Asritektur home page on a phone" loading="lazy" decoding="async"></div>
-                                <div class="aw-frame aw-frame--mobile" data-file="mobile-2.webp"><img src="/assets/images/project/asritektur/web/mobile-2.webp" alt="A project page of the new Asritektur website on a phone" loading="lazy" decoding="async"></div>
+                            <div class="aw-frame aw-frame--desktop" data-file="services-desktop.webp"><img src="/assets/images/project/asritektur/web/services-desktop.webp" alt="The services and pricing page of the new Asritektur website" loading="lazy" decoding="async"></div>
+                            <h3 class="aw-output__title">Services and pricing</h3>
+                            <p class="aw-output__meta">Desktop · &#123;&#123;Live / In progress&#125;&#125;</p>
+                            <p class="aw-output__desc">&#123;&#123;How a visitor learns what is offered and how to start. My part: structure and copy direction.&#125;&#125;</p>
+                        </div>
+                    </div>
+                    <div class="aw-output">
+                        <div class="aw-phones">
+                            <div class="aw-frame aw-frame--mobile" data-file="mobile-1.webp"><img src="/assets/images/project/asritektur/web/mobile-1.webp" alt="The new Asritektur home page on a phone" loading="lazy" decoding="async"></div>
+                            <div class="aw-frame aw-frame--mobile" data-file="mobile-2.webp"><img src="/assets/images/project/asritektur/web/mobile-2.webp" alt="A project page of the new Asritektur website on a phone" loading="lazy" decoding="async"></div>
+                        </div>
+                        <h3 class="aw-output__title">Mobile</h3>
+                        <p class="aw-output__meta">Responsive · &#123;&#123;Live / In progress&#125;&#125;</p>
+                        <p class="aw-output__desc">&#123;&#123;What changes on a phone and why (most inquiries start there, if that is confirmed).&#125;&#125;</p>
+                    </div>
+                </div>
+                <!-- Where it stands: stated plainly instead of an Impact section (no public metrics yet). -->
+                <p class="about-paragraph" style="max-width: 65ch; margin: 80px 0 0;">&#123;&#123;Where the project stands today (live, in review, in build) and what is next. If nothing has been measured, say so and make no claim about traffic or inquiries.&#125;&#125;</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- No Impact section: no public metrics yet (see the header comment). -->
+
+    <!-- 6. Key Insights -->
+    <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="about-layout-grid">
+                    <div class="about-sidebar">
+                        <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Insights</div>
+                    </div>
+                    <div class="about-main-content">
+                        <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
+                            <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">&#123;&#123;Insight 1 as a short statement&#125;&#125;</h4>
+                                <p class="about-paragraph" style="margin-bottom: 0;">&#123;&#123;One or two sentences in first person: what the project taught you and what you would do again.&#125;&#125;</p>
                             </div>
-                            <h3 class="aw-output__title">Mobile</h3>
-                            <p class="aw-output__meta">Responsive · &#123;&#123;Live / In progress&#125;&#125;</p>
-                            <p class="aw-output__desc">&#123;&#123;What changes on a phone and why (most inquiries start there, if that is confirmed).&#125;&#125;</p>
-                        </div>
-                    </div>
-                    <!-- Where it stands: stated plainly instead of an Impact section (no public metrics yet). -->
-                    <p class="about-paragraph" style="max-width: 65ch; margin: 80px 0 0;">&#123;&#123;Where the project stands today (live, in review, in build) and what is next. If nothing has been measured, say so and make no claim about traffic or inquiries.&#125;&#125;</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- No Impact section: no public metrics yet (see the header comment). -->
-
-        <!-- 6. Key Insights -->
-        <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="about-layout-grid">
-                        <div class="about-sidebar">
-                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Insights</div>
-                        </div>
-                        <div class="about-main-content">
-                            <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
-                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
-                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">&#123;&#123;Insight 1 as a short statement&#125;&#125;</h4>
-                                    <p class="about-paragraph" style="margin-bottom: 0;">&#123;&#123;One or two sentences in first person: what the project taught you and what you would do again.&#125;&#125;</p>
-                                </div>
-                                <div>
-                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">&#123;&#123;Insight 2 as a short statement&#125;&#125;</h4>
-                                    <p class="about-paragraph" style="margin-bottom: 0;">&#123;&#123;One or two sentences. Keep it about the website, not about the studio's social content.&#125;&#125;</p>
-                                </div>
+                            <div>
+                                <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">&#123;&#123;Insight 2 as a short statement&#125;&#125;</h4>
+                                <p class="about-paragraph" style="margin-bottom: 0;">&#123;&#123;One or two sentences. Keep it about the website, not about the studio's social content.&#125;&#125;</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 7. Credits -->
-        <section id="credits" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="credits-divider"></div>
-                    <div class="section-headline-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
-                        </div>
+    <!-- 7. Credits -->
+    <section id="credits" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="credits-divider"></div>
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
                     </div>
-                    <div class="credits-grid">
-                        <div class="credits-group">
-                            <h3 class="credits-role">Art Direction &amp; Web Design</h3>
-                            <ul class="credits-list">
-                                <li>grulab <span>(&#123;&#123;Role, e.g. Art Director &amp; Web Designer, remote&#125;&#125;)</span></li>
-                            </ul>
-                        </div>
-                        <div class="credits-group">
-                            <h3 class="credits-role">Development</h3>
-                            <ul class="credits-list">
-                                <li>&#123;&#123;Name or team&#125;&#125; <span>(&#123;&#123;Role&#125;&#125;)</span></li>
-                            </ul>
-                        </div>
-                        <div class="credits-group">
-                            <h3 class="credits-role">Marketing</h3>
-                            <ul class="credits-list">
-                                <li>Imam Zarkasy <span>(Marketing Lead)</span></li>
-                            </ul>
-                        </div>
-                        <div class="credits-group">
-                            <h3 class="credits-role">Client</h3>
-                            <ul class="credits-list">
-                                <li>Asritektur <span>(Architecture &amp; Interior Design Studio)</span></li>
-                            </ul>
-                        </div>
+                </div>
+                <div class="credits-grid">
+                    <div class="credits-group">
+                        <h3 class="credits-role">Art Direction &amp; Web Design</h3>
+                        <ul class="credits-list">
+                            <li>grulab <span>(&#123;&#123;Role, e.g. Art Director &amp; Web Designer, remote&#125;&#125;)</span></li>
+                        </ul>
+                    </div>
+                    <div class="credits-group">
+                        <h3 class="credits-role">Development</h3>
+                        <ul class="credits-list">
+                            <li>&#123;&#123;Name or team&#125;&#125; <span>(&#123;&#123;Role&#125;&#125;)</span></li>
+                        </ul>
+                    </div>
+                    <div class="credits-group">
+                        <h3 class="credits-role">Marketing</h3>
+                        <ul class="credits-list">
+                            <li>Imam Zarkasy <span>(Marketing Lead)</span></li>
+                        </ul>
+                    </div>
+                    <div class="credits-group">
+                        <h3 class="credits-role">Client</h3>
+                        <ul class="credits-list">
+                            <li>Asritektur <span>(Architecture &amp; Interior Design Studio)</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 8. Next Project Navigation -->
-        <section class="next-project-section fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <a href="/portfolio/2026/asritektur" class="next-project-link">
-                    <span class="next-label">Next Project</span>
-                    <h2 class="next-title">Asritektur</h2>
-                </a>
-            </div>
-        </section>
-
-        <div id="footer-container"><Footer /></div>
-    </main>
-
-    <div id="mdkg-widget-container"></div>
-
-    <script is:inline>
-        // Page-specific: missing-media placeholders only (this page has no carousel or video).
-        document.addEventListener('DOMContentLoaded', () => {
-            // A 404'd image shows its filename instead of a broken-image icon. Already-failed
-            // images (complete with no width) count too.
-            document.querySelectorAll('.ed-hero-media img, .aw-frame img').forEach((img) => {
-                const markMissing = () => img.closest('.ed-hero-media, .aw-frame')?.classList.add('is-missing');
-                img.addEventListener('error', markMissing, { once: true });
-                // A lazy image that hasn't been fetched yet reports complete === false, so
-                // this only catches ones that genuinely failed before this script ran.
-                if (img.complete && img.naturalWidth === 0) markMissing();
+    <Fragment slot="after">
+        <script is:inline>
+            // Page-specific: missing-media placeholders only (this page has no carousel or video).
+            document.addEventListener('DOMContentLoaded', () => {
+                // A 404'd image shows its filename instead of a broken-image icon. Already-failed
+                // images (complete with no width) count too.
+                document.querySelectorAll('.ed-hero-media img, .aw-frame img').forEach((img) => {
+                    const markMissing = () => img.closest('.ed-hero-media, .aw-frame')?.classList.add('is-missing');
+                    img.addEventListener('error', markMissing, { once: true });
+                    // A lazy image that hasn't been fetched yet reports complete === false, so
+                    // this only catches ones that genuinely failed before this script ran.
+                    if (img.complete && img.naturalWidth === 0) markMissing();
+                });
             });
-        });
-    </script>
-</BaseLayout>
+        </script>
+    </Fragment>
+</CaseStudyLayout>

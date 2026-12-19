@@ -1,0 +1,100 @@
+# Ngaliwet Raos
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 10
+year: "2026"
+listed: false
+linked: false
+card:
+  title: Ngaliwet Raos
+  category: Video Production · Photo Production · Post Production
+  industry: F&B
+  roles:
+    - Video Production
+    - Photo Production
+    - Post Production
+  clientName: Ngaliwet Raos
+  description: Organic social content for Ngaliwet Raos, creating photography and video for its Instagram presence.
+  brandInfo: A Sundanese dining and catering brand bringing culture and togetherness to a new generation.
+  image: /assets/images/project/ngaliwet-raos/ngaliwet-main-hero.webp
+  ongoing: true
+page:
+  accent: "{{ACCENT_HEX — a color pulled from Ngaliwet Raos's brand}}"
+  hero:
+    title: Ngaliwet Raos
+    tagline: "{{TAGLINE: one sentence naming the campaign}}"
+    meta:
+      - label: Industry
+        value:
+          - F&B
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Video Production
+          - Photo Production
+          - Post Production
+      - label: Timeframe
+        value:
+          - "{{TIMEFRAME}}"
+    image:
+      src: /assets/images/project/ngaliwet-raos/ngaliwet-main-hero.webp
+      alt: Ngaliwet Raos
+  waitForHeroImage: true
+  sections:
+    - id: overview
+      label: Overview
+    - id: showreel
+      label: Showreel
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: The Approach
+    - id: outputs
+      label: Selected Outputs
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: testimonial
+      label: Testimonial
+    - id: key-takeaways
+      label: Insights
+    - id: credits
+      label: Credits
+  next:
+    href: "{{NEXT_PROJECT_URL}}"
+    title: "{{NEXT_PROJECT_TITLE}}"
+  seo:
+    title: Ngaliwet Raos | Video Case Study by M. Dimas K. G.
+    description: "{{META_DESCRIPTION — case study: photography, videography, and edit for Ngaliwet Raos}}"
+    ogTitle: Ngaliwet Raos | Video Case Study by M. Dimas K. G.
+    ogDescription: "{{META_DESCRIPTION}}"
+    ogImage: /assets/images/open-graphimage.png
+    noindex: true
+    preload:
+      - as: image
+        href: /assets/images/project/ngaliwet-raos/ngaliwet-main-hero.webp
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Ngaliwet Raos
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Ngaliwet Raos
+        url: "{{NGALIWET_RAOS_URL}}"
+      creator:
+        "@type": Organization
+        name: Observisual
+        url: "{{OBSERVISUAL_URL}}"
+      description: "{{META_DESCRIPTION}}"
+      image: https://hellodimas.my.id/assets/images/project/ngaliwet-raos/ngaliwet-main-hero.webp
+      url: https://hellodimas.my.id/portfolio/2026/ngaliwet-raos
+      keywords: Ngaliwet Raos, F&B, video production, video case study, Observisual

@@ -1,91 +1,13 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Navbar from '../../../components/Navbar.astro';
-import Footer from '../../../components/Footer.astro';
+import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
+// Title, SEO, hero, sticky nav and "next project" come from
+// src/content/case-studies/torch-x-gundam.yaml. This file holds the page's own sections.
 ---
-<BaseLayout
-    bodyAttrs={{"class":"body-2","style":"--page-accent: #007291;","data-hero-image":"/assets/images/project/torch/torch-gundam-model.webp"}}
+<CaseStudyLayout
+    slug="torch-x-gundam"
     styles={["swiper","widget"]}
     scripts={["swiper","draggable","custom","widget","caseStudy"]}
 >
-    <Fragment slot="head-meta">
-        <title>Torch x Gundam Campaign | Portfolio | MDKG Portfolio</title>
-        <meta content="Case study: Video production and post-production for the Torch x Mobile Suit Gundam collaboration, driving 1.82M+ organic views with no paid distribution." name="description">
-        <meta content="Torch x Gundam Campaign | Portfolio" property="og:title">
-        <meta content="Case study: Video production and post-production for the Torch x Mobile Suit Gundam collaboration, driving 1.82M+ organic views with no paid distribution." property="og:description">
-        <meta content="https://hellodimas.my.id/assets/images/project/torch/torch-model-backpack.webp" property="og:image">
-        <meta content="Torch x Gundam Campaign | Portfolio" property="twitter:title">
-        <meta content="Case study: Video production and post-production for the Torch x Mobile Suit Gundam collaboration, driving 1.82M+ organic views with no paid distribution." property="twitter:description">
-        <meta content="https://hellodimas.my.id/assets/images/project/torch/torch-model-backpack.webp" name="twitter:image">
-        <meta property="og:url" content="https://hellodimas.my.id/portfolio/2026/torch-x-gundam">
-        <meta property="og:site_name" content="MDKG Portfolio">
-        <meta property="og:locale" content="en_US">
-        <meta property="og:type" content="website">
-        <meta content="summary_large_image" name="twitter:card">
-                <meta content="Webflow" name="generator">
-
-        <!-- Canonical URL -->
-        <link rel="canonical" href="https://hellodimas.my.id/portfolio/2026/torch-x-gundam">
-
-                <script is:inline type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          "name": "Torch x Gundam Campaign",
-          "author": {
-            "@type": "Person",
-            "name": "M. Dimas K. G.",
-            "url": "https://hellodimas.my.id"
-          },
-          "about": {
-            "@type": "Organization",
-            "name": "Torch",
-            "url": "https://torch.id/",
-            "sameAs": ["https://torch.id/", "https://www.instagram.com/torch.id/"]
-          },
-          "creator": {
-            "@type": "Organization",
-            "name": "Torch",
-            "url": "https://torch.id/"
-          },
-          "description": "Cinematic visual execution and creative direction for the Torch x Mobile Suit Gundam collaboration, collectively resulting in 1.82M+ organic views.",
-          "image": "https://hellodimas.my.id/assets/images/project/torch/torch-gundam-model.webp",
-          "url": "https://hellodimas.my.id/portfolio/2026/torch-x-gundam",
-          "keywords": "Torch, Torch Indonesia, Torch x Gundam, Mobile Suit Gundam collaboration, brand film production, video case study"
-        }
-        </script>
-        <script is:inline type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://hellodimas.my.id"
-          },{
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Portfolio",
-            "item": "https://hellodimas.my.id/portfolio"
-          },{
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Torch x Gundam",
-            "item": "https://hellodimas.my.id/portfolio/2026/torch-x-gundam"
-          }]
-        }
-        </script>
-
-        <!-- Preload Hero Background Image for faster LCP -->
-        <link rel="preload" as="image" href="/assets/images/project/torch/torch-gundam-model.webp" fetchpriority="high">
-
-        <!-- Preload Showreel Video -->
-        <link rel="preload" as="video" href="/assets/videos/project/torch/showreel_torchxgundam.webm" type="video/webm" fetchpriority="high">
-
-        <!-- Styles from index.html -->
-    </Fragment>
-
     <Fragment slot="head">
         <!-- Page-specific styles for Impact Section -->
 
@@ -238,1060 +160,965 @@ import Footer from '../../../components/Footer.astro';
         </style>
     </Fragment>
 
-    <div id="preloader">
-        <div class="top-corners">
-            <div class="corner-text">LOADING</div>
-            <div class="corner-text">PLEASE WAIT</div>
+    <!-- 2. Overview -->
+    <!-- Added ID for anchor linking -->
+    <section id="overview" class="home-about-section section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+
+                <div class="about-layout-grid"> 
+                    <div class="about-sidebar">
+                        <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
+                    </div>
+                    <div class="about-main-content">
+                        <!-- [NEW] Audio Narrator Player -->
+                        <div class="audio-narrator-wrapper">
+                            <div class="audio-label">Listen to Project</div>
+                            <div class="audio-player-container">
+                                <audio id="audio-narrator" preload="metadata">
+                                    <!-- GANTI 'src' DI BAWAH INI DENGAN FILE AUDIO ANDA -->
+                                    <source src="/assets/audio/vo-torchxgundam.mp3" type="audio/mpeg">
+                                </audio>
+
+                                <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
+                                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                </button>
+
+                                <div class="audio-time-current">0:00</div>
+                                <div class="audio-progress-container">
+                                    <div class="audio-progress-fill"></div>
+                                    <div class="audio-tooltip">0:00</div>
+                                </div>
+                                <div class="audio-time-total">0:00</div>
+
+                                <button class="audio-control-btn speed-btn">1x</button>
+                            </div>
+                        </div>
+
+                        <div class="about-text-block">
+                            <p class="about-paragraph">
+                                Torch's first collaboration with <em>Mobile Suit Gundam</em>, launched in February 2026, bringing the mecha franchise into Torch's visual language for its existing fan community. The collection spans backpacks, sling bags, t-shirts, caps, and pouches.
+                            </p>
+                            <p class="about-paragraph">
+                                I handled cinematography, editing, and color grading across the key video deliverables, building an industrial, atmospheric look that stayed consistent across setups and formats.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="counter-wrapper"><span id="counter">0%</span></div>
-        <div class="bottom-corners">
-            <div class="corner-text">SYSTEM CHECK</div>
-            <div class="corner-text">FETCHING CASE STUDY</div>
+    </section>
+
+    <!-- [NEW] Showreel Section -->
+    <section id="showreel" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="showreel-wrapper" style="background-image: url('/assets/images/project/torch/poster_showreel_torchxgundam.webp'); background-size: cover; background-position: center;">
+                    <video autoplay="" loop="" muted="" playsinline="" preload="auto" poster="/assets/images/project/torch/poster_showreel_torchxgundam.webp" class="showreel-video video-fade" style="width: 100%; height: 100%; object-fit: cover;" onloadeddata="this.classList.add('is-ready')">
+                        <source src="/assets/videos/project/torch/showreel_torchxgundam.webm" type="video/webm">
+                    </video>
+                </div>
+            </div>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
-    </div>
+    </section>
 
-    <!-- [NEW] Sticky Dot Navigation -->
-    <nav class="cs-sticky-nav" aria-label="Portfolio Navigation">
-        <a href="#overview" class="cs-nav-item"><span class="cs-nav-label">Overview</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#showreel" class="cs-nav-item"><span class="cs-nav-label">Showreel</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#essence" class="cs-nav-item"><span class="cs-nav-label">Campaign Essence</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#solution" class="cs-nav-item"><span class="cs-nav-label">Creative Approach</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#outputs" class="cs-nav-item"><span class="cs-nav-label">Selected Outputs</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#impact" class="cs-nav-item"><span class="cs-nav-label">The Impact</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#process" class="cs-nav-item"><span class="cs-nav-label">Process</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#testimonial" class="cs-nav-item"><span class="cs-nav-label">Testimonial</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#key-takeaways" class="cs-nav-item"><span class="cs-nav-label">Insights</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-        <a href="#credits" class="cs-nav-item"><span class="cs-nav-label">Credits</span><div class="cs-nav-dot">
-            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
-        </div></a>
-    </nav>
+    <!-- 3. Campaign Essence -->
+    <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
+        <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+            <div class="global-padding" style="position: relative;">
+                <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111;">
+                    Reimagining Gundam<br>for the fans who<br>grew up with it.
+                </blockquote>
+            </div>
+        </div>
+    </section>
 
-    <main class="body-wrapper">
-        <!-- Navbar will be injected here -->
-        <div id="navbar-container"><Navbar /></div>
-
-        <section id="top" class="ed-hero section-margin">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding ed-hero-inner">
-                    <h1 class="ed-hero-title cs-anim-el" style="opacity: 0;">Torch</h1>
-                    <div class="ed-hero-band">
-                        <div class="ed-hero-lead">
-                            <p class="ed-hero-tagline cs-anim-el" style="opacity: 0;">Bringing the world of Gundam into Torch's everyday adventure.</p>
-                            <button class="cs-share-btn cs-anim-el" style="opacity: 0;" aria-label="Share this project">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                </svg>
-                                Share Project
-                            </button>
-                        </div>
-                        <!-- Shared .ed-hero component (css/style.css, region 49). Metadata fills row by row. -->
-                        <dl class="ed-hero-meta cs-anim-el" style="opacity: 0;">
-                            <div><dt>Industry</dt><dd>Fashion</dd></div>
-                            <div><dt>Year</dt><dd>2026</dd></div>
-                            <div><dt>Role</dt><dd>Video Production<br>Post Production</dd></div>
-                            <div><dt>Timeframe</dt><dd>2 Months</dd></div>
-                        </dl>
+    <!-- 4. The Solution -->
+    <section id="solution" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Creative Approach</h2>
                     </div>
                 </div>
-            </div>
-            <figure class="ed-hero-media cs-anim-el" style="opacity: 0;">
-                <img src="/assets/images/project/torch/torch-gundam-model.webp" alt="Torch x Gundam" fetchpriority="high" decoding="async">
-            </figure>
-        </section>
-
-        <!-- 2. Overview -->
-        <!-- Added ID for anchor linking -->
-        <section id="overview" class="home-about-section section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-
-                    <div class="about-layout-grid"> 
-                        <div class="about-sidebar">
-                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
+                <!-- Premium Video Showcase -->
+                <div class="solution-showcase">
+                    <!-- Item 1: Building the Look -->
+                    <div class="solution-video-item is-timeline">
+                        <div class="solution-video-content solution-video-content--right">
+                            <p class="sol-desc">A muted industrial grade with restrained contrast and subtle retro-sci-fi texture referenced the franchise without letting the IP overpower Torch's own design language.</p>
                         </div>
-                        <div class="about-main-content">
-                            <!-- [NEW] Audio Narrator Player -->
-                            <div class="audio-narrator-wrapper">
-                                <div class="audio-label">Listen to Project</div>
-                                <div class="audio-player-container">
-                                    <audio id="audio-narrator" preload="metadata">
-                                        <!-- GANTI 'src' DI BAWAH INI DENGAN FILE AUDIO ANDA -->
-                                        <source src="/assets/audio/vo-torchxgundam.mp3" type="audio/mpeg">
-                                    </audio>
+                    </div>
 
-                                    <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
-                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
-                                    </button>
+                    <!-- Item 2: Adapting to the Shoot -->
+                    <div class="solution-video-item is-timeline">
+                        <div class="solution-video-content solution-split-content">
+                            <div class="solution-split-cols">
+                                <p class="sol-desc sol-desc--lead">Lighting changed, schedules were tight, and reshoots were limited.</p>
+                                <p class="sol-desc sol-desc--caption">So the grade adapted to each setup, keeping its character while holding one visual language.</p>
+                            </div>
+                        </div>
+                        <div class="solution-video-player" style="box-shadow: none; border-radius: 0;">
+                            <!-- [NEW] data-after and data-before arrays contain the multiple frames to cycle through -->
+                            <div class="color-grade-slider" data-after="[&quot;/assets/images/project/torch/color-grading-slider/after-1.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/after-2.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/after-3.webp&quot;]" data-before="[&quot;/assets/images/project/torch/color-grading-slider/before-1.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/before-2.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/before-3.webp&quot;]" style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 0; cursor: col-resize; box-shadow: none; container-type: inline-size;">
+                                <!-- Final Graded Image -->
+                                <img src="/assets/images/project/torch/color-grading-slider/after-1.webp" alt="Graded Video Frame" decoding="async" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
 
-                                    <div class="audio-time-current">0:00</div>
-                                    <div class="audio-progress-container">
-                                        <div class="audio-progress-fill"></div>
-                                        <div class="audio-tooltip">0:00</div>
-                                    </div>
-                                    <div class="audio-time-total">0:00</div>
-
-                                    <button class="audio-control-btn speed-btn">1x</button>
+                                <!-- RAW Image -->
+                                <div class="raw-image-wrapper" style="position: absolute; top: 0; left: 0; height: 100%; width: 50%; overflow: hidden; border-right: 2px solid rgba(255,255,255,0.8); z-index: 2; will-change: width; contain: strict;">
+                                    <img src="/assets/images/project/torch/color-grading-slider/before-1.webp" alt="RAW Video Frame" decoding="async" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100cqw; height: 100%; object-fit: cover; max-width: none;">
+                                    <!-- Pinned to the viewport edge (100cqw-relative), not the shrinking
+                                         wrapper's own left edge, so it stays put at the slider's left side
+                                         and only disappears (clipped by overflow:hidden above) once the
+                                         handle is dragged far enough left to cover it — never floats loose
+                                         over the After image. -->
+                                    <div class="grade-label grade-label--before">Before</div>
                                 </div>
-                            </div>
-
-                            <div class="about-text-block">
-                                <p class="about-paragraph">
-                                    Torch's first collaboration with <em>Mobile Suit Gundam</em>, launched in February 2026, bringing the mecha franchise into Torch's visual language for its existing fan community. The collection spans backpacks, sling bags, t-shirts, caps, and pouches.
-                                </p>
-                                <p class="about-paragraph">
-                                    I handled cinematography, editing, and color grading across the key video deliverables, building an industrial, atmospheric look that stayed consistent across setups and formats.
-                                </p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- [NEW] Showreel Section -->
-        <section id="showreel" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="showreel-wrapper" style="background-image: url('/assets/images/project/torch/poster_showreel_torchxgundam.webp'); background-size: cover; background-position: center;">
-                        <video autoplay="" loop="" muted="" playsinline="" preload="auto" poster="/assets/images/project/torch/poster_showreel_torchxgundam.webp" class="showreel-video video-fade" style="width: 100%; height: 100%; object-fit: cover;" onloadeddata="this.classList.add('is-ready')">
-                            <source src="/assets/videos/project/torch/showreel_torchxgundam.webm" type="video/webm">
-                        </video>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Campaign Essence -->
-        <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
-            <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
-                <div class="global-padding" style="position: relative;">
-                    <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111;">
-                        Reimagining Gundam<br>for the fans who<br>grew up with it.
-                    </blockquote>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. The Solution -->
-        <section id="solution" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="section-headline-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Creative Approach</h2>
-                        </div>
-                    </div>
-                    <!-- Premium Video Showcase -->
-                    <div class="solution-showcase">
-                        <!-- Item 1: Building the Look -->
-                        <div class="solution-video-item is-timeline">
-                            <div class="solution-video-content solution-video-content--right">
-                                <p class="sol-desc">A muted industrial grade with restrained contrast and subtle retro-sci-fi texture referenced the franchise without letting the IP overpower Torch's own design language.</p>
-                            </div>
-                        </div>
-
-                        <!-- Item 2: Adapting to the Shoot -->
-                        <div class="solution-video-item is-timeline">
-                            <div class="solution-video-content solution-split-content">
-                                <div class="solution-split-cols">
-                                    <p class="sol-desc sol-desc--lead">Lighting changed, schedules were tight, and reshoots were limited.</p>
-                                    <p class="sol-desc sol-desc--caption">So the grade adapted to each setup, keeping its character while holding one visual language.</p>
+                                <!-- Mirrors .raw-image-wrapper's clipping, inverted: left edge tracks the
+                                     handle, width shrinks as the handle nears 100%, so the After badge
+                                     clips away at the right edge the same way Before clips away at the
+                                     left. -->
+                                <div class="after-label-wrapper" style="position: absolute; top: 0; left: 50%; height: 100%; width: 50%; overflow: hidden; z-index: 2; will-change: left, width;">
+                                    <div class="grade-label grade-label--after" style="position: absolute; left: auto; right: 16px;">After</div>
                                 </div>
-                            </div>
-                            <div class="solution-video-player" style="box-shadow: none; border-radius: 0;">
-                                <!-- [NEW] data-after and data-before arrays contain the multiple frames to cycle through -->
-                                <div class="color-grade-slider" data-after="[&quot;/assets/images/project/torch/color-grading-slider/after-1.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/after-2.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/after-3.webp&quot;]" data-before="[&quot;/assets/images/project/torch/color-grading-slider/before-1.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/before-2.webp&quot;, &quot;/assets/images/project/torch/color-grading-slider/before-3.webp&quot;]" style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 0; cursor: col-resize; box-shadow: none; container-type: inline-size;">
-                                    <!-- Final Graded Image -->
-                                    <img src="/assets/images/project/torch/color-grading-slider/after-1.webp" alt="Graded Video Frame" decoding="async" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
 
-                                    <!-- RAW Image -->
-                                    <div class="raw-image-wrapper" style="position: absolute; top: 0; left: 0; height: 100%; width: 50%; overflow: hidden; border-right: 2px solid rgba(255,255,255,0.8); z-index: 2; will-change: width; contain: strict;">
-                                        <img src="/assets/images/project/torch/color-grading-slider/before-1.webp" alt="RAW Video Frame" decoding="async" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100cqw; height: 100%; object-fit: cover; max-width: none;">
-                                        <!-- Pinned to the viewport edge (100cqw-relative), not the shrinking
-                                             wrapper's own left edge, so it stays put at the slider's left side
-                                             and only disappears (clipped by overflow:hidden above) once the
-                                             handle is dragged far enough left to cover it — never floats loose
-                                             over the After image. -->
-                                        <div class="grade-label grade-label--before">Before</div>
-                                    </div>
-                                    <!-- Mirrors .raw-image-wrapper's clipping, inverted: left edge tracks the
-                                         handle, width shrinks as the handle nears 100%, so the After badge
-                                         clips away at the right edge the same way Before clips away at the
-                                         left. -->
-                                    <div class="after-label-wrapper" style="position: absolute; top: 0; left: 50%; height: 100%; width: 50%; overflow: hidden; z-index: 2; will-change: left, width;">
-                                        <div class="grade-label grade-label--after" style="position: absolute; left: auto; right: 16px;">After</div>
-                                    </div>
+                                <input type="range" min="0" max="100" value="50" class="grade-slider-input" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: col-resize; z-index: 10; pointer-events: none;">
+                                <div class="grade-slider-hitarea" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: col-resize; z-index: 11; touch-action: none;"></div>
 
-                                    <input type="range" min="0" max="100" value="50" class="grade-slider-input" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: col-resize; z-index: 10; pointer-events: none;">
-                                    <div class="grade-slider-hitarea" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: col-resize; z-index: 11; touch-action: none;"></div>
-
-                                    <div class="slider-handle" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 1px; height: 1px; pointer-events: none; z-index: 5;">
-                                        <div class="drag-hint" style="position: absolute; top: -34px; left: 50%; background: rgba(17,17,17,0.9); backdrop-filter: blur(4px); color: white; font-family: var(--font-primary); font-size: 9px; font-weight: 600; padding: 5px 11px; border-radius: 0; letter-spacing: 1.5px; opacity: 0; white-space: nowrap;">DRAG</div>
-                                    </div>
-
-                                    <!-- [NEW] Frame Navigation Arrows -->
-                                    <button class="grade-nav-btn prev-btn" aria-label="Previous Frame">
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                    </button>
-                                    <button class="grade-nav-btn next-btn" aria-label="Next Frame">
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                    </button>
-
+                                <div class="slider-handle" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 1px; height: 1px; pointer-events: none; z-index: 5;">
+                                    <div class="drag-hint" style="position: absolute; top: -34px; left: 50%; background: rgba(17,17,17,0.9); backdrop-filter: blur(4px); color: white; font-family: var(--font-primary); font-size: 9px; font-weight: 600; padding: 5px 11px; border-radius: 0; letter-spacing: 1.5px; opacity: 0; white-space: nowrap;">DRAG</div>
                                 </div>
-                                <!-- Pagination: below the slider (the slider clips its own children) -->
-                                <div class="grade-pagination"></div>
-                            </div>
-                        </div>
 
-                        <!-- Item 3: From Teaser to Story -->
-                        <div class="solution-video-item has-reel has-reel--flip has-reel--pair">
-                            <div class="solution-video-player">
-                                <!-- Desktop: both reels shown side by side, no swipe.
-                                     Mobile: same two reels become a swipeable Swiper carousel (see initTeaserStorySlider). -->
-                                <div class="swiper teaser-story-slider">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="video-player-wrapper is-reel">
-                                                <video class="video-element" playsinline="" loop="" muted="" preload="metadata" poster="/assets/images/project/torch/poster_solution-2.webp"><source src="/assets/videos/project/torch/video_solution-2.mp4" type="video/mp4"></video>
-                                                <div class="video-center-feedback">
-                                                    <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
-                                                    <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
-                                                </div>
-                                                <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+                                <!-- [NEW] Frame Navigation Arrows -->
+                                <button class="grade-nav-btn prev-btn" aria-label="Previous Frame">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                </button>
+                                <button class="grade-nav-btn next-btn" aria-label="Next Frame">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+
+                            </div>
+                            <!-- Pagination: below the slider (the slider clips its own children) -->
+                            <div class="grade-pagination"></div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: From Teaser to Story -->
+                    <div class="solution-video-item has-reel has-reel--flip has-reel--pair">
+                        <div class="solution-video-player">
+                            <!-- Desktop: both reels shown side by side, no swipe.
+                                 Mobile: same two reels become a swipeable Swiper carousel (see initTeaserStorySlider). -->
+                            <div class="swiper teaser-story-slider">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="video-player-wrapper is-reel">
+                                            <video class="video-element" playsinline="" loop="" muted="" preload="metadata" poster="/assets/images/project/torch/poster_solution-2.webp"><source src="/assets/videos/project/torch/video_solution-2.mp4" type="video/mp4"></video>
+                                            <div class="video-center-feedback">
+                                                <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+                                                <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
                                             </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="video-player-wrapper is-reel">
-                                                <video class="video-element" playsinline="" loop="" muted="" preload="metadata" poster="/assets/images/project/torch/poster-solution-3.webp"><source src="/assets/videos/project/torch/video_solution-3.mp4" type="video/mp4"></video>
-                                                <div class="video-center-feedback">
-                                                    <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
-                                                    <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
-                                                </div>
-                                                <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
-                                            </div>
+                                            <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
                                         </div>
                                     </div>
-                                    <div class="teaser-story-pagination swiper-pagination"></div>
+                                    <div class="swiper-slide">
+                                        <div class="video-player-wrapper is-reel">
+                                            <video class="video-element" playsinline="" loop="" muted="" preload="metadata" poster="/assets/images/project/torch/poster-solution-3.webp"><source src="/assets/videos/project/torch/video_solution-3.mp4" type="video/mp4"></video>
+                                            <div class="video-center-feedback">
+                                                <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+                                                <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
+                                            </div>
+                                            <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+                                        </div>
+                                    </div>
                                 </div>
+                                <div class="teaser-story-pagination swiper-pagination"></div>
                             </div>
-                            <div class="solution-video-content">
-                                <p class="sol-desc">With the Gundam robots off limits under the license, the campaign revealed the collaboration gradually: silhouettes, fragmented details, and slower pacing built anticipation before the full reveal.</p>
-                                <p class="sol-desc">I also produced Behind the Design, a story walking through the creative direction and design process.</p>
-                            </div>
+                        </div>
+                        <div class="solution-video-content">
+                            <p class="sol-desc">With the Gundam robots off limits under the license, the campaign revealed the collaboration gradually: silhouettes, fragmented details, and slower pacing built anticipation before the full reveal.</p>
+                            <p class="sol-desc">I also produced Behind the Design, a story walking through the creative direction and design process.</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- 5. Campaign Outputs (Bento Grid) -->
-        <section id="outputs" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="section-headline-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Outputs</h2>
-                        </div>
-                    </div>
-                    <div class="bento-grid">
-                        <!-- Item 1 (Large) -->
-                        <div class="bento-item is-wide">
-                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster_bento-1.webp"><source src="/assets/videos/project/torch/campaign-launch.mp4" type="video/mp4"></video>
-                            <div class="bento-overlay">
-                                <h3 class="bento-title">Official Launch Campaign</h3>
-                                <p class="bento-desc">The main launch film for the collaboration and its Batch 1 collection.</p>
-                                <div class="bento-actions">
-                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
-                                    </button>
-                                    <a href="https://www.instagram.com/reel/DVzw_eLE5dY/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
-                                    <button class="bento-btn bento-stats-toggle">
-                                        Stats
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-                                    </button>
-                                </div>
-                                <div class="bento-stats-panel">
-                                    <div class="bento-stat"><span class="stat-val">22.6K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
-                                    <div class="bento-stat"><span class="stat-val">346</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
-                                    <div class="bento-stat"><span class="stat-val">47</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
-                                    <div class="bento-stat"><span class="stat-val">69</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
-                                    <div class="bento-stat"><span class="stat-val">21</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
-                                    <div class="bento-stat"><span class="stat-val">40</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item 2 (Small) -->
-                        <div class="bento-item">
-                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster-bento-2.webp"><source src="/assets/videos/project/torch/teaser-1.mp4" type="video/mp4"></video>
-                            <div class="bento-overlay">
-                                <h3 class="bento-title">Teaser 1: Collaboration Reveal</h3>
-                                <p class="bento-desc">A suspense-driven teaser introducing the collaboration through minimal visuals.</p>
-                                <div class="bento-actions">
-                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
-                                    </button>
-                                    <a href="https://www.instagram.com/reel/DUxvtcBkzmL/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
-                                    <button class="bento-btn bento-stats-toggle">
-                                        Stats
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-                                    </button>
-                                </div>
-                                <div class="bento-stats-panel">
-                                    <div class="bento-stat"><span class="stat-val">340K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
-                                    <div class="bento-stat"><span class="stat-val">22K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
-                                    <div class="bento-stat"><span class="stat-val">450</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
-                                    <div class="bento-stat"><span class="stat-val">1.2K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
-                                    <div class="bento-stat"><span class="stat-val">3.1K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
-                                    <div class="bento-stat"><span class="stat-val">40</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item 3 (Small) -->
-                        <div class="bento-item">
-                             <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster-bento-3.webp"><source src="/assets/videos/project/torch/teaser-2.mp4" type="video/mp4"></video>
-                            <div class="bento-overlay">
-                                <h3 class="bento-title">Teaser 2: Silhouette Reveal</h3>
-                                <p class="bento-desc">A silhouette teaser building anticipation before the product reveal.</p>
-                                <div class="bento-actions">
-                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
-                                    </button>
-                                    <a href="https://www.instagram.com/reel/DVqPk7ik2E-/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
-                                    <button class="bento-btn bento-stats-toggle">
-                                        Stats
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-                                    </button>
-                                </div>
-                                <div class="bento-stats-panel">
-                                    <div class="bento-stat"><span class="stat-val">280K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
-                                    <div class="bento-stat"><span class="stat-val">18K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
-                                    <div class="bento-stat"><span class="stat-val">320</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
-                                    <div class="bento-stat"><span class="stat-val">800</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
-                                    <div class="bento-stat"><span class="stat-val">2.5K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
-                                    <div class="bento-stat"><span class="stat-val">40</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item 4 (Wide) -->
-                        <div class="bento-item is-wide">
-                             <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster_bento-4.webp"><source src="/assets/videos/project/torch/behind-the-design.mp4" type="video/mp4"></video>
-                            <div class="bento-overlay">
-                                <h3 class="bento-title">Behind the Design Story</h3>
-                                <p class="bento-desc">A behind-the-scenes piece on the creative direction and design process behind the collection.</p>
-                                <div class="bento-actions">
-                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
-                                    </button>
-                                    <a href="https://www.instagram.com/reel/DVJEnqHk_bx/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
-                                    <button class="bento-btn bento-stats-toggle">
-                                        Stats
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-                                    </button>
-                                </div>
-                                <div class="bento-stats-panel">
-                                    <div class="bento-stat"><span class="stat-val">317K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
-                                    <div class="bento-stat"><span class="stat-val">3,354</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
-                                    <div class="bento-stat"><span class="stat-val">166</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
-                                    <div class="bento-stat"><span class="stat-val">645</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
-                                    <div class="bento-stat"><span class="stat-val">234</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
-                                    <div class="bento-stat"><span class="stat-val">261</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. The Impact -->
-        <section id="impact" class="data-validation-section section-margin fade-in-section" aria-labelledby="impact-heading">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="section-headline-content-wrapper section-headline-margin" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-                        <div class="section-headline">
-                            <h2 id="impact-heading" class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">The Impact</h2>
-                        </div>
-                        <p class="about-paragraph" style="margin-top: 16px; max-width: 65ch;">Reach was helped by the Gundam IP's built-in audience. The number to watch is interaction volume: how many engaged once they landed.</p>
-                    </div>
-                    <div class="data-grid">
-                        <div class="data-item" tabindex="0">
-                            <div class="data-number">1.82M</div>
-                            <div class="data-label">IG Organic Views</div>
-                            <div class="metric-tooltip">Total organic Instagram views across the campaign, boosted by the Gundam IP's built-in reach.</div>
-                        </div>
-                        <div class="data-item" tabindex="0">
-                            <div class="data-number">4.7K+</div>
-                            <div class="data-label">Organic Interactions</div>
-                            <div class="metric-tooltip">Likes, comments, shares, and saves across the campaign.</div>
-                        </div>
-                        <div class="data-item" tabindex="0">
-                    <div class="data-number">317K</div>
-                    <div class="data-label">Views on "Behind the Design"</div>
-                    <div class="metric-tooltip">The behind-the-scenes piece outperformed the launch film on saves and reposts relative to its views.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Process & Craft -->
-        <section id="process" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="section-headlne-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Process &amp; Craft</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="bits-and-pieces-wrapper">
-                <div class="slider-wrapper">
-                    <div class="swiper bits-slider">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-1.webp" alt="Shooting Teaser Video" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-2.webp" alt="Production Setup" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-3.webp" alt="Editing Process" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-4.webp" alt="Color Grading" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-
-                            <!-- Next 4 slides for a full 8-item showcase -->
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-5.webp" alt="Editing Process" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-6.webp" alt="Shooting Using Green Screen" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-7.webp" alt="Shooting in Studio" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="photo-card">
-                                    <img src="/assets/images/project/torch/bts-8.webp" alt="Shooting in Studio" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-pagination"></div>
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- [NEW] Premium Client Testimonial -->
-        <section id="testimonial" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="cs-testimonial-inner">
-                        <!-- Premium Minimalist Quote Icon -->
-                        <svg class="cs-testimonial-icon" width="40" height="32" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M0 20.16C0 8.64 6.72 1.6 16.96 0L18.72 4.48C11.52 6.4 8.32 10.72 7.68 15.68C8.32 15.36 9.28 15.2 10.24 15.2C14.4 15.2 17.6 18.24 17.6 22.72C17.6 27.2 14.08 30.56 9.6 30.56C4.16 30.56 0 26.24 0 20.16ZM21.76 20.16C21.76 8.64 28.48 1.6 38.72 0L40.48 4.48C33.28 6.4 30.08 10.72 29.44 15.68C30.08 15.36 31.04 15.2 32 15.2C36.16 15.2 39.36 18.24 39.36 22.72C39.36 27.2 35.84 30.56 31.36 30.56C25.92 30.56 21.76 26.24 21.76 20.16Z" fill="currentColor"></path>
-                        </svg>
-
-                        <h3 class="cs-testimonial-quote">
-                            "As a videographer and editor, Dimas was highly collaborative throughout the project. He quickly understood the creative direction, was easy to guide, and consistently brought a clear vision to the final output.<br><br>What stood out most was his initiative and creative taste, often coming up with ideas and concepts before they were even requested."
-                        </h3>
-
-                        <div class="cs-testimonial-attribution">
-                            <!-- [NEW] Premium Avatar -->
-                            <div class="cs-testimonial-avatar-wrap">
-                                <img class="cs-testimonial-avatar" src="/assets/images/project/torch/client-testimoni.webp" loading="lazy" decoding="async" alt="Aldo Bangga Permana, Branding Creative Lead at Torch">
-                                <img class="cs-testimonial-brand-badge" src="/assets/images/home/torch-logo.svg" loading="lazy" decoding="async" alt="Torch logo">
-                            </div>
-                            <span class="cs-testimonial-name">Aldo Bangga Permana</span>
-                            <span class="cs-testimonial-role">Branding Creative Lead, Torch</span>
-                            <span class="cs-testimonial-translated">Translated from Indonesian</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Key Insights (Refactored to Paragraph Style) -->
-        <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <!-- [UPDATED] Layout changed to paragraph style (Like Overview) -->
-                    <div class="about-layout-grid">
-                        <div class="about-sidebar">
-                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Insights</div>
-                        </div>
-                        <div class="about-main-content">
-                            <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
-                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
-                                    <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Process Can Be Part of the Story</h3>
-                                    <p class="about-paragraph" style="margin-bottom: 0;">The strongest piece was Behind the Design at 317K views, not the main announcement. The audience wanted to see how the collaboration came together.</p>
-                                </div>
-                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
-                                    <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Authenticity Comes From the Details</h3>
-                                    <p class="about-paragraph" style="margin-bottom: 0;">Color, pacing, and atmosphere were enough to connect to the franchise without reproducing it literally.</p>
-                                </div>
-                                <div>
-                                    <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Adaptation Is Part of the Craft</h3>
-                                    <p class="about-paragraph" style="margin-bottom: 0;">Different shoots produced different footage. Post-production made it feel like one body of work.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Credits -->
-        <section id="credits" class="section-margin fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="credits-divider"></div>
-                    <div class="section-headline-content-wrapper section-headline-margin">
-                        <div class="section-headline">
-                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
-                        </div>
-                    </div>
-                    <div class="credits-grid">
-                        <div class="credits-group">
-                            <h3 class="credits-role">Creative Direction</h3>
-                            <ul class="credits-list">
-                                <li><a href="https://www.linkedin.com/in/reza-lazuardi-42279732/?skipRedirect=true" target="_blank" rel="noopener noreferrer">Reza Lazuardi</a> <span>(Senior Brand &amp; Creative Manager)</span></li>
-                                <li><a href="https://www.linkedin.com/in/aldo-bangga-permana-42737840/" target="_blank" rel="noopener noreferrer">Aldo Bangga Permana</a> <span>(Branding Creative Lead)</span></li>
-                                <li><a href="https://www.linkedin.com/in/irfan-noormansyah-9170b6113/" target="_blank" rel="noopener noreferrer">Irfan</a> <span>(Assistant Manager, Operations)</span></li>
-                            </ul>
-                        </div>
-
-                        <div class="credits-group">
-                            <h3 class="credits-role">Production</h3>
-                            <ul class="credits-list">
-                                <li><a href="https://www.linkedin.com/in/ridwan-pradana-mail/" target="_blank" rel="noopener noreferrer">Ridwan Pradana</a> <span>(Project Manager)</span></li>
-                                <li><a href="https://linkedin.com/in/alfenda" target="_blank" rel="noopener noreferrer">Alfenda</a> <span>(Video Producer)</span></li>
-                                <li><a href="https://www.linkedin.com/in/dimasghadavi" target="_blank" rel="noopener noreferrer">M. Dimas Krisnadhita Ghadavi</a> <span>(Videographer &amp; Editor)</span></li>
-                                <li><a href="https://linkedin.com/in/saffa" target="_blank" rel="noopener noreferrer">Saffa</a> <span>(Production Support)</span></li>
-                            </ul>
-                        </div>
-
-                        <div class="credits-group">
-                            <h3 class="credits-role">Storytelling</h3>
-                            <ul class="credits-list">
-                                <li><a href="https://linkedin.com/in/ikhsan" target="_blank" rel="noopener noreferrer">Ikhsan</a> <span>(Branding Storyteller)</span></li>
-                                <li><a href="https://linkedin.com/in/ranna" target="_blank" rel="noopener noreferrer">Ranna</a> <span>(Fulfillment Storyteller)</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. Next Project Navigation -->
-        <section class="next-project-section fade-in-section">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <a href="/portfolio/2026/torch-main-cantik" class="next-project-link">
-                    <span class="next-label">Next Project</span>
-                    <h2 class="next-title">Torch Main Cantik</h2>
-                </a>
-            </div>
-        </section>
-
-        <!-- Footer will be injected here -->
-        <div id="footer-container"><Footer /></div>
-    </main>
-
-    <!-- MDKG Widget Container -->
-    <div id="mdkg-widget-container"></div>
-
-    <!-- Lightbox Modal (Required for Fullscreen Image) -->
-    <div id="lightbox-modal" class="lightbox-modal">
-        <span class="lightbox-close" role="button" tabindex="0" aria-label="Close">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </span>
-        <img class="lightbox-content" id="lightbox-img" alt="Full Screen View">
-    </div>
-
-    <!-- [NEW] Video Modal (For Bento Grid Vertical Videos) -->
-    <div id="video-modal" class="lightbox-modal">
-        <span class="lightbox-close video-modal-close" role="button" tabindex="0" aria-label="Close">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </span>
-        <div class="video-modal-content">
-            <video id="modal-video-player" controls="" autoplay="" playsinline="" loop=""></video>
         </div>
-    </div>
+    </section>
 
-                                    <script is:inline>
-        // Script for Before/After Color Grading Slider
-        document.addEventListener('DOMContentLoaded', () => {
-            const gradeSliders = document.querySelectorAll('.color-grade-slider');
-            gradeSliders.forEach(container => {
-                const input = container.querySelector('.grade-slider-input');
-                const rawWrapper = container.querySelector('.raw-image-wrapper');
-                const handle = container.querySelector('.slider-handle');
-                const dragHint = container.querySelector('.drag-hint');
-                const afterLabelWrapper = container.querySelector('.after-label-wrapper');
+    <!-- 5. Campaign Outputs (Bento Grid) -->
+    <section id="outputs" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Outputs</h2>
+                    </div>
+                </div>
+                <div class="bento-grid">
+                    <!-- Item 1 (Large) -->
+                    <div class="bento-item is-wide">
+                        <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster_bento-1.webp"><source src="/assets/videos/project/torch/campaign-launch.mp4" type="video/mp4"></video>
+                        <div class="bento-overlay">
+                            <h3 class="bento-title">Official Launch Campaign</h3>
+                            <p class="bento-desc">The main launch film for the collaboration and its Batch 1 collection.</p>
+                            <div class="bento-actions">
+                                <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                </button>
+                                <a href="https://www.instagram.com/reel/DVzw_eLE5dY/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                <button class="bento-btn bento-stats-toggle">
+                                    Stats
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                </button>
+                            </div>
+                            <div class="bento-stats-panel">
+                                <div class="bento-stat"><span class="stat-val">22.6K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                <div class="bento-stat"><span class="stat-val">346</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                <div class="bento-stat"><span class="stat-val">47</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                <div class="bento-stat"><span class="stat-val">69</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                <div class="bento-stat"><span class="stat-val">21</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                <div class="bento-stat"><span class="stat-val">40</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 2 (Small) -->
+                    <div class="bento-item">
+                        <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster-bento-2.webp"><source src="/assets/videos/project/torch/teaser-1.mp4" type="video/mp4"></video>
+                        <div class="bento-overlay">
+                            <h3 class="bento-title">Teaser 1: Collaboration Reveal</h3>
+                            <p class="bento-desc">A suspense-driven teaser introducing the collaboration through minimal visuals.</p>
+                            <div class="bento-actions">
+                                <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                </button>
+                                <a href="https://www.instagram.com/reel/DUxvtcBkzmL/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                <button class="bento-btn bento-stats-toggle">
+                                    Stats
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                </button>
+                            </div>
+                            <div class="bento-stats-panel">
+                                <div class="bento-stat"><span class="stat-val">340K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                <div class="bento-stat"><span class="stat-val">22K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                <div class="bento-stat"><span class="stat-val">450</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                <div class="bento-stat"><span class="stat-val">1.2K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                <div class="bento-stat"><span class="stat-val">3.1K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                <div class="bento-stat"><span class="stat-val">40</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 3 (Small) -->
+                    <div class="bento-item">
+                         <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster-bento-3.webp"><source src="/assets/videos/project/torch/teaser-2.mp4" type="video/mp4"></video>
+                        <div class="bento-overlay">
+                            <h3 class="bento-title">Teaser 2: Silhouette Reveal</h3>
+                            <p class="bento-desc">A silhouette teaser building anticipation before the product reveal.</p>
+                            <div class="bento-actions">
+                                <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                </button>
+                                <a href="https://www.instagram.com/reel/DVqPk7ik2E-/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                <button class="bento-btn bento-stats-toggle">
+                                    Stats
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                </button>
+                            </div>
+                            <div class="bento-stats-panel">
+                                <div class="bento-stat"><span class="stat-val">280K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                <div class="bento-stat"><span class="stat-val">18K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                <div class="bento-stat"><span class="stat-val">320</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                <div class="bento-stat"><span class="stat-val">800</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                <div class="bento-stat"><span class="stat-val">2.5K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                <div class="bento-stat"><span class="stat-val">40</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 4 (Wide) -->
+                    <div class="bento-item is-wide">
+                         <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/torch/poster_bento-4.webp"><source src="/assets/videos/project/torch/behind-the-design.mp4" type="video/mp4"></video>
+                        <div class="bento-overlay">
+                            <h3 class="bento-title">Behind the Design Story</h3>
+                            <p class="bento-desc">A behind-the-scenes piece on the creative direction and design process behind the collection.</p>
+                            <div class="bento-actions">
+                                <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                </button>
+                                <a href="https://www.instagram.com/reel/DVJEnqHk_bx/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                <button class="bento-btn bento-stats-toggle">
+                                    Stats
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                </button>
+                            </div>
+                            <div class="bento-stats-panel">
+                                <div class="bento-stat"><span class="stat-val">317K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                <div class="bento-stat"><span class="stat-val">3,354</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                <div class="bento-stat"><span class="stat-val">166</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                <div class="bento-stat"><span class="stat-val">645</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                <div class="bento-stat"><span class="stat-val">234</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                <div class="bento-stat"><span class="stat-val">261</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                // Base Slider Logic — rAF-batched so rapid drag events don't each force a synchronous layout/paint
-                let pendingVal = null, rafScheduled = false;
-                input.addEventListener('input', (e) => {
-                    pendingVal = e.target.value;
-                    if (rafScheduled) return;
-                    rafScheduled = true;
-                    requestAnimationFrame(() => {
-                        rawWrapper.style.width = `${pendingVal}%`;
-                        handle.style.left = `${pendingVal}%`;
-                        // Mirror of rawWrapper's clip, inverted: starts at the handle position
-                        // and fills the rest, so it shrinks to nothing (clipping the After
-                        // label with it) as the handle approaches 100%.
-                        if (afterLabelWrapper) {
-                            afterLabelWrapper.style.left = `${pendingVal}%`;
-                            afterLabelWrapper.style.width = `${100 - pendingVal}%`;
-                        }
-                        rafScheduled = false;
+    <!-- 6. The Impact -->
+    <section id="impact" class="data-validation-section section-margin fade-in-section" aria-labelledby="impact-heading">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="section-headline-content-wrapper section-headline-margin" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div class="section-headline">
+                        <h2 id="impact-heading" class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">The Impact</h2>
+                    </div>
+                    <p class="about-paragraph" style="margin-top: 16px; max-width: 65ch;">Reach was helped by the Gundam IP's built-in audience. The number to watch is interaction volume: how many engaged once they landed.</p>
+                </div>
+                <div class="data-grid">
+                    <div class="data-item" tabindex="0">
+                        <div class="data-number">1.82M</div>
+                        <div class="data-label">IG Organic Views</div>
+                        <div class="metric-tooltip">Total organic Instagram views across the campaign, boosted by the Gundam IP's built-in reach.</div>
+                    </div>
+                    <div class="data-item" tabindex="0">
+                        <div class="data-number">4.7K+</div>
+                        <div class="data-label">Organic Interactions</div>
+                        <div class="metric-tooltip">Likes, comments, shares, and saves across the campaign.</div>
+                    </div>
+                    <div class="data-item" tabindex="0">
+                <div class="data-number">317K</div>
+                <div class="data-label">Views on "Behind the Design"</div>
+                <div class="metric-tooltip">The behind-the-scenes piece outperformed the launch film on saves and reposts relative to its views.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Process & Craft -->
+    <section id="process" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="section-headlne-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Process &amp; Craft</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bits-and-pieces-wrapper">
+            <div class="slider-wrapper">
+                <div class="swiper bits-slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-1.webp" alt="Shooting Teaser Video" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-2.webp" alt="Production Setup" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-3.webp" alt="Editing Process" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-4.webp" alt="Color Grading" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+
+                        <!-- Next 4 slides for a full 8-item showcase -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-5.webp" alt="Editing Process" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-6.webp" alt="Shooting Using Green Screen" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-7.webp" alt="Shooting in Studio" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="/assets/images/project/torch/bts-8.webp" alt="Shooting in Studio" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [NEW] Premium Client Testimonial -->
+    <section id="testimonial" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="cs-testimonial-inner">
+                    <!-- Premium Minimalist Quote Icon -->
+                    <svg class="cs-testimonial-icon" width="40" height="32" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 20.16C0 8.64 6.72 1.6 16.96 0L18.72 4.48C11.52 6.4 8.32 10.72 7.68 15.68C8.32 15.36 9.28 15.2 10.24 15.2C14.4 15.2 17.6 18.24 17.6 22.72C17.6 27.2 14.08 30.56 9.6 30.56C4.16 30.56 0 26.24 0 20.16ZM21.76 20.16C21.76 8.64 28.48 1.6 38.72 0L40.48 4.48C33.28 6.4 30.08 10.72 29.44 15.68C30.08 15.36 31.04 15.2 32 15.2C36.16 15.2 39.36 18.24 39.36 22.72C39.36 27.2 35.84 30.56 31.36 30.56C25.92 30.56 21.76 26.24 21.76 20.16Z" fill="currentColor"></path>
+                    </svg>
+
+                    <h3 class="cs-testimonial-quote">
+                        "As a videographer and editor, Dimas was highly collaborative throughout the project. He quickly understood the creative direction, was easy to guide, and consistently brought a clear vision to the final output.<br><br>What stood out most was his initiative and creative taste, often coming up with ideas and concepts before they were even requested."
+                    </h3>
+
+                    <div class="cs-testimonial-attribution">
+                        <!-- [NEW] Premium Avatar -->
+                        <div class="cs-testimonial-avatar-wrap">
+                            <img class="cs-testimonial-avatar" src="/assets/images/project/torch/client-testimoni.webp" loading="lazy" decoding="async" alt="Aldo Bangga Permana, Branding Creative Lead at Torch">
+                            <img class="cs-testimonial-brand-badge" src="/assets/images/home/torch-logo.svg" loading="lazy" decoding="async" alt="Torch logo">
+                        </div>
+                        <span class="cs-testimonial-name">Aldo Bangga Permana</span>
+                        <span class="cs-testimonial-role">Branding Creative Lead, Torch</span>
+                        <span class="cs-testimonial-translated">Translated from Indonesian</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Key Insights (Refactored to Paragraph Style) -->
+    <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <!-- [UPDATED] Layout changed to paragraph style (Like Overview) -->
+                <div class="about-layout-grid">
+                    <div class="about-sidebar">
+                        <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Insights</div>
+                    </div>
+                    <div class="about-main-content">
+                        <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
+                            <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Process Can Be Part of the Story</h3>
+                                <p class="about-paragraph" style="margin-bottom: 0;">The strongest piece was Behind the Design at 317K views, not the main announcement. The audience wanted to see how the collaboration came together.</p>
+                            </div>
+                            <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Authenticity Comes From the Details</h3>
+                                <p class="about-paragraph" style="margin-bottom: 0;">Color, pacing, and atmosphere were enough to connect to the franchise without reproducing it literally.</p>
+                            </div>
+                            <div>
+                                <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Adaptation Is Part of the Craft</h3>
+                                <p class="about-paragraph" style="margin-bottom: 0;">Different shoots produced different footage. Post-production made it feel like one body of work.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Credits -->
+    <section id="credits" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="credits-divider"></div>
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
+                    </div>
+                </div>
+                <div class="credits-grid">
+                    <div class="credits-group">
+                        <h3 class="credits-role">Creative Direction</h3>
+                        <ul class="credits-list">
+                            <li><a href="https://www.linkedin.com/in/reza-lazuardi-42279732/?skipRedirect=true" target="_blank" rel="noopener noreferrer">Reza Lazuardi</a> <span>(Senior Brand &amp; Creative Manager)</span></li>
+                            <li><a href="https://www.linkedin.com/in/aldo-bangga-permana-42737840/" target="_blank" rel="noopener noreferrer">Aldo Bangga Permana</a> <span>(Branding Creative Lead)</span></li>
+                            <li><a href="https://www.linkedin.com/in/irfan-noormansyah-9170b6113/" target="_blank" rel="noopener noreferrer">Irfan</a> <span>(Assistant Manager, Operations)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="credits-group">
+                        <h3 class="credits-role">Production</h3>
+                        <ul class="credits-list">
+                            <li><a href="https://www.linkedin.com/in/ridwan-pradana-mail/" target="_blank" rel="noopener noreferrer">Ridwan Pradana</a> <span>(Project Manager)</span></li>
+                            <li><a href="https://linkedin.com/in/alfenda" target="_blank" rel="noopener noreferrer">Alfenda</a> <span>(Video Producer)</span></li>
+                            <li><a href="https://www.linkedin.com/in/dimasghadavi" target="_blank" rel="noopener noreferrer">M. Dimas Krisnadhita Ghadavi</a> <span>(Videographer &amp; Editor)</span></li>
+                            <li><a href="https://linkedin.com/in/saffa" target="_blank" rel="noopener noreferrer">Saffa</a> <span>(Production Support)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="credits-group">
+                        <h3 class="credits-role">Storytelling</h3>
+                        <ul class="credits-list">
+                            <li><a href="https://linkedin.com/in/ikhsan" target="_blank" rel="noopener noreferrer">Ikhsan</a> <span>(Branding Storyteller)</span></li>
+                            <li><a href="https://linkedin.com/in/ranna" target="_blank" rel="noopener noreferrer">Ranna</a> <span>(Fulfillment Storyteller)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <Fragment slot="after">
+        <!-- Lightbox Modal (Required for Fullscreen Image) -->
+        <div id="lightbox-modal" class="lightbox-modal">
+            <span class="lightbox-close" role="button" tabindex="0" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </span>
+            <img class="lightbox-content" id="lightbox-img" alt="Full Screen View">
+        </div>
+
+        <!-- [NEW] Video Modal (For Bento Grid Vertical Videos) -->
+        <div id="video-modal" class="lightbox-modal">
+            <span class="lightbox-close video-modal-close" role="button" tabindex="0" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </span>
+            <div class="video-modal-content">
+                <video id="modal-video-player" controls="" autoplay="" playsinline="" loop=""></video>
+            </div>
+        </div>
+
+                                        <script is:inline>
+            // Script for Before/After Color Grading Slider
+            document.addEventListener('DOMContentLoaded', () => {
+                const gradeSliders = document.querySelectorAll('.color-grade-slider');
+                gradeSliders.forEach(container => {
+                    const input = container.querySelector('.grade-slider-input');
+                    const rawWrapper = container.querySelector('.raw-image-wrapper');
+                    const handle = container.querySelector('.slider-handle');
+                    const dragHint = container.querySelector('.drag-hint');
+                    const afterLabelWrapper = container.querySelector('.after-label-wrapper');
+
+                    // Base Slider Logic — rAF-batched so rapid drag events don't each force a synchronous layout/paint
+                    let pendingVal = null, rafScheduled = false;
+                    input.addEventListener('input', (e) => {
+                        pendingVal = e.target.value;
+                        if (rafScheduled) return;
+                        rafScheduled = true;
+                        requestAnimationFrame(() => {
+                            rawWrapper.style.width = `${pendingVal}%`;
+                            handle.style.left = `${pendingVal}%`;
+                            // Mirror of rawWrapper's clip, inverted: starts at the handle position
+                            // and fills the rest, so it shrinks to nothing (clipping the After
+                            // label with it) as the handle approaches 100%.
+                            if (afterLabelWrapper) {
+                                afterLabelWrapper.style.left = `${pendingVal}%`;
+                                afterLabelWrapper.style.width = `${100 - pendingVal}%`;
+                            }
+                            rafScheduled = false;
+                        });
                     });
-                });
 
-                // Native <input type="range"> only drags from the thumb — it won't jump when you
-                // click elsewhere on the track. The input is now pointer-events:none and this
-                // transparent hit-area drives it instead.
-                const hitArea = container.querySelector('.grade-slider-hitarea');
-                const setFromClientX = (clientX) => {
-                    const rect = hitArea.getBoundingClientRect();
-                    const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
-                    input.value = pct;
-                    input.dispatchEvent(new Event('input', { bubbles: true }));
-                };
-                // [FIX] A bare click/tap anywhere used to snap the compare position instantly,
-                // which felt jumpy rather than deliberate. Now the slider only moves once the
-                // pointer has actually moved past a small threshold — a tap or click that
-                // releases without crossing it does nothing, so the handle only responds to an
-                // intentional hold-and-drag, on both mouse and touch.
-                const DRAG_THRESHOLD = 6;
-                let pointerDownX = null;
-                let isDragging = false;
-                hitArea.addEventListener('pointerdown', (e) => {
-                    hitArea.setPointerCapture(e.pointerId);
-                    pointerDownX = e.clientX;
-                    isDragging = false;
-                });
-                hitArea.addEventListener('pointermove', (e) => {
-                    if (e.buttons !== 1 || pointerDownX === null) return;
-                    if (!isDragging) {
-                        if (Math.abs(e.clientX - pointerDownX) < DRAG_THRESHOLD) return;
-                        isDragging = true;
-                    }
-                    setFromClientX(e.clientX);
-                });
-                // A plain tap landing in the left/right 15% of the hit area (at any height,
-                // not just on the small prev/next arrow icons) still jumps to the
-                // previous/next frame.
-                const EDGE_ZONE = 0.15;
-                hitArea.addEventListener('pointerup', (e) => {
-                    if (pointerDownX === null) return;
-                    const wasDragging = isDragging;
-                    pointerDownX = null;
-                    isDragging = false;
-                    if (wasDragging) return; // handle already moved during the drag
-
-                    const rect = hitArea.getBoundingClientRect();
-                    const pct = (e.clientX - rect.left) / rect.width;
-                    if (pct <= EDGE_ZONE) {
-                        container.querySelector('.prev-btn')?.click();
-                    } else if (pct >= 1 - EDGE_ZONE) {
-                        container.querySelector('.next-btn')?.click();
-                    }
-                });
-
-                // "DRAG" hint follows the handle with a lagging spring, like it's tethered rather than glued
-                if (dragHint) {
-                    let hintX = 0, hintVel = 0, lastInputVal = Number(input.value);
-                    const stiffness = 0.18, damping = 0.72;
-                    const springLoop = () => {
-                        const targetX = (Number(input.value) - lastInputVal) * -2.2; // nudge opposite the drag direction, then spring back to 0
-                        const force = (targetX - hintX) * stiffness;
-                        hintVel = (hintVel + force) * damping;
-                        hintX += hintVel;
-                        dragHint.style.transform = `translateX(calc(-50% + ${hintX.toFixed(2)}px))`;
-                        lastInputVal = Number(input.value);
-                        requestAnimationFrame(springLoop);
+                    // Native <input type="range"> only drags from the thumb — it won't jump when you
+                    // click elsewhere on the track. The input is now pointer-events:none and this
+                    // transparent hit-area drives it instead.
+                    const hitArea = container.querySelector('.grade-slider-hitarea');
+                    const setFromClientX = (clientX) => {
+                        const rect = hitArea.getBoundingClientRect();
+                        const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+                        input.value = pct;
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
                     };
-                    requestAnimationFrame(springLoop);
-                }
+                    // [FIX] A bare click/tap anywhere used to snap the compare position instantly,
+                    // which felt jumpy rather than deliberate. Now the slider only moves once the
+                    // pointer has actually moved past a small threshold — a tap or click that
+                    // releases without crossing it does nothing, so the handle only responds to an
+                    // intentional hold-and-drag, on both mouse and touch.
+                    const DRAG_THRESHOLD = 6;
+                    let pointerDownX = null;
+                    let isDragging = false;
+                    hitArea.addEventListener('pointerdown', (e) => {
+                        hitArea.setPointerCapture(e.pointerId);
+                        pointerDownX = e.clientX;
+                        isDragging = false;
+                    });
+                    hitArea.addEventListener('pointermove', (e) => {
+                        if (e.buttons !== 1 || pointerDownX === null) return;
+                        if (!isDragging) {
+                            if (Math.abs(e.clientX - pointerDownX) < DRAG_THRESHOLD) return;
+                            isDragging = true;
+                        }
+                        setFromClientX(e.clientX);
+                    });
+                    // A plain tap landing in the left/right 15% of the hit area (at any height,
+                    // not just on the small prev/next arrow icons) still jumps to the
+                    // previous/next frame.
+                    const EDGE_ZONE = 0.15;
+                    hitArea.addEventListener('pointerup', (e) => {
+                        if (pointerDownX === null) return;
+                        const wasDragging = isDragging;
+                        pointerDownX = null;
+                        isDragging = false;
+                        if (wasDragging) return; // handle already moved during the drag
 
-                // [NEW] Multiple Frames Logic
-                const afterAttr = container.getAttribute('data-after');
-                const beforeAttr = container.getAttribute('data-before');
-                const imagesAttr = container.getAttribute('data-images');
+                        const rect = hitArea.getBoundingClientRect();
+                        const pct = (e.clientX - rect.left) / rect.width;
+                        if (pct <= EDGE_ZONE) {
+                            container.querySelector('.prev-btn')?.click();
+                        } else if (pct >= 1 - EDGE_ZONE) {
+                            container.querySelector('.next-btn')?.click();
+                        }
+                    });
 
-                if (afterAttr && beforeAttr) {
-                    try {
-                        const afterImages = JSON.parse(afterAttr);
-                        const beforeImages = JSON.parse(beforeAttr);
-                        if (afterImages.length > 1) {
-                            let currentIndex = 0;
-                            const finalImg = container.querySelector('img'); // Gradasi Final
-                            const rawImg = rawWrapper.querySelector('img');  // Frame Mentah
-                            const prevBtn = container.querySelector('.prev-btn');
-                            const nextBtn = container.querySelector('.next-btn');
-                            const pagination = container.parentElement.querySelector('.grade-pagination');
+                    // "DRAG" hint follows the handle with a lagging spring, like it's tethered rather than glued
+                    if (dragHint) {
+                        let hintX = 0, hintVel = 0, lastInputVal = Number(input.value);
+                        const stiffness = 0.18, damping = 0.72;
+                        const springLoop = () => {
+                            const targetX = (Number(input.value) - lastInputVal) * -2.2; // nudge opposite the drag direction, then spring back to 0
+                            const force = (targetX - hintX) * stiffness;
+                            hintVel = (hintVel + force) * damping;
+                            hintX += hintVel;
+                            dragHint.style.transform = `translateX(calc(-50% + ${hintX.toFixed(2)}px))`;
+                            lastInputVal = Number(input.value);
+                            requestAnimationFrame(springLoop);
+                        };
+                        requestAnimationFrame(springLoop);
+                    }
 
-                            // Build dots
-                            if (pagination) {
-                                afterImages.forEach((_, i) => {
-                                    const dot = document.createElement('div');
-                                    dot.className = `grade-dot ${i === 0 ? 'active' : ''}`;
-                                    dot.addEventListener('click', () => { currentIndex = i; updateImage(currentIndex); });
-                                    pagination.appendChild(dot);
-                                });
-                            }
+                    // [NEW] Multiple Frames Logic
+                    const afterAttr = container.getAttribute('data-after');
+                    const beforeAttr = container.getAttribute('data-before');
+                    const imagesAttr = container.getAttribute('data-images');
 
-                            const updateImage = (index) => {
-                                // Update active dot immediately
+                    if (afterAttr && beforeAttr) {
+                        try {
+                            const afterImages = JSON.parse(afterAttr);
+                            const beforeImages = JSON.parse(beforeAttr);
+                            if (afterImages.length > 1) {
+                                let currentIndex = 0;
+                                const finalImg = container.querySelector('img'); // Gradasi Final
+                                const rawImg = rawWrapper.querySelector('img');  // Frame Mentah
+                                const prevBtn = container.querySelector('.prev-btn');
+                                const nextBtn = container.querySelector('.next-btn');
+                                const pagination = container.parentElement.querySelector('.grade-pagination');
+
+                                // Build dots
                                 if (pagination) {
-                                    pagination.querySelectorAll('.grade-dot').forEach((dot, i) => {
-                                        dot.classList.toggle('active', i === index);
+                                    afterImages.forEach((_, i) => {
+                                        const dot = document.createElement('div');
+                                        dot.className = `grade-dot ${i === 0 ? 'active' : ''}`;
+                                        dot.addEventListener('click', () => { currentIndex = i; updateImage(currentIndex); });
+                                        pagination.appendChild(dot);
                                     });
                                 }
 
-                                finalImg.src = afterImages[index]; rawImg.src = beforeImages[index];
-                            };
-
-                            // Preload every frame so switching is an instant already-decoded
-                            // swap instead of waiting on a fresh network/decode each time:
-                            // that wait (plus the old fade to opacity 0) showed as a white flash.
-                            [...afterImages, ...beforeImages].forEach(src => {
-                                const preloadImg = new Image();
-                                preloadImg.src = src;
-                            });
-
-                            prevBtn?.addEventListener('click', () => { currentIndex = (currentIndex > 0) ? currentIndex - 1 : afterImages.length - 1; updateImage(currentIndex); });
-                            nextBtn?.addEventListener('click', () => { currentIndex = (currentIndex < afterImages.length - 1) ? currentIndex + 1 : 0; updateImage(currentIndex); });
-                        } else {
-                            container.querySelector('.prev-btn')?.style.setProperty('display', 'none');
-                            container.querySelector('.next-btn')?.style.setProperty('display', 'none');
-                        }
-                    } catch(e) { console.error("Error parsing data-after/before", e); }
-                } else if (imagesAttr) {
-                    try {
-                        const images = JSON.parse(imagesAttr);
-                        if (images.length > 1) {
-                            let currentIndex = 0;
-                            const finalImg = container.querySelector('img'); // Gradasi Final
-                            const rawImg = rawWrapper.querySelector('img');  // Frame Mentah
-                            const prevBtn = container.querySelector('.prev-btn');
-                            const nextBtn = container.querySelector('.next-btn');
-                            const pagination = container.parentElement.querySelector('.grade-pagination');
-
-                            // Build dots
-                            if (pagination) {
-                                images.forEach((_, i) => {
-                                    const dot = document.createElement('div');
-                                    dot.className = `grade-dot ${i === 0 ? 'active' : ''}`;
-                                    dot.addEventListener('click', () => { currentIndex = i; updateImage(currentIndex); });
-                                    pagination.appendChild(dot);
-                                });
-                            }
-
-                            const updateImage = (index) => {
-                                // Update active dot immediately
-                                if (pagination) {
-                                    pagination.querySelectorAll('.grade-dot').forEach((dot, i) => {
-                                        dot.classList.toggle('active', i === index);
-                                    });
-                                }
-
-                                finalImg.style.opacity = 0; rawImg.style.opacity = 0; // Cross-fade effect
-                                setTimeout(() => {
-                                    finalImg.src = images[index]; rawImg.src = images[index];
-                                    finalImg.style.opacity = 1; rawImg.style.opacity = 1;
-                                }, 200);
-                            };
-
-                            finalImg.style.transition = 'opacity 0.2s ease';
-                            rawImg.style.transition = 'opacity 0.2s ease';
-
-                            prevBtn?.addEventListener('click', () => { currentIndex = (currentIndex > 0) ? currentIndex - 1 : images.length - 1; updateImage(currentIndex); });
-                            nextBtn?.addEventListener('click', () => { currentIndex = (currentIndex < images.length - 1) ? currentIndex + 1 : 0; updateImage(currentIndex); });
-                        } else {
-                            container.querySelector('.prev-btn')?.style.setProperty('display', 'none');
-                            container.querySelector('.next-btn')?.style.setProperty('display', 'none');
-                        }
-                    } catch(e) { console.error("Error parsing data-images", e); }
-                }
-            });
-        });
-    </script>
-    <script is:inline>
-        // Script for "The Solution" Section - Video Players & Scroll Animation
-        document.addEventListener('DOMContentLoaded', () => {
-            const solutionSection = document.getElementById('solution');
-            if (!solutionSection) return;
-
-            // 1. Initialize Video Players
-            // This reuses the video player logic from your other pages for consistency.
-            const formatTime = (time) => new Date(time * 1000).toISOString().slice(14, 19);
-
-            function setupVideoPlayer(playerWrapper) {
-                const video = playerWrapper.querySelector('.video-element');
-                const playPauseBtn = playerWrapper.querySelector('.video-play-pause-btn');
-                const muteBtn = playerWrapper.querySelector('.video-mute-btn');
-                const timeline = playerWrapper.querySelector('.video-timeline');
-                const currentTimeEl = playerWrapper.querySelector('.video-time-current');
-                const durationEl = playerWrapper.querySelector('.video-time-duration');
-                const fullscreenBtn = playerWrapper.querySelector('.video-fullscreen-btn');
-
-                if (!video) return;
-
-                playPauseBtn?.addEventListener('click', () => video.paused ? video.play() : video.pause());
-                video.addEventListener('play', () => playPauseBtn?.classList.add('is-playing'));
-                video.addEventListener('pause', () => playPauseBtn?.classList.remove('is-playing'));
-
-                muteBtn?.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    video.muted = !video.muted;
-                    muteBtn.classList.toggle('is-muted', video.muted);
-                });
-
-                const applyDuration = () => {
-                    if (!isFinite(video.duration) || video.duration <= 0) return;
-                    if (durationEl) durationEl.textContent = formatTime(video.duration);
-                    if (timeline) timeline.max = video.duration;
-                };
-                // readyState can already be >= HAVE_METADATA by the time this listener
-                // attaches (e.g. a cached video resolves metadata before JS runs), in which
-                // case 'loadedmetadata' never fires again and duration stayed stuck at
-                // 0:00 — check the current state immediately as well as listening for the
-                // event, so both the "already loaded" and "loads later" cases are covered.
-                video.addEventListener('loadedmetadata', applyDuration);
-                if (video.readyState >= 1) applyDuration();
-                video.addEventListener('timeupdate', () => {
-                    if (currentTimeEl) currentTimeEl.textContent = formatTime(video.currentTime);
-                    if (timeline) timeline.value = video.currentTime;
-                });
-                timeline?.addEventListener('input', () => video.currentTime = timeline.value);
-
-                // [FIX] Logika Toggle Fullscreen yang benar
-                fullscreenBtn?.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Mencegah bentrok dengan klik layar untuk play/pause
-                    if (!document.fullscreenElement) {
-                        playerWrapper.requestFullscreen().catch(err => console.error(err));
-                    } else if (document.exitFullscreen) {
-                        document.exitFullscreen().catch(err => console.error(err));
-                    }
-                });
-
-                // [NEW] Center Feedback Logic
-                const feedbackContainer = playerWrapper.querySelector('.video-center-feedback');
-                const playFeedback = feedbackContainer?.querySelector('.icon-feedback-play');
-                const pauseFeedback = feedbackContainer?.querySelector('.icon-feedback-pause');
-
-                const triggerFeedback = (action) => {
-                    if (!playFeedback || !pauseFeedback) return;
-                    playFeedback.classList.remove('animate');
-                    pauseFeedback.classList.remove('animate');
-                    void playFeedback.offsetWidth; // Force reflow
-                    (action === 'play' ? playFeedback : pauseFeedback).classList.add('animate');
-                };
-
-                const togglePlay = () => {
-                    if (video.paused) {
-                        video.play(); triggerFeedback('play');
-                    } else {
-                        video.pause(); triggerFeedback('pause');
-                    }
-                };
-                video.addEventListener('click', togglePlay);
-
-                const overlay = playerWrapper.querySelector('.video-hover-overlay');
-                overlay?.addEventListener('click', (e) => {
-                    if (e.target.closest('button') || e.target.closest('input')) return;
-                    togglePlay();
-                });
-            }
-
-            solutionSection.querySelectorAll('.video-player-wrapper').forEach(setupVideoPlayer);
-
-            // 2. Scroll-in Animation for each item
-            const items = solutionSection.querySelectorAll('.solution-video-item');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.2, rootMargin: "0px 0px -100px 0px" });
-
-            items.forEach(item => observer.observe(item));
-        });
-    </script>
-    <script is:inline>
-        // Script khusus untuk Bento Grid Stats & Play Toggle
-        document.addEventListener('DOMContentLoaded', () => {
-            const bentoGrid = document.querySelector('.bento-grid');
-            const videoModal = document.getElementById('video-modal');
-            const modalVideo = document.getElementById('modal-video-player');
-
-            const modalVideoContent = videoModal?.querySelector('.video-modal-content');
-
-            // Fungsi tutup modal
-            const closeVideoModal = () => {
-                if (videoModal) {
-                    videoModal.classList.remove('active');
-                    if (modalVideo) {
-                        modalVideo.pause();
-                        modalVideo.src = '';
-                    }
-                    modalVideoContent?.classList.remove('video-modal-content--landscape');
-                    document.body.style.overflow = '';
-                }
-            };
-
-            if (videoModal) {
-                videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
-                const closeBtn = videoModal.querySelector('.video-modal-close');
-                if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
-
-                // Menutup video modal dengan tombol Escape
-                document.addEventListener('keydown', (e) => { if (e.key === "Escape" && videoModal.classList.contains('active')) closeVideoModal(); });
-            }
-
-            if (bentoGrid) {
-                bentoGrid.addEventListener('click', (e) => {
-                    // Handle Stats Toggle
-                    const toggleBtn = e.target.closest('.bento-stats-toggle');
-                    if (toggleBtn) {
-                        e.preventDefault();
-                        const bentoItem = toggleBtn.closest('.bento-item');
-                        if (bentoItem) {
-                            const wasOpen = bentoItem.classList.contains('stats-open');
-                            bentoItem.classList.toggle('stats-open');
-                            toggleBtn.classList.toggle('active');
-
-                            const statElements = bentoItem.querySelectorAll('.stat-val');
-
-                            if (!wasOpen) { // If it's now being opened
-                                statElements.forEach(statEl => {
-                                    gsap.killTweensOf(statEl); // Kill previous animations
-
-                                    const originalText = statEl.dataset.originalValue || statEl.textContent;
-                                    if (!statEl.dataset.originalValue) {
-                                        statEl.dataset.originalValue = originalText;
+                                const updateImage = (index) => {
+                                    // Update active dot immediately
+                                    if (pagination) {
+                                        pagination.querySelectorAll('.grade-dot').forEach((dot, i) => {
+                                            dot.classList.toggle('active', i === index);
+                                        });
                                     }
 
-                                    const match = originalText.match(/^([^0-9]*)([0-9\.,]+)([^0-9]*)$/);
-                                    if (match && typeof gsap !== 'undefined') {
-                                        const prefix = match[1] || '';
-                                        const numericString = match[2].replace(/,/g, '');
-                                        const targetVal = parseFloat(numericString);
-                                        const suffix = match[3] || '';
+                                    finalImg.src = afterImages[index]; rawImg.src = beforeImages[index];
+                                };
 
-                                        const hasDecimals = match[2].includes('.');
-                                        const decimals = hasDecimals ? match[2].split('.')[1].length : 0;
+                                // Preload every frame so switching is an instant already-decoded
+                                // swap instead of waiting on a fresh network/decode each time:
+                                // that wait (plus the old fade to opacity 0) showed as a white flash.
+                                [...afterImages, ...beforeImages].forEach(src => {
+                                    const preloadImg = new Image();
+                                    preloadImg.src = src;
+                                });
 
-                                        let proxy = { val: 0 };
-                                        gsap.to(proxy, {
-                                            val: targetVal,
-                                            duration: 1.2,
-                                            ease: "power2.out",
-                                            onUpdate: () => {
-                                                let current;
-                                                if (hasDecimals) {
-                                                    current = proxy.val.toFixed(decimals);
-                                                } else {
-                                                    current = Math.floor(proxy.val).toLocaleString('en-US');
+                                prevBtn?.addEventListener('click', () => { currentIndex = (currentIndex > 0) ? currentIndex - 1 : afterImages.length - 1; updateImage(currentIndex); });
+                                nextBtn?.addEventListener('click', () => { currentIndex = (currentIndex < afterImages.length - 1) ? currentIndex + 1 : 0; updateImage(currentIndex); });
+                            } else {
+                                container.querySelector('.prev-btn')?.style.setProperty('display', 'none');
+                                container.querySelector('.next-btn')?.style.setProperty('display', 'none');
+                            }
+                        } catch(e) { console.error("Error parsing data-after/before", e); }
+                    } else if (imagesAttr) {
+                        try {
+                            const images = JSON.parse(imagesAttr);
+                            if (images.length > 1) {
+                                let currentIndex = 0;
+                                const finalImg = container.querySelector('img'); // Gradasi Final
+                                const rawImg = rawWrapper.querySelector('img');  // Frame Mentah
+                                const prevBtn = container.querySelector('.prev-btn');
+                                const nextBtn = container.querySelector('.next-btn');
+                                const pagination = container.parentElement.querySelector('.grade-pagination');
+
+                                // Build dots
+                                if (pagination) {
+                                    images.forEach((_, i) => {
+                                        const dot = document.createElement('div');
+                                        dot.className = `grade-dot ${i === 0 ? 'active' : ''}`;
+                                        dot.addEventListener('click', () => { currentIndex = i; updateImage(currentIndex); });
+                                        pagination.appendChild(dot);
+                                    });
+                                }
+
+                                const updateImage = (index) => {
+                                    // Update active dot immediately
+                                    if (pagination) {
+                                        pagination.querySelectorAll('.grade-dot').forEach((dot, i) => {
+                                            dot.classList.toggle('active', i === index);
+                                        });
+                                    }
+
+                                    finalImg.style.opacity = 0; rawImg.style.opacity = 0; // Cross-fade effect
+                                    setTimeout(() => {
+                                        finalImg.src = images[index]; rawImg.src = images[index];
+                                        finalImg.style.opacity = 1; rawImg.style.opacity = 1;
+                                    }, 200);
+                                };
+
+                                finalImg.style.transition = 'opacity 0.2s ease';
+                                rawImg.style.transition = 'opacity 0.2s ease';
+
+                                prevBtn?.addEventListener('click', () => { currentIndex = (currentIndex > 0) ? currentIndex - 1 : images.length - 1; updateImage(currentIndex); });
+                                nextBtn?.addEventListener('click', () => { currentIndex = (currentIndex < images.length - 1) ? currentIndex + 1 : 0; updateImage(currentIndex); });
+                            } else {
+                                container.querySelector('.prev-btn')?.style.setProperty('display', 'none');
+                                container.querySelector('.next-btn')?.style.setProperty('display', 'none');
+                            }
+                        } catch(e) { console.error("Error parsing data-images", e); }
+                    }
+                });
+            });
+        </script>
+        <script is:inline>
+            // Script for "The Solution" Section - Video Players & Scroll Animation
+            document.addEventListener('DOMContentLoaded', () => {
+                const solutionSection = document.getElementById('solution');
+                if (!solutionSection) return;
+
+                // 1. Initialize Video Players
+                // This reuses the video player logic from your other pages for consistency.
+                const formatTime = (time) => new Date(time * 1000).toISOString().slice(14, 19);
+
+                function setupVideoPlayer(playerWrapper) {
+                    const video = playerWrapper.querySelector('.video-element');
+                    const playPauseBtn = playerWrapper.querySelector('.video-play-pause-btn');
+                    const muteBtn = playerWrapper.querySelector('.video-mute-btn');
+                    const timeline = playerWrapper.querySelector('.video-timeline');
+                    const currentTimeEl = playerWrapper.querySelector('.video-time-current');
+                    const durationEl = playerWrapper.querySelector('.video-time-duration');
+                    const fullscreenBtn = playerWrapper.querySelector('.video-fullscreen-btn');
+
+                    if (!video) return;
+
+                    playPauseBtn?.addEventListener('click', () => video.paused ? video.play() : video.pause());
+                    video.addEventListener('play', () => playPauseBtn?.classList.add('is-playing'));
+                    video.addEventListener('pause', () => playPauseBtn?.classList.remove('is-playing'));
+
+                    muteBtn?.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        video.muted = !video.muted;
+                        muteBtn.classList.toggle('is-muted', video.muted);
+                    });
+
+                    const applyDuration = () => {
+                        if (!isFinite(video.duration) || video.duration <= 0) return;
+                        if (durationEl) durationEl.textContent = formatTime(video.duration);
+                        if (timeline) timeline.max = video.duration;
+                    };
+                    // readyState can already be >= HAVE_METADATA by the time this listener
+                    // attaches (e.g. a cached video resolves metadata before JS runs), in which
+                    // case 'loadedmetadata' never fires again and duration stayed stuck at
+                    // 0:00 — check the current state immediately as well as listening for the
+                    // event, so both the "already loaded" and "loads later" cases are covered.
+                    video.addEventListener('loadedmetadata', applyDuration);
+                    if (video.readyState >= 1) applyDuration();
+                    video.addEventListener('timeupdate', () => {
+                        if (currentTimeEl) currentTimeEl.textContent = formatTime(video.currentTime);
+                        if (timeline) timeline.value = video.currentTime;
+                    });
+                    timeline?.addEventListener('input', () => video.currentTime = timeline.value);
+
+                    // [FIX] Logika Toggle Fullscreen yang benar
+                    fullscreenBtn?.addEventListener('click', (e) => {
+                        e.stopPropagation(); // Mencegah bentrok dengan klik layar untuk play/pause
+                        if (!document.fullscreenElement) {
+                            playerWrapper.requestFullscreen().catch(err => console.error(err));
+                        } else if (document.exitFullscreen) {
+                            document.exitFullscreen().catch(err => console.error(err));
+                        }
+                    });
+
+                    // [NEW] Center Feedback Logic
+                    const feedbackContainer = playerWrapper.querySelector('.video-center-feedback');
+                    const playFeedback = feedbackContainer?.querySelector('.icon-feedback-play');
+                    const pauseFeedback = feedbackContainer?.querySelector('.icon-feedback-pause');
+
+                    const triggerFeedback = (action) => {
+                        if (!playFeedback || !pauseFeedback) return;
+                        playFeedback.classList.remove('animate');
+                        pauseFeedback.classList.remove('animate');
+                        void playFeedback.offsetWidth; // Force reflow
+                        (action === 'play' ? playFeedback : pauseFeedback).classList.add('animate');
+                    };
+
+                    const togglePlay = () => {
+                        if (video.paused) {
+                            video.play(); triggerFeedback('play');
+                        } else {
+                            video.pause(); triggerFeedback('pause');
+                        }
+                    };
+                    video.addEventListener('click', togglePlay);
+
+                    const overlay = playerWrapper.querySelector('.video-hover-overlay');
+                    overlay?.addEventListener('click', (e) => {
+                        if (e.target.closest('button') || e.target.closest('input')) return;
+                        togglePlay();
+                    });
+                }
+
+                solutionSection.querySelectorAll('.video-player-wrapper').forEach(setupVideoPlayer);
+
+                // 2. Scroll-in Animation for each item
+                const items = solutionSection.querySelectorAll('.solution-video-item');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2, rootMargin: "0px 0px -100px 0px" });
+
+                items.forEach(item => observer.observe(item));
+            });
+        </script>
+        <script is:inline>
+            // Script khusus untuk Bento Grid Stats & Play Toggle
+            document.addEventListener('DOMContentLoaded', () => {
+                const bentoGrid = document.querySelector('.bento-grid');
+                const videoModal = document.getElementById('video-modal');
+                const modalVideo = document.getElementById('modal-video-player');
+
+                const modalVideoContent = videoModal?.querySelector('.video-modal-content');
+
+                // Fungsi tutup modal
+                const closeVideoModal = () => {
+                    if (videoModal) {
+                        videoModal.classList.remove('active');
+                        if (modalVideo) {
+                            modalVideo.pause();
+                            modalVideo.src = '';
+                        }
+                        modalVideoContent?.classList.remove('video-modal-content--landscape');
+                        document.body.style.overflow = '';
+                    }
+                };
+
+                if (videoModal) {
+                    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+                    const closeBtn = videoModal.querySelector('.video-modal-close');
+                    if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
+
+                    // Menutup video modal dengan tombol Escape
+                    document.addEventListener('keydown', (e) => { if (e.key === "Escape" && videoModal.classList.contains('active')) closeVideoModal(); });
+                }
+
+                if (bentoGrid) {
+                    bentoGrid.addEventListener('click', (e) => {
+                        // Handle Stats Toggle
+                        const toggleBtn = e.target.closest('.bento-stats-toggle');
+                        if (toggleBtn) {
+                            e.preventDefault();
+                            const bentoItem = toggleBtn.closest('.bento-item');
+                            if (bentoItem) {
+                                const wasOpen = bentoItem.classList.contains('stats-open');
+                                bentoItem.classList.toggle('stats-open');
+                                toggleBtn.classList.toggle('active');
+
+                                const statElements = bentoItem.querySelectorAll('.stat-val');
+
+                                if (!wasOpen) { // If it's now being opened
+                                    statElements.forEach(statEl => {
+                                        gsap.killTweensOf(statEl); // Kill previous animations
+
+                                        const originalText = statEl.dataset.originalValue || statEl.textContent;
+                                        if (!statEl.dataset.originalValue) {
+                                            statEl.dataset.originalValue = originalText;
+                                        }
+
+                                        const match = originalText.match(/^([^0-9]*)([0-9\.,]+)([^0-9]*)$/);
+                                        if (match && typeof gsap !== 'undefined') {
+                                            const prefix = match[1] || '';
+                                            const numericString = match[2].replace(/,/g, '');
+                                            const targetVal = parseFloat(numericString);
+                                            const suffix = match[3] || '';
+
+                                            const hasDecimals = match[2].includes('.');
+                                            const decimals = hasDecimals ? match[2].split('.')[1].length : 0;
+
+                                            let proxy = { val: 0 };
+                                            gsap.to(proxy, {
+                                                val: targetVal,
+                                                duration: 1.2,
+                                                ease: "power2.out",
+                                                onUpdate: () => {
+                                                    let current;
+                                                    if (hasDecimals) {
+                                                        current = proxy.val.toFixed(decimals);
+                                                    } else {
+                                                        current = Math.floor(proxy.val).toLocaleString('en-US');
+                                                    }
+                                                    statEl.textContent = `${prefix}${current}${suffix}`;
+                                                },
+                                                onComplete: () => {
+                                                    statEl.textContent = originalText;
                                                 }
-                                                statEl.textContent = `${prefix}${current}${suffix}`;
-                                            },
-                                            onComplete: () => {
-                                                statEl.textContent = originalText;
-                                            }
+                                            });
+                                        }
+                                    });
+                                } else { // If it's now being closed
+                                    statElements.forEach(statEl => {
+                                        gsap.killTweensOf(statEl); // Stop any ongoing animation
+                                        statEl.textContent = "0"; // Reset to 0
+                                    });
+                                }
+                            }
+                        }
+
+                        // Handle Play Button Toggle (Open Modal)
+                        const playBtn = e.target.closest('.bento-play-btn');
+                        if (playBtn) {
+                            e.preventDefault();
+                            const bentoItem = playBtn.closest('.bento-item');
+                            const source = bentoItem.querySelector('source');
+
+                            if (source && videoModal && modalVideo) {
+                                modalVideo.src = source.src;
+                                videoModal.classList.add('active');
+                                modalVideo.play();
+                                document.body.style.overflow = 'hidden';
+                            }
+                        }
+
+                        // [NEW] Hover-to-play for background videos
+                        const bentoItems = bentoGrid.querySelectorAll('.bento-item');
+                        bentoItems.forEach(item => {
+                            const video = item.querySelector('.bento-video');
+                            if (video) {
+                                item.addEventListener('mouseenter', () => {
+                                    const playPromise = video.play();
+                                    if (playPromise !== undefined) {
+                                        playPromise.catch(error => {
+                                            // Autoplay was prevented, ignore for hover.
                                         });
                                     }
                                 });
-                            } else { // If it's now being closed
-                                statElements.forEach(statEl => {
-                                    gsap.killTweensOf(statEl); // Stop any ongoing animation
-                                    statEl.textContent = "0"; // Reset to 0
+
+                                item.addEventListener('mouseleave', () => {
+                                    video.pause();
+                                    video.currentTime = 0; // Reset video to start
                                 });
                             }
-                        }
-                    }
-
-                    // Handle Play Button Toggle (Open Modal)
-                    const playBtn = e.target.closest('.bento-play-btn');
-                    if (playBtn) {
-                        e.preventDefault();
-                        const bentoItem = playBtn.closest('.bento-item');
-                        const source = bentoItem.querySelector('source');
-
-                        if (source && videoModal && modalVideo) {
-                            modalVideo.src = source.src;
-                            videoModal.classList.add('active');
-                            modalVideo.play();
-                            document.body.style.overflow = 'hidden';
-                        }
-                    }
-
-                    // [NEW] Hover-to-play for background videos
-                    const bentoItems = bentoGrid.querySelectorAll('.bento-item');
-                    bentoItems.forEach(item => {
-                        const video = item.querySelector('.bento-video');
-                        if (video) {
-                            item.addEventListener('mouseenter', () => {
-                                const playPromise = video.play();
-                                if (playPromise !== undefined) {
-                                    playPromise.catch(error => {
-                                        // Autoplay was prevented, ignore for hover.
-                                    });
-                                }
-                            });
-
-                            item.addEventListener('mouseleave', () => {
-                                video.pause();
-                                video.currentTime = 0; // Reset video to start
-                            });
-                        }
+                        });
                     });
-                });
-            }
-        });
-    </script>
-</BaseLayout>
+                }
+            });
+        </script>
+    </Fragment>
+</CaseStudyLayout>

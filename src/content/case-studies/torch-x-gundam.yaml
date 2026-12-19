@@ -1,0 +1,99 @@
+# Torch x Gundam
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 7
+year: "2026"
+listed: true
+linked: true
+card:
+  title: Torch x Gundam
+  category: Video Production · Post Production
+  industry: Fashion
+  roles:
+    - Video Production
+    - Post Production
+  clientName: Torch
+  description: Cinematic video production and visual execution for Torch's biggest IP collaboration, collectively driving over 1.82M organic views.
+  brandInfo: Torch is a local Indonesian brand founded in Bandung, specializing in durable and stylish bags, apparel, and accessories designed for everyday use and travel.
+  image: /assets/images/project/torch/torch-model-backpack.webp
+page:
+  accent: "#007291"
+  hero:
+    title: Torch
+    tagline: Bringing the world of Gundam into Torch's everyday adventure.
+    meta:
+      - label: Industry
+        value:
+          - Fashion
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Video Production
+          - Post Production
+      - label: Timeframe
+        value:
+          - 2 Months
+    image:
+      src: /assets/images/project/torch/torch-gundam-model.webp
+      alt: Torch x Gundam
+  waitForHeroImage: true
+  sections:
+    - id: overview
+      label: Overview
+    - id: showreel
+      label: Showreel
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: Creative Approach
+    - id: outputs
+      label: Selected Outputs
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: testimonial
+      label: Testimonial
+    - id: key-takeaways
+      label: Insights
+    - id: credits
+      label: Credits
+  next: torch-main-cantik
+  seo:
+    title: Torch x Gundam Campaign | Portfolio | MDKG Portfolio
+    description: "Case study: Video production and post-production for the Torch x Mobile Suit Gundam collaboration, driving 1.82M+ organic views with no paid distribution."
+    ogTitle: Torch x Gundam Campaign | Portfolio
+    ogImage: /assets/images/project/torch/torch-model-backpack.webp
+    preload:
+      - as: image
+        href: /assets/images/project/torch/torch-gundam-model.webp
+      - as: video
+        href: /assets/videos/project/torch/showreel_torchxgundam.webm
+        type: video/webm
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Torch x Gundam Campaign
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Torch
+        url: https://torch.id/
+        sameAs:
+          - https://torch.id/
+          - https://www.instagram.com/torch.id/
+      creator:
+        "@type": Organization
+        name: Torch
+        url: https://torch.id/
+      description: Cinematic visual execution and creative direction for the Torch x Mobile Suit Gundam collaboration, collectively resulting in 1.82M+ organic views.
+      image: https://hellodimas.my.id/assets/images/project/torch/torch-gundam-model.webp
+      url: https://hellodimas.my.id/portfolio/2026/torch-x-gundam
+      keywords: Torch, Torch Indonesia, Torch x Gundam, Mobile Suit Gundam collaboration, brand film production, video case study

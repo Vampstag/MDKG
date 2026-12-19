@@ -1,0 +1,100 @@
+# Torch Prestachill
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 8
+year: "2026"
+listed: true
+linked: true
+card:
+  title: Torch Prestachill
+  category: Video Production · Post Production
+  industry: Fashion
+  roles:
+    - Video Production
+    - Post Production
+  clientName: Torch
+  description: Organic short-form video for Torch's PrestaChill campaign. A reminder to students to celebrate their small wins.
+  brandInfo: Torch is a local Indonesian brand founded in Bandung, specializing in durable and stylish bags, apparel, and accessories designed for everyday use and travel.
+  image: /assets/images/project/torch-prestachill/prestachill-main-model.webp
+  ongoing: false
+page:
+  accent: "#007291"
+  hero:
+    title: Torch
+    tagline: A back-to-school campaign celebrating the small wins along the way.
+    meta:
+      - label: Industry
+        value:
+          - Fashion
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Video Production
+          - Post Production
+      - label: Timeframe
+        value:
+          - 2.5 Months
+    image:
+      src: /assets/images/project/torch-prestachill/prestachill-main-model.webp
+      alt: Torch Prestachill
+  waitForHeroImage: true
+  sections:
+    - id: overview
+      label: Overview
+    - id: showreel
+      label: Showreel
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: Creative Approach
+    - id: outputs
+      label: Selected Outputs
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: testimonial
+      label: Testimonial
+    - id: key-takeaways
+      label: Insights
+    - id: credits
+      label: Credits
+  next: torch-x-gundam
+  seo:
+    title: Torch Prestachill Campaign | Portfolio | MDKG Portfolio
+    description: "Case study: 38 short-form videos produced for Torch's PrestaChill Back to School campaign, generating 453,510+ organic views across TikTok and Instagram with no paid distribution."
+    ogTitle: Torch Prestachill Campaign | Portfolio
+    ogImage: /assets/images/project/torch-prestachill/prestachill-main-model.webp
+    preload:
+      - as: image
+        href: /assets/images/project/torch-prestachill/prestachill-main-model.webp
+      - as: video
+        href: /assets/videos/project/torch/torch-prestachill/showreel-prestachill.mp4
+        type: video/mp4
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Torch Prestachill Campaign
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Torch
+        url: https://torch.id/
+        sameAs:
+          - https://torch.id/
+          - https://www.instagram.com/torch.id/
+      creator:
+        "@type": Organization
+        name: Torch
+        url: https://torch.id/
+      description: 38 short-form videos produced for Torch's PrestaChill Back to School campaign, generating 453,510+ organic views across TikTok and Instagram with no paid distribution.
+      image: https://hellodimas.my.id/assets/images/project/torch-prestachill/prestachill-main-model.webp
+      url: https://hellodimas.my.id/portfolio/2026/torch-prestachill
+      keywords: Torch, Torch Indonesia, Torch Prestachill, Back to School campaign, short-form video production, TikTok video editor, video case study

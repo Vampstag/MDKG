@@ -1,0 +1,94 @@
+# Andrea Bocelli World Tour
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 9
+year: "2026"
+listed: true
+linked: true
+card:
+  title: Andrea Bocelli World Tour
+  category: Post Production · Motion Design
+  industry: Live Event
+  roles:
+    - Post Production
+    - Motion Design
+  clientName: Andrea Bocelli
+  description: Post-production across video editing and motion design for Andrea Bocelli’s Romanza 30th Anniversary World Tour in Indonesia.
+  brandInfo: Andrea Bocelli is set to return to Indonesia for two special concerts in Borobudur and JIExpo, Jakarta, as part of his worldwide tour celebrating 30 years of Romanza, the landmark album that helped establish his global career.
+  image: /assets/images/project/andrea-bocelli/romanza-main-hero.webp
+  ongoing: true
+page:
+  accent: "#C9A96E"
+  hero:
+    # The concert photo has wide black margins, so at the shared object-fit: cover it reads as a framed picture rather than a bleed. Scaled in so the stage runs edge to edge (figure clips the overflow).
+    title: Andrea Bocelli
+    tagline: Romanza 30th Anniversary World Tour, bringing Andrea Bocelli to Indonesia for its only Southeast Asia stop.
+    meta:
+      - label: Industry
+        value:
+          - Live Event
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Post Production
+          - Motion Design
+      - label: Timeframe
+        value:
+          - 3 Months
+    image:
+      src: /assets/images/project/andrea-bocelli/cover-bocelli-concert.webp
+      alt: Andrea Bocelli performing with an orchestra and choir on the Romanza tour stage
+      style: "transform: scale(1.16); transform-origin: 50% 62%;"
+  waitForHeroImage: true
+  sections:
+    - id: overview
+      label: Overview
+    - id: essence
+      label: Campaign Essence
+    - id: solution
+      label: Creative Approach
+    - id: outputs
+      label: Selected Outputs
+    - id: impact
+      label: The Impact
+    - id: process
+      label: Process
+    - id: key-takeaways
+      label: Insights
+    - id: credits
+      label: Credits
+  next: torch-x-gundam
+  seo:
+    title: "Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia | M. Dimas K. G."
+    description: Video editing and motion design for Andrea Bocelli's Romanza 30th Anniversary World Tour Indonesia, across digital campaign, OOH, and press conference assets for Shoemaker Live.
+    ogTitle: "Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia"
+    ogDescription: Video editing and motion design for the Romanza 30th Anniversary World Tour in Indonesia.
+    ogImage: /assets/images/open-graphimage.png
+    noindex: true
+    preload:
+      - as: image
+        href: /assets/images/project/andrea-bocelli/cover-bocelli-concert.webp
+    breadcrumbName: "Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia"
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: "Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia"
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Event
+        name: Romanza 30th Anniversary World Tour Indonesia
+        performer: Andrea Bocelli
+      creator:
+        "@type": Organization
+        name: Shoemaker Live
+      description: Video editing and motion design for Andrea Bocelli's Romanza 30th Anniversary World Tour Indonesia, across digital campaign, OOH, and press conference assets for Shoemaker Live.
+      image: https://hellodimas.my.id/assets/images/project/andrea-bocelli/cover-bocelli-concert.webp
+      url: https://hellodimas.my.id/portfolio/2026/andrea-bocelli-romanza-indonesia
+      keywords: Andrea Bocelli, Romanza 30th Anniversary World Tour, Shoemaker Live, Borobudur, JIEXPO Jakarta, concert campaign production, video case study, Observisual

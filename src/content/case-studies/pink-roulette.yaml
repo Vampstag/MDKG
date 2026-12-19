@@ -1,0 +1,83 @@
+# Ciara Brosnan for Pink Roulette
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+
+id: 12
+year: "2026"
+listed: true
+linked: true
+card:
+  title: Ciara Brosnan for Pink Roulette
+  category: Photo Production · Post Production
+  industry: Beauty
+  roles:
+    - Photo Production
+    - Post Production
+  clientName: Pink Roulette
+  description: Photography and motion introducing Pink Roulette’s new face, Ciara Brosnan, alongside its latest products.
+  brandInfo: A local beauty and lifestyle brand established in 2018, offering a variety of skincare and makeup products in Indonesia.
+  image: /assets/images/project/pink-roulette/card-pink-roulette.jpg
+  imagePosition: center 30%
+page:
+  accent: "#E07A9B"
+  hero:
+    # One row of four: Industry | Year | Role | Timeframe (2x2 on mobile). No Client entry: the title already names the client.
+    # Full-bleed hero photo (same image as the portfolio card).
+    title: Pink Roulette
+    tagline: Introducing Ciara Brosnan through a new perspective on everyday beauty.
+    meta:
+      - label: Industry
+        value:
+          - Beauty
+      - label: Year
+        value:
+          - "2026"
+      - label: Role
+        value:
+          - Photo Production
+          - Post Production
+      - label: Timeframe
+        value:
+          - 1-Day Production
+          - Multi-Day Post-Production
+    image:
+      src: /assets/images/project/pink-roulette/hero-pink-roulette.jpg
+      alt: Ciara Brosnan for Pink Roulette
+      placeholderFile: hero-pink-roulette.jpg
+  waitForHeroImage: true
+  sections:
+    - id: overview
+      label: Overview
+    - id: essence
+      label: Campaign Essence
+    - id: gallery
+      label: Gallery
+    - id: motion
+      label: Motion
+    - id: credits
+      label: Credits
+  next: torch-main-cantik
+  seo:
+    title: Ciara Brosnan for Pink Roulette | Portfolio | MDKG Portfolio
+    description: Photo production and post-production for Pink Roulette's Everyday Beauty Companion campaign, introducing Ciara Brosnan as the brand's new face.
+    ogTitle: Ciara Brosnan for Pink Roulette | Portfolio
+    ogImage: /assets/images/project/pink-roulette/card-pink-roulette.jpg
+    schema:
+      "@context": https://schema.org
+      "@type": CreativeWork
+      name: Ciara Brosnan for Pink Roulette
+      author:
+        "@type": Person
+        name: M. Dimas K. G.
+        url: https://hellodimas.my.id
+      about:
+        "@type": Organization
+        name: Pink Roulette
+      creator:
+        "@type": Organization
+        name: Pink Roulette
+      description: Photo production and post-production for Pink Roulette's Everyday Beauty Companion campaign, introducing Ciara Brosnan as the brand's new face.
+      image: https://hellodimas.my.id/assets/images/project/pink-roulette/card-pink-roulette.jpg
+      url: https://hellodimas.my.id/portfolio/2026/pink-roulette
+      keywords: Pink Roulette, Ciara Brosnan, Everyday Beauty Companion, skincare, beauty photography, photo production, post production, photo editing, digital imaging, photo case study

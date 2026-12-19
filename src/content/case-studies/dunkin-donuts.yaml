@@ -1,0 +1,21 @@
+# Dunkin Donuts
+#
+# id: grid tie-break within a year, higher = added later.
+# listed: show a card on /portfolio. linked: the card opens the case study page.
+# No case study page yet: this entry is only a portfolio card.
+
+id: 11
+year: "2026"
+listed: false
+linked: false
+card:
+  title: Dunkin Donuts
+  category: Video Production · Post Production
+  industry: F&B
+  roles:
+    - Video Production
+    - Post Production
+  clientName: Dunkin Donuts
+  description: Video production and editing for Dunkin Donuts' social media presence.
+  brandInfo: Dunkin Donuts.
+  image: /assets/images/project/pink-roulette/logo-pink-roulette.webp
