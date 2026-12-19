@@ -3,7 +3,7 @@
 #
 # One-time setup (see README > Deployment):
 #   - Repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Hostinger hPanel > Files > FTP Accounts)
-#   - Optional repository variable: FTP_SERVER_DIR (default public_html)
+#   - Optional repository variable: FTP_SERVER_DIR (default ".": the site's FTP account opens inside public_html)
 #   - Turn off Hostinger's own Git auto-deployment, or it will overwrite the site with the source.
 name: Build and deploy
 
@@ -69,7 +69,7 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html' }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '.' }}
         run: |
           sudo apt-get install -y -qq lftp > /dev/null
           TEXT='--include-glob=*.html --include-glob=*.js --include-glob=*.mjs --include-glob=*.css --include-glob=*.json --include-glob=*.xml --include-glob=*.txt --include-glob=*.webmanifest --include-glob=*.svg --include-glob=.htaccess'

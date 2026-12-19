@@ -115,8 +115,9 @@ One-time setup:
    built site with the raw source.
 2. In hPanel > Files > FTP Accounts, note the FTP host, username and password.
 3. In GitHub > Settings > Secrets and variables > Actions, add the secrets `FTP_SERVER`,
-   `FTP_USERNAME` and `FTP_PASSWORD`. If the FTP account's root is not the folder above
-   `public_html/`, add a variable `FTP_SERVER_DIR` with the right path.
+   `FTP_USERNAME` and `FTP_PASSWORD`. The site's FTP account opens inside `public_html`,
+   so the workflow uploads to the FTP root. For an account that opens one level higher,
+   add a variable `FTP_SERVER_DIR` = `public_html`.
 4. Run the workflow once from the Actions tab (Build and deploy > Run workflow) to check.
 
 `vercel.json` is kept in sync for Vercel, which builds Astro by itself (turn on Git LFS in
