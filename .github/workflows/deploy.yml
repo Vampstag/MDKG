@@ -57,6 +57,10 @@ jobs:
 
       - name: Upload to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        env:
+          # The FTP client fails on FTPS data connections over TLS 1.3
+          # (Hostinger resets them), so cap TLS at 1.2. Still encrypted.
+          NODE_OPTIONS: --tls-max-v1.2
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
