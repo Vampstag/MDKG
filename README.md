@@ -99,15 +99,29 @@ written. In page text, write `&#123;` and `&#125;` for literal curly braces: Ast
 as code.
 
 ## Deployment
-The live site is on Hostinger, which deploys by pulling a Git branch. Hostinger does not run
-the build, so it must pull the **built** site, not the source:
+The live site is on Hostinger. Hostinger does not run the build, so GitHub Actions does it
+(`.github/workflows/deploy.yml`) on every push to `main`, then uploads `dist/` over FTP.
+Only files that changed since the last deploy are uploaded.
 
-1. Push to `main`.
-2. GitHub Actions (`.github/workflows/deploy.yml`) runs `npm run build` and commits `dist/`
-   to the `deploy` branch.
-3. Hostinger pulls `deploy` (hPanel: Websites > Advanced > Git, branch `deploy`).
+One-time setup:
+1. In Hostinger hPanel, turn off Git auto-deployment for the site (Websites > Advanced > Git),
+   otherwise a push makes Hostinger overwrite the built site with the raw source.
+2. In hPanel > Files > FTP Accounts, note the FTP host, username and password.
+3. In GitHub > Settings > Secrets and variables > Actions, add the secrets `FTP_SERVER`,
+   `FTP_USERNAME` and `FTP_PASSWORD`. If the FTP account's root is not the folder above
+   `public_html/`, add a variable `FTP_SERVER_DIR` with the right path (ending in `/`).
+   If the server refuses FTPS, add a variable `FTP_PROTOCOL` = `ftp`.
+4. Run the workflow once from the Actions tab (Build and deploy > Run workflow) to check.
 
-`vercel.json` is kept in sync for Vercel, which builds Astro by itself.
+`vercel.json` is kept in sync for Vercel, which builds Astro by itself (turn on Git LFS in
+the Vercel project settings).
+
+## Large files (Git LFS)
+Videos, audio, PDFs and HEIC photos (`*.mp4 *.webm *.mov *.m4v *.mp3 *.wav *.pdf *.heic`, see
+`.gitattributes`) are stored with [Git LFS](https://git-lfs.com): the repository keeps small
+pointers and the files themselves live on GitHub's LFS storage. Install Git LFS once
+(`git lfs install`); after that, clone, commit and push work as usual and new files of those
+types go to LFS automatically.
 
 ## Projects and case studies
 Every project is one file in `src/content/case-studies/<slug>.yaml`. It holds:

@@ -1,9 +1,12 @@
-# Builds the Astro site on every push to main and commits the output (dist/) to the
-# `deploy` branch. Hostinger's Git deployment pulls that branch into public_html, so the
-# server only ever receives built HTML/CSS/JS and assets, never the source.
+# Builds the Astro site on every push to main and uploads the result (dist/) to Hostinger
+# over FTP. Only files that changed since the last deploy are uploaded: the action keeps a
+# record of what it uploaded in .ftp-deploy-sync-state.json on the server.
 #
-# One-time setup in Hostinger hPanel: Websites > Advanced > Git, set the branch to `deploy`.
-name: Build and publish
+# One-time setup (see README > Deployment):
+#   - Repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Hostinger hPanel > Files > FTP Accounts)
+#   - Optional repository variables: FTP_SERVER_DIR (default public_html/), FTP_PROTOCOL (default ftps)
+#   - Turn off Hostinger's own Git auto-deployment, or it will overwrite the site with the source.
+name: Build and deploy
 
 on:
   push:
@@ -11,17 +14,29 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: deploy
-  cancel-in-progress: true
+  cancel-in-progress: false # never cut an upload off halfway
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Videos, audio and PDFs are stored in Git LFS. Restore them from the Actions cache so
+      # a deploy doesn't spend LFS bandwidth (GitHub's free quota is small) downloading files
+      # that haven't changed; `git lfs pull` then only fetches new or changed ones.
+      - name: List LFS files
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-ids
+      - uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-ids') }}
+          restore-keys: lfs-
+      - run: git lfs pull
 
       - uses: actions/setup-node@v4
         with:
@@ -40,13 +55,12 @@ jobs:
 
       - run: npm run build
 
-      # Commits on top of the existing deploy branch (no force push), so each deploy only
-      # uploads what changed; unchanged videos and images are not sent again.
-      - name: Publish dist/ to the deploy branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: deploy
-          publish_dir: ./dist
-          enable_jekyll: true # don't add .nojekyll; this branch is for Hostinger, not GitHub Pages
-          commit_message: Build
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
