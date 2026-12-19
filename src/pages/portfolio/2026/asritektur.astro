@@ -487,7 +487,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                             entries.forEach((entry) => {
                                 if (entry.isIntersecting && !onScreen) {
                                     // Warm every frame once, so the cross-fade never lands on an unloaded image.
-                                    slides.forEach((s) => { const im = new Image(); im.src = s.querySelector('img').src; });
+                                    slides.forEach((s) => { const src = s.querySelector('img'); const im = new Image(); im.sizes = src.sizes; im.srcset = src.srcset; im.src = src.src; });
                                 }
                                 onScreen = entry.isIntersecting;
                             });

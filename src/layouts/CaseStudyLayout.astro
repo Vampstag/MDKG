@@ -5,6 +5,8 @@
 // sections as the default slot, page-specific <style>/<script> as slot "head", and
 // anything that belongs after the footer (lightbox and video modals, scripts) as slot "after".
 import { getEntry } from 'astro:content';
+import path from 'node:path';
+import sharp from 'sharp';
 import BaseLayout from './BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -53,6 +55,23 @@ const breadcrumbs = {
 };
 // JSON inside <script>: escape "<" so no value can close the tag early.
 const jsonLd = (data: unknown) => JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+
+// `sizes` for the hero image, so the responsive-images step (integrations/) picks a file
+// big enough for how the hero is drawn. It is object-fit: cover in a 4:5 box on phones and
+// in a 100vw x min(90vh, 58vw) box above that (src/styles/style.css, region 49), so a
+// landscape photo is drawn wider than the screen: by 1.25x its aspect ratio on phones.
+// An inline scale() in the hero style enlarges it further.
+let heroSizes: string | undefined;
+try {
+    const meta = await sharp(path.join(process.cwd(), 'public', decodeURIComponent(hero.image.src))).metadata();
+    const aspect = (meta.autoOrient?.width ?? meta.width ?? 1) / (meta.autoOrient?.height ?? meta.height ?? 1);
+    const scale = Number(hero.image.style?.match(/scale\(([\d.]+)\)/)?.[1] ?? 1);
+    const phone = Math.ceil(Math.max(1, 1.25 * aspect) * scale * 100);
+    const wide = Math.ceil(Math.max(1, 0.58 * aspect) * scale * 100);
+    heroSizes = `(max-width: 767px) ${phone}vw, ${wide}vw`;
+} catch {
+    // Image not delivered yet (placeholder): plain <img>, nothing to size.
+}
 
 const bodyAttrs: Record<string, string> = {
     class: 'body-2',
@@ -137,7 +156,7 @@ if (page.waitForHeroImage) bodyAttrs['data-hero-image'] = hero.image.src;
                 </div>
             </div>
             <figure class="ed-hero-media cs-anim-el" style="opacity: 0;" data-file={hero.image.placeholderFile}>
-                <img src={hero.image.src} alt={hero.image.alt} style={hero.image.style} fetchpriority="high" decoding="async">
+                <img src={hero.image.src} alt={hero.image.alt} style={hero.image.style} sizes={heroSizes} fetchpriority="high" decoding="async">
             </figure>
         </section>
 

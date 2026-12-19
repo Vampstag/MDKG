@@ -30,6 +30,14 @@ jobs:
 
       - run: npm ci
 
+      # Resized images (integrations/responsive-images.mjs), keyed by content hash: with the
+      # cache restored, a build only resizes images that are new or changed.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/images
+          key: images-${{ hashFiles('public/assets/images/**') }}
+          restore-keys: images-
+
       - run: npm run build
 
       # Commits on top of the existing deploy branch (no force push), so each deploy only

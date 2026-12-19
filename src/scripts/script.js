@@ -4050,8 +4050,7 @@ function initLightbox() {
         if (img && img.tagName.toLowerCase() === 'img') {
             e.preventDefault();
             modal.classList.add('active');
-            // Use currentSrc to get the highest quality loaded by the browser
-            modalImg.src = img.currentSrc || img.src;
+            modalImg.src = img.src /* full-size original, not the screen-sized srcset pick */;
             document.body.style.overflow = 'hidden'; // Disable scroll
         }
     });

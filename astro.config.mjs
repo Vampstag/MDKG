@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import responsiveImages from './integrations/responsive-images.mjs';
 
 export default defineConfig({
     site: 'https://hellodimas.my.id',
@@ -12,4 +13,6 @@ export default defineConfig({
     },
     // Whitespace between inline elements is part of the current layout; don't collapse it.
     compressHTML: false,
+    // srcset + resized WebP copies for local images, after the build (see the file for details).
+    integrations: [responsiveImages()],
 });

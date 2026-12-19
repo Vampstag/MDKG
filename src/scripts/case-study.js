@@ -37,11 +37,15 @@
         const heroSrc = document.body.dataset.heroImage;
         const heroImagePromise = new Promise((resolve) => {
             if (!heroSrc) { resolve(); return; }
-            const heroImg = new Image();
-            heroImg.src = heroSrc;
+            // Wait on the hero <img> itself when it is on the page: with a srcset it loads a
+            // screen-sized copy, and a separate Image() of heroSrc would download the
+            // full-size original on top of it.
+            const heroEl = document.querySelector('.ed-hero-media img');
+            const heroImg = heroEl || new Image();
+            if (!heroEl) heroImg.src = heroSrc;
             if (heroImg.complete) { resolve(); return; }
-            heroImg.onload = resolve;
-            heroImg.onerror = resolve;
+            heroImg.addEventListener('load', resolve, { once: true });
+            heroImg.addEventListener('error', resolve, { once: true });
             setTimeout(resolve, 2500);
         });
 

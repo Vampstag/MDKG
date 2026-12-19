@@ -79,6 +79,21 @@ Each page passes what it needs to `BaseLayout`:
 GSAP, ScrollTrigger, Lenis and `script.js` are always included. A page only downloads what it
 lists; Three.js (the largest library) is only on the homepage.
 
+### Images
+Use plain `<img src="/assets/...">`. After each build, `integrations/responsive-images.mjs`
+gives every JPEG/PNG/WebP that is at least 800px wide a `srcset` of WebP copies (640 to
+3200px, in `/_img/`), so phones download a screen-sized file. The original stays as `src`
+and as the largest candidate, and resized files are cached in `.cache/images/`.
+
+- Without a `sizes` attribute, `sizes="100vw"` is assumed. If an image is drawn wider than
+  the screen (for example `object-fit: cover` in a tall box), give it a `sizes` that says
+  so, or the browser may pick a file that is too small. Case study heroes and portfolio
+  cards get theirs computed automatically.
+- Add `data-no-srcset` to an image whose `src` a script changes (a `srcset` always wins
+  over `src`), like the before/after color-grading sliders.
+- Export photos at the largest size they are ever shown; there is no need to export
+  smaller copies by hand.
+
 Page-specific `<style>` and `<script>` blocks keep `is:inline`, so Astro leaves them exactly as
 written. In page text, write `&#123;` and `&#125;` for literal curly braces: Astro reads `{ }`
 as code.

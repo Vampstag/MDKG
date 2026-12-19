@@ -595,7 +595,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                             entries.forEach((entry) => {
                                 if (entry.isIntersecting && !onScreen) {
                                     // Warm every frame once, so the cross-fade never lands on an unloaded image.
-                                    slides.forEach((s) => { const im = new Image(); im.src = s.querySelector('img').src; });
+                                    slides.forEach((s) => { const src = s.querySelector('img'); const im = new Image(); im.sizes = src.sizes; im.srcset = src.srcset; im.src = src.src; });
                                 }
                                 onScreen = entry.isIntersecting;
                             });
@@ -672,7 +672,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                 const modalImg = document.getElementById('lightbox-img');
                 if (!modal || !modalImg) return;
                 const open = (img) => {
-                    modalImg.src = img.currentSrc || img.src;
+                    modalImg.src = img.src /* full-size original, not the screen-sized srcset pick */;
                     modalImg.alt = img.alt;
                     modal.classList.add('active');
                     document.body.style.overflow = 'hidden';
