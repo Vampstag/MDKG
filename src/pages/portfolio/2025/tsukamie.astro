@@ -1,0 +1,1942 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+---
+<BaseLayout
+    bodyAttrs={{"class":"body-2","style":"--page-accent: #c0392b;","data-hero-image":"/assets/images/project/tsukamie/tsukamie1.webp"}}
+    styles={["swiper","widget"]}
+    scripts={["swiper","draggable","custom","widget","caseStudy"]}
+>
+    <Fragment slot="head-meta">
+        <title>Tsukamie Noodle Bar | Portfolio | MDKG Portfolio</title>
+        <meta content="Case study: Reshaping Tsukamie Noodle Bar's digital presence through cinematic storytelling, relatable video content, and structured visual execution. Resulting in +10,896% impressions growth." name="description">
+        <meta content="Tsukamie Noodle Bar | Portfolio" property="og:title">
+        <meta content="Case study: Reshaping Tsukamie Noodle Bar's digital presence through cinematic storytelling, relatable video content, and structured visual execution. Resulting in +10,896% impressions growth." property="og:description">
+        <meta content="https://hellodimas.my.id/assets/images/project/tsukamie/tsukamie1.webp" property="og:image">
+        <meta content="Tsukamie Noodle Bar | Portfolio" property="twitter:title">
+        <meta content="Case study: Reshaping Tsukamie Noodle Bar's digital presence through cinematic storytelling, relatable video content, and structured visual execution. Resulting in +10,896% impressions growth." property="twitter:description">
+        <meta content="https://hellodimas.my.id/assets/images/project/tsukamie/tsukamie1.webp" name="twitter:image">
+        <meta property="og:url" content="https://hellodimas.my.id/portfolio/2025/tsukamie">
+        <meta property="og:site_name" content="MDKG Portfolio">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta content="summary_large_image" name="twitter:card">
+                <meta content="Webflow" name="generator">
+
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://hellodimas.my.id/portfolio/2025/tsukamie">
+
+                <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "name": "Tsukamie Noodle Bar Visual Execution",
+          "author": {
+            "@type": "Person",
+            "name": "M. Dimas K. G.",
+            "url": "https://hellodimas.my.id"
+          },
+          "about": {
+            "@type": "Organization",
+            "name": "Tsukamie Noodle Bar"
+          },
+          "description": "Case study: Reshaping Tsukamie Noodle Bar's digital presence through cinematic storytelling, relatable video content, and structured visual execution. Resulting in +10,896% impressions growth.",
+          "image": "https://hellodimas.my.id/assets/images/project/tsukamie/tsukamie1.webp",
+          "url": "https://hellodimas.my.id/portfolio/2025/tsukamie",
+          "keywords": "Tsukamie, Tsukamie Noodle Bar, F&B content, cinematic food video, social media video production, video case study"
+        }
+        </script>
+        <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hellodimas.my.id"
+          },{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Portfolio",
+            "item": "https://hellodimas.my.id/portfolio"
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tsukamie Noodle Bar",
+            "item": "https://hellodimas.my.id/portfolio/2025/tsukamie"
+          }]
+        }
+        </script>
+
+        <!-- Preload Hero Background Image for faster LCP -->
+        <link rel="preload" as="image" href="/assets/images/project/tsukamie/tsukamie1.webp" fetchpriority="high">
+    </Fragment>
+
+    <Fragment slot="head">
+        <style is:inline>
+            /* KUSTOMISASI GAMBAR LATAR HERO TSUKAMIE */
+            .hero-bg-image {
+                background-image: url('/assets/images/project/tsukamie/tsukamie1.webp'); /* Premium Mangkuk Ramen */
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-size: cover;
+                background-position: center center;
+                z-index: 0;
+                animation: kenBurns 20s ease-out forwards;
+            }
+
+            @keyframes kenBurns {
+                from { transform: scale(1.2); }
+                to { transform: scale(1.0); }
+            }
+
+            @keyframes pulseHandle {
+                0% { box-shadow: none; }
+                70% { box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 0 15px rgba(255,255,255,0); }
+                100% { box-shadow: none; }
+            }
+            .slider-handle { animation: pulseHandle 2s infinite; }
+            .color-grade-slider:hover .slider-handle { animation: none; }
+            .color-grade-slider:hover .drag-hint { opacity: 1 !important; transform: translateY(0) !important; }
+
+            /* Khusus feed showcase */
+            .feed-grid-wrapper {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                border-radius: 0;
+                overflow: hidden;
+                box-shadow: none;
+            }
+            .feed-grid-wrapper img {
+                width: 100%;
+                aspect-ratio: 1/1;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+            .feed-grid-wrapper img:hover {
+                transform: scale(1.05);
+            }
+
+            /* [NEW] Nav Buttons for Color Grade Slider */
+            .grade-nav-btn {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 40px;
+                height: 40px;
+                background: rgba(255,255,255,0.9);
+
+                border-radius: 0; /* Squircle, not circle — matches the site's art direction */
+                display: flex; align-items: center; justify-content: center;
+                box-shadow: none; border: 1px solid rgba(0,0,0,0.05);
+                cursor: pointer; z-index: 20; color: #111; padding: 0;
+                transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            .grade-nav-btn:hover { background: #fff; transform: translateY(-50%) scale(1.1); box-shadow: none; }
+            .grade-nav-btn.prev-btn { left: 24px; }
+            .grade-nav-btn.next-btn { right: 24px; }
+
+            /* [NEW] Pagination Dots for Color Grade Slider */
+            .grade-pagination {
+                position: absolute;
+                bottom: 28px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                gap: 8px;
+                z-index: 20;
+            }
+            .grade-dot {
+                width: 6px; height: 6px; border-radius: 50%;
+                background: rgba(255,255,255,0.4); transition: all 0.3s ease;
+                cursor: pointer; box-shadow: none;
+            }
+            .grade-dot:hover { background: rgba(255,255,255,0.8); }
+            .grade-dot.active { background: rgba(255,255,255,1); transform: scale(1.3); }
+
+            /* [NEW] Output Tabs specific layout (GLOBAL / BASE) */
+            .outputs-tabs-nav { display: flex; justify-content: center; gap: 16px; margin-bottom: 48px; flex-wrap: wrap; }
+            .output-tab-btn {
+                appearance: none; -webkit-appearance: none; font-family: var(--font-primary, inherit); padding: 12px 28px; border-radius: 0; border: 1px solid #e5e5e5; background: #f9f9f9; color: #666; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            .output-tab-btn:hover { background: #fff; color: #111; border-color: #000; box-shadow: none; transform: translateY(-2px); }
+            .output-tab-btn.active { border-color: #111; background: #111; color: #fff; box-shadow: none; transform: translateY(-2px); }
+            .output-tab-pane { display: none; opacity: 0; }
+            .output-tab-pane.active { display: block; opacity: 1; }
+
+            /* [NEW] Sub Tabs specific layout (Squircle Segmented Control) */
+            .sub-tab-nav-wrapper { display: flex; justify-content: center; width: 100%; margin-bottom: 40px; }
+            .sub-tab-nav {
+                display: inline-flex; background: #f9f9f9; padding: 6px; border-radius: 0; border: 1px solid #e5e5e5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); gap: 4px; flex-wrap: wrap; justify-content: center;
+            }
+            .sub-tab-btn {
+                appearance: none; -webkit-appearance: none; font-family: var(--font-primary, inherit); padding: 10px 24px; border-radius: 0; border: none; background: transparent; color: #666; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            .sub-tab-btn:hover { color: #111; background: rgba(0,0,0,0.03); }
+            .sub-tab-btn.active { background: #fff; color: #111; box-shadow: none; }
+            .sub-tab-pane { display: none; opacity: 0; }
+            .sub-tab-pane.active { display: block; opacity: 1; }
+
+            /* [NEW] Horizontal Sticky Workflow Flowchart */
+            .solution-video-item.is-fullwidth {
+                display: block;
+                width: 100%;
+                margin-bottom: 0;
+            }
+            .solution-video-item.is-fullwidth .solution-video-content {
+                max-width: 700px;
+                margin: 0 0 40px 0;
+                text-align: left;
+            }
+            .solution-video-item.is-fullwidth .sol-desc { margin: 0; }
+
+            .workflow-sticky-wrapper {
+                width: 100vw;
+                position: relative;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #fcfcfc;
+                border-top: 1px solid rgba(0,0,0,0.04);
+                border-bottom: 1px solid rgba(0,0,0,0.04);
+                padding: 40px 0;
+                overflow: hidden;
+            }
+            .workflow-horizontal-track {
+                display: flex;
+                gap: 32px;
+                padding: 0 max(5vw, 40px);
+                width: max-content;
+                position: relative;
+            }
+            .workflow-line-bg, .workflow-line-progress {
+                content: '';
+                position: absolute;
+                top: 24px;
+                left: max(5vw, 40px);
+                right: max(5vw, 40px);
+                height: 2px;
+                background: #e5e5e5;
+                z-index: 0;
+            }
+            .workflow-line-progress {
+                background: #111;
+                transform-origin: left center;
+                transform: scaleX(0);
+                z-index: 1;
+            }
+            .workflow-h-node {
+                width: 320px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                position: relative;
+                z-index: 2;
+                flex-shrink: 0; /* [FIX] Mencegah kartu menyusut (gepeng) ke dalam layar */
+            }
+            .workflow-h-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 0; /* Squircle, not circle — matches the site's art direction */
+                background-color: #fff;
+                border: 2px solid #111;
+                display: flex; align-items: center; justify-content: center;
+                flex-shrink: 0; box-shadow: none; color: #111;
+            }
+            .workflow-h-icon svg { width: 20px; height: 20px; }
+            .workflow-h-content {
+                background: #fff;
+                border-radius: 0;
+                padding: 32px 24px;
+                border: 1px solid rgba(0,0,0,0.06);
+                box-shadow: none;
+                height: 100%;
+                transition: transform 0.4s ease, box-shadow 0.4s ease;
+            }
+            .workflow-h-node:hover .workflow-h-content {
+                transform: translateY(-5px);
+                box-shadow: none;
+            }
+            .workflow-h-title {
+                font-family: var(--font-primary, sans-serif); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em; color: #111; text-transform: uppercase; margin: 0 0 12px 0; line-height: 1.3;
+            }
+            .workflow-h-desc { font-family: var(--font-primary, sans-serif); font-size: 0.9rem; color: #666; line-height: 1.5; font-weight: 400; margin: 0; }
+
+            @media (max-width: 991px) {
+                .solution-video-item.is-fullwidth .solution-video-content {
+                    margin: 0 0 32px 0;
+                }
+                .workflow-sticky-wrapper {
+                    padding: 32px 0;
+                    overflow: hidden;
+                }
+                .workflow-horizontal-track { padding: 0 max(8vw, 32px); gap: 20px; width: max-content; }
+                .workflow-h-node { width: 85vw; max-width: 320px; flex-shrink: 0; }
+                .workflow-line-bg, .workflow-line-progress { left: max(8vw, 32px); right: max(8vw, 32px); }
+            }
+            @media (max-width: 767px) {
+                .solution-video-item.is-fullwidth .solution-video-content {
+                    margin: 0 0 24px 0;
+                }
+            }
+
+            /* [NEW] Solution Section Slider */
+            .solution-slider {
+                width: 100vw;
+                margin-left: calc(-50vw + 50%);
+                margin-right: calc(-50vw + 50%);
+                padding: 0 0 10px;
+                overflow: visible !important;
+            }
+            .solution-slider .swiper-wrapper {
+                padding-top: 20px;
+                padding-bottom: 30px;
+            }
+            .solution-slider .swiper-slide {
+                width: clamp(260px, 70vw, 400px);
+                filter: blur(5px);
+                transition: filter 0.4s ease;
+                height: auto;
+                will-change: filter;
+            }
+            @media (min-width: 992px) {
+                .solution-slider .swiper-slide {
+                    width: clamp(300px, 30vw, 450px);
+                }
+            }
+            .solution-slider .swiper-slide-active {
+                filter: blur(0px);
+                z-index: 10;
+            }
+            .solution-slider .photo-card {
+                background-color: #ffffff;
+                padding: 16px;
+                border-radius: 0;
+                box-shadow: none;
+                border: 1px solid rgba(0, 0, 0, 0.03);
+                overflow: hidden;
+                transition: box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            .solution-slider .swiper-slide-active .photo-card {
+                box-shadow: none;
+            }
+            .solution-slider .photo-img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                aspect-ratio: 3/4;
+                object-fit: cover;
+                border-radius: 0;
+            }
+            .solution-slider .swiper-slide-active .photo-img {
+                cursor: zoom-in;
+            }
+            .solution-slider .swiper-pagination {
+                position: relative !important;
+                bottom: auto !important;
+                margin-top: 0;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 12px;
+                z-index: 10;
+            }
+            /* Dots and the timer pill come from the shared editorial pagination in style.css. */
+            .solution-slider .swiper-button-next,
+            .solution-slider .swiper-button-prev {
+                color: #fff;
+                background: #111;
+                width: 56px;
+                height: 56px;
+                border-radius: 0; /* Squircle, not circle — matches the site's art direction */
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                box-shadow: none;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+                z-index: 20;
+            }
+            .solution-slider .swiper-button-prev { left: 8vw; }
+            .solution-slider .swiper-button-next { right: 8vw; }
+            .solution-slider .swiper-button-next:after, 
+            .solution-slider .swiper-button-prev:after {
+                font-size: 18px;
+                font-weight: 700;
+            }
+            .solution-slider .swiper-button-next:hover, 
+            .solution-slider .swiper-button-prev:hover {
+                background: #000;
+                transform: scale(1.08);
+                box-shadow: none;
+            }
+            .solution-slider .swiper-button-next:active, 
+            .solution-slider .swiper-button-prev:active {
+                transform: scale(0.95);
+            }
+            @media (max-width: 767px) {
+                .solution-slider .swiper-button-next, 
+                .solution-slider .swiper-button-prev {
+                    display: none;
+                }
+            }
+
+            /* Balanced 2x2 Grid for 4 Impact items */
+            @media (min-width: 768px) {
+                #impact .data-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    max-width: 800px;
+                    margin: 0 auto;
+                }
+
+                @media (min-width: 992px) {
+                    #outputs-tiktok .bento-grid, #ig-carousel .bento-grid, #outputs-kol .bento-grid { grid-template-rows: auto; }
+                    #outputs-tiktok .bento-item:nth-child(1) { grid-column: span 2; grid-row: auto; min-height: 640px; }
+                    #outputs-tiktok .bento-item:nth-child(2) { grid-column: span 1; grid-row: auto; min-height: 640px; }
+
+                    #ig-carousel .bento-item:nth-child(1) { grid-column: span 1; grid-row: auto; min-height: auto; aspect-ratio: 4/5; }
+                    #ig-carousel .bento-item:nth-child(2) { grid-column: span 2; grid-row: auto; min-height: auto; }
+                    #ig-carousel .bento-item:nth-child(n+3) { grid-column: span 1; grid-row: auto; min-height: auto; aspect-ratio: 4/5; }
+
+                    #ig-reels .bento-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; }
+                    #ig-reels .bento-item { grid-column: span 1; grid-row: auto; min-height: 640px; }
+                    #ig-reels .bento-item:nth-child(1) { grid-column: span 2; }
+
+                    #outputs-kol .bento-item { grid-column: 1 / -1; grid-row: auto; min-height: 640px; }
+                }
+
+                /* [NEW] Responsive Bento Grid adjustments for Tablet */
+                @media (min-width: 768px) and (max-width: 991px) {
+                    #outputs-tiktok .bento-item { grid-column: span 1; min-height: 540px; }
+                    #ig-carousel .bento-item { grid-column: span 2; min-height: auto; aspect-ratio: 4/5; } /* Stack items vertically on tablet */
+                    #ig-carousel .bento-item:nth-child(2) { aspect-ratio: 16/9; min-height: auto; } /* Wide format untuk item ke-2 */
+                    #ig-carousel .bento-item:nth-child(n+3) { grid-column: span 1; min-height: auto; aspect-ratio: 4/5; }
+                    #ig-reels .bento-item { grid-column: span 1; min-height: 560px; }
+                    #ig-reels .bento-item:nth-child(1) { grid-column: span 2; min-height: 560px; }
+                }
+
+                /* [NEW] Responsive Bento Grid adjustments for Mobile */
+                @media (max-width: 767px) {
+                    #outputs-tiktok .bento-item, #ig-reels .bento-item { min-height: 520px; } /* Sedikit dikurangi agar item berikutnya mengintip */
+                    #ig-carousel .bento-item { min-height: auto; aspect-ratio: 4/5; } /* Set 4:5 mobile ratio */
+                    #outputs-kol .bento-item { min-height: 400px; }
+
+                    /* TABS PREMIUM MOBILE FIX - EXACT MATCH WITH DESKTOP */
+                    .outputs-tabs-nav {
+                        gap: 12px;
+                        margin-bottom: 32px;
+                    }
+
+                    .output-tab-btn {
+                        /* Mengembalikan ukuran font & padding besar seperti desktop agar premium */
+                        padding: 12px 24px;
+                        font-size: 0.95rem;
+                        flex: 1 1 auto;
+                        text-align: center;
+                    }
+
+                    /* SUB TABS SEGMENTED CONTROL MOBILE FIX */
+                    .sub-tab-nav-wrapper { margin-bottom: 32px; width: 100%; }
+                    .sub-tab-nav { display: flex; width: 100%; }
+                    .sub-tab-btn {
+                        /* Membagi tombol persis 50:50 dengan ukuran padding besar ala desktop */
+                        padding: 10px 16px;
+                        font-size: 0.85rem;
+                        flex: 1;
+                        text-align: center;
+                        white-space: nowrap;
+                    }
+                }
+        </style>
+
+        <!-- Anti-Flicker Inline CSS — must sit here, in <head>, before both the external
+             stylesheets above finish loading and before #preloader's own markup exists in
+             <body>. See journal/index.html for the bug this prevents: #preloader briefly
+             rendering with no positioning before snapping into place once CSS applied. -->
+        <style is:inline>
+            body.preloader-active { overflow: hidden; }
+            #preloader { position: fixed; inset: 0; background-color: #000; color: #fff; z-index: 99999; display: flex; justify-content: center; align-items: center; flex-direction: column; transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); transform-origin: top; }
+            #preloader.finished { transform: translateY(-100%); }
+            .counter-wrapper { position: relative; text-align: center; transition: opacity 0.5s ease; }
+            .counter-wrapper.fade-out { opacity: 0; }
+            /* Fixed-width boxes: the counter/phrase text changing every tick used to resize these boxes, which Lighthouse scored as layout shift (CLS). */
+            .counter-wrapper, #counter { width: 100%; } #counter { font-variant-numeric: tabular-nums; } .top-corners > .corner-text, .bottom-corners > .corner-text { flex: 1 1 0; } .top-corners > .corner-text:last-child, .bottom-corners > .corner-text:last-child { text-align: right; }
+            #counter { font-size: 15vw; font-weight: 700; letter-spacing: -0.04em; font-family: 'Inter', sans-serif; display: block; }
+            .corner-text { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; font-family: 'Inter', sans-serif; }
+            .top-corners, .bottom-corners { position: absolute; width: calc(100% - 60px); left: 30px; right: 30px; display: flex; justify-content: space-between; }
+            .top-corners { top: 30px; } .bottom-corners { bottom: 40px; }
+            .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
+            .progress-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.2s ease; }
+            @media (max-width: 767px) { #counter { font-size: 20vw; } .corner-text { font-size: 9px; } .top-corners, .bottom-corners { width: calc(100% - 40px); left: 20px; right: 20px; } .top-corners { top: 20px; } .bottom-corners { bottom: 25px; } }
+        </style>
+    </Fragment>
+
+    <div id="preloader">
+        <div class="top-corners">
+            <div class="corner-text">LOADING</div>
+            <div class="corner-text">PLEASE WAIT</div>
+        </div>
+        <div class="counter-wrapper"><span id="counter">0%</span></div>
+        <div class="bottom-corners">
+            <div class="corner-text">SYSTEM CHECK</div>
+            <div class="corner-text">FETCHING CASE STUDY</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    </div>
+
+    <!-- [NEW] Sticky Dot Navigation -->
+    <nav class="cs-sticky-nav" aria-label="Case Study Navigation">
+        <a href="#overview" class="cs-nav-item"><span class="cs-nav-label">Overview</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#showreel" class="cs-nav-item"><span class="cs-nav-label">Showreel</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#essence" class="cs-nav-item"><span class="cs-nav-label">Campaign Essence</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#solution" class="cs-nav-item"><span class="cs-nav-label">The Solution</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#outputs" class="cs-nav-item"><span class="cs-nav-label">Outputs</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#impact" class="cs-nav-item"><span class="cs-nav-label">The Impact</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#process" class="cs-nav-item"><span class="cs-nav-label">Process</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <!-- Uncomment together with the #testimonial section further down, once there is a
+             real quote to publish. Left in place so the pair stays visible as one task. -->
+        <!--
+        <a href="#testimonial" class="cs-nav-item"><span class="cs-nav-label">Testimonial</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        -->
+        <a href="#key-takeaways" class="cs-nav-item"><span class="cs-nav-label">Takeaways</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#credits" class="cs-nav-item"><span class="cs-nav-label">Credits</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+    </nav>
+
+    <div class="body-wrapper">
+        <div id="navbar-container"><Navbar /></div>
+
+        <section id="top" class="ed-hero section-margin">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding ed-hero-inner">
+                    <h1 class="ed-hero-title cs-anim-el" style="opacity: 0;">Tsukamie</h1>
+                    <div class="ed-hero-band">
+                        <div class="ed-hero-lead">
+                            <p class="ed-hero-tagline cs-anim-el" style="opacity: 0;">Reframing a noodle bar's digital presence through cinematic, community-led storytelling.</p>
+                            <button class="cs-share-btn cs-anim-el" style="opacity: 0;" aria-label="Share this project">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                </svg>
+                                Share Project
+                            </button>
+                        </div>
+                        <!-- Shared .ed-hero component (css/style.css, region 49). Metadata fills row by row. -->
+                        <dl class="ed-hero-meta cs-anim-el" style="opacity: 0;">
+                            <div><dt>Industry</dt><dd>F&amp;B</dd></div>
+                            <div><dt>Year</dt><dd>2025</dd></div>
+                            <div><dt>Role</dt><dd>Video Production<br>Photo Production<br>Post Production<br>Social Content</dd></div>
+                            <div><dt>Timeframe</dt><dd>3 Months</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <figure class="ed-hero-media cs-anim-el" style="opacity: 0;">
+                <img src="/assets/images/project/tsukamie/tsukamie1.webp" alt="Tsukamie Noodle Bar" fetchpriority="high" decoding="async">
+            </figure>
+        </section>
+
+        <section id="overview" class="home-about-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+
+                    <div class="about-layout-grid"> 
+                        <div class="about-sidebar">
+                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
+                        </div>
+                        <div class="about-main-content">
+                            <div class="audio-narrator-wrapper">
+                                <div class="audio-label">Listen to Case Study</div>
+                                <div class="audio-player-container">
+                                    <audio id="audio-narrator" preload="metadata">
+                                        <source src="/assets/audio/vo-tsukamie.mp3" type="audio/mpeg">
+                                    </audio>
+                                    <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
+                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                    </button>
+                                    <div class="audio-time-current">0:00</div>
+                                    <div class="audio-progress-container"><div class="audio-progress-fill"></div><div class="audio-tooltip">0:00</div></div>
+                                    <div class="audio-time-total">0:00</div>
+                                    <button class="audio-control-btn speed-btn">1x</button>
+                                </div>
+                            </div>
+
+                            <div class="about-text-block">
+                                <p class="about-paragraph">
+                                    Established in 2022, Tsukamie is a Halal-certified Asian fusion noodle bar in Bandung that positions itself as a lifestyle ecosystem rather than just an F&amp;B brand.
+                                </p>
+                                <p class="about-paragraph">
+                                    This project focused on reshaping their stagnant digital presence by shifting away from direct promotional content toward a more cinematic, community-driven, and narrative-led visual approach.
+                                </p>
+                                <p class="about-paragraph">
+                                    Working closely with the brand team, my role bridged creative vision with daily visual execution. I handled the video production, visual design, and post-production needed to translate their aesthetic goals into a striking and highly-engaged digital presence.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="showreel" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="showreel-wrapper" style="background-image: url('/assets/images/project/tsukamie/'); background-size: cover; background-position: center;">
+                        <video autoplay="" loop="" muted="" playsinline="" preload="auto" poster="/assets/images/project/tsukamie/poster-showreel-tsukamie.webp" class="showreel-video video-fade" style="width: 100%; height: 100%; object-fit: cover;" onloadeddata="this.classList.add('is-ready')">
+                            <source src="/assets/videos/project/tsukamie/showreel_tsukamie.webm" type="video/webm">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
+            <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+                <div class="global-padding" style="position: relative;">
+                    <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111;">
+                        "People weren't tired of the food. They were tired of being sold to."
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">The Solution</h2>
+                        </div>
+                    </div>
+
+                    <div class="solution-showcase">
+                        <!-- Item 1: Reels/TikTok -->
+                        <div class="solution-video-item is-fullwidth">
+                            <div class="solution-video-content">
+                                <span class="sol-number">[01]</span>
+                                <h3 class="sol-title">Visual Content System Workflow</h3>
+                                <p class="sol-desc">The account had been announcing promos instead of inviting people in, and no post built on the last one. The answer was a structured content system designed to align planning, production, and publishing across social platforms while maintaining consistency and adaptability over time.<br><br>Rather than treating content as isolated outputs, this system frames it as a continuous cycle of decisions, behaviors, and feedback.</p>
+                            </div>
+                            <div id="workflow-pin-target">
+                            <div class="workflow-sticky-wrapper" id="workflow-wrapper">
+                                <div class="workflow-horizontal-track" id="workflow-track">
+                                    <div class="workflow-line-bg"></div>
+                                    <div class="workflow-line-progress" id="workflow-line-progress"></div>
+
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Visual Research &amp; Moodboarding</h4>
+                                            <p class="workflow-h-desc">Analyzing brand aesthetics, cultural signals, and visual references as the starting point.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Creative Direction</h4>
+                                            <p class="workflow-h-desc">Translating brand intent into a cohesive visual language and cinematic tone.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Content Architecture</h4>
+                                            <p class="workflow-h-desc">Structuring recurring visual themes: Editorial / Brand Film / Engagement / Aesthetic Showcase.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 21h1M9 18h6M12 2a5 5 0 0 0-5 5c0 1.5.8 2.8 2 3.6V15h6v-4.4c1.2-.8 2-2.1 2-3.6a5 5 0 0 0-5-5z"></path></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Storyboarding &amp; Conceptualization</h4>
+                                            <p class="workflow-h-desc">Shaping raw concepts into shot lists, visual hooks, and narrative framing.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Pre-Production Planning</h4>
+                                            <p class="workflow-h-desc">Structuring execution through lighting plans, location scouting, and talent coordination.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Production</h4>
+                                            <p class="workflow-h-desc">Capturing high-quality visual assets across cinematic video and photography formats.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Post-Production &amp; Color Grading</h4>
+                                            <p class="workflow-h-desc">Refining visuals through editing, sound design, and cinematic color grading.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Format Adaptation</h4>
+                                            <p class="workflow-h-desc">Optimizing export ratios, pacing, and visual delivery for specific platform behaviors.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Aesthetic Consistency Check</h4>
+                                            <p class="workflow-h-desc">Ensuring every piece of content aligns perfectly with the established brand visual identity.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Engagement Analysis</h4>
+                                            <p class="workflow-h-desc">Reviewing how audiences interact with the visuals to understand retention and impact.</p>
+                                        </div>
+                                    </div>
+                                    <div class="workflow-h-node">
+                                        <div class="workflow-h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></div>
+                                        <div class="workflow-h-content">
+                                            <h4 class="workflow-h-title">Creative Refinement</h4>
+                                            <p class="workflow-h-desc">Applying visual and editorial adjustments for the next cycle of production.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Feed Design (Image Grid Layout) -->
+                        <div class="solution-video-item is-fullwidth">
+                            <div class="solution-video-content">
+                                <span class="sol-number">[02]</span>
+                                <h3 class="sol-title">Visual Content Implementation</h3>
+                                <p class="sol-desc">Implemented a structured content workflow guided by the brand's research and pillars. Managed editorial planning, production, outreach tracking, and publishing to ensure consistent social media output. The content leaned on the mundane, relatable side of eating out, the wait, the pour, the late-night order, rather than the price.</p>
+                            </div>
+                            <div class="solution-video-player" style="box-shadow: none; border-radius: 0; background: transparent;">
+                                <div class="bits-and-pieces-wrapper">
+                                    <div class="slider-wrapper">
+                                        <div class="swiper solution-slider">
+                                            <div class="swiper-wrapper">
+                                                <div class="swiper-slide">
+                                                    <div class="photo-card">
+                                                        <img src="/assets/images/project/tsukamie/customer-research.webp" alt="Spreadsheet containing qualitative survey responses and audience feedback from Tsukamie visitors." class="photo-img" loading="lazy" decoding="async">
+                                                        <div class="photo-caption-block">
+                                                            <h4 class="photo-caption-title">Photo 01: Visual Audience Mapping</h4>
+                                                            <p class="photo-caption-desc">Analyzing aesthetic preferences and visual reception.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="swiper-slide">
+                                                    <div class="photo-card">
+                                                        <img src="/assets/images/project/tsukamie/content-pillars.webp" alt="Content pillar framework used to structure Tsukamie’s social media strategy and storytelling approach." class="photo-img" loading="lazy" decoding="async">
+                                                        <div class="photo-caption-block">
+                                                            <h4 class="photo-caption-title">Photo 02: Content Architecture</h4>
+                                                            <p class="photo-caption-desc">Defining the core visual categories and cinematic direction.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="swiper-slide">
+                                                    <div class="photo-card">
+                                                        <img src="/assets/images/project/tsukamie/editorial-plan.webp" alt="Editorial planning sheet organizing Tsukamie’s content schedule, publishing flow, and production timeline." class="photo-img" loading="lazy" decoding="async">
+                                                        <div class="photo-caption-block">
+                                                            <h4 class="photo-caption-title">Photo 03: Production Scheduling</h4>
+                                                            <p class="photo-caption-desc">Weekly shooting schedule and production timeline workflow.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="swiper-slide">
+                                                    <div class="photo-card">
+                                                        <img src="/assets/images/project/tsukamie/kol.webp" alt="Influencer and outreach tracking spreadsheet used for managing collaborations and campaign coordination." class="photo-img" loading="lazy" decoding="async">
+                                                        <div class="photo-caption-block">
+                                                            <h4 class="photo-caption-title">Photo 04: Visual Collaboration Tracking</h4>
+                                                            <p class="photo-caption-desc">Managing aesthetic alignment with partnering creators.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="swiper-slide">
+                                                    <div class="photo-card">
+                                                        <img src="/assets/images/project/tsukamie/content-evaluation.webp" alt="Content performance evaluation sheet tracking reach, engagement, and social media growth metrics." class="photo-img" loading="lazy" decoding="async">
+                                                        <div class="photo-caption-block">
+                                                            <h4 class="photo-caption-title">Photo 05: Aesthetics Evaluation</h4>
+                                                            <p class="photo-caption-desc">Monitoring visual reception and evaluating content impact.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="swiper-pagination"></div>
+                                            <div class="swiper-button-next"></div>
+                                            <div class="swiper-button-prev"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Content Outputs Section -->
+        <section id="outputs" class="section-margin fade-in-section" style="padding-top: 40px;">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Content Outputs</h2>
+                        </div>
+                    </div>
+
+                    <div class="outputs-tabs-nav">
+                        <button class="output-tab-btn active" data-target="outputs-tiktok">TikTok</button>
+                        <button class="output-tab-btn" data-target="outputs-instagram">Instagram</button>
+                        <button class="output-tab-btn" data-target="outputs-kol">KOL &amp; Partnerships</button>
+                    </div>
+
+                    <div class="outputs-tabs-container">
+
+                        <!-- TIKTOK TAB -->
+                        <div id="outputs-tiktok" class="output-tab-pane active">
+                            <div class="bento-grid">
+                                <!-- Item 1 (TikTok) -->
+                                <div class="bento-item is-wide">
+                                    <video class="bento-video" loop="" muted="" playsinline="" preload="metadata"><source src="/assets/videos/project/tsukamie/tiktok-1.mp4" type="video/mp4"></video>
+                                    <div class="bento-overlay">
+                                        <h3 class="bento-title">Top Performing TikTok Video</h3>
+                                        <p class="bento-desc">A relatable POV TikTok driving high-retention storytelling and generating significant community engagement without hard-selling.</p>
+                                        <div class="bento-actions">
+                                            <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                            </button>
+                                            <a href="https://www.tiktok.com/@tsukamienoodlebar/video/7531343096873880888?is_from_webapp=1&amp;sender_device=pc" target="_blank" class="bento-btn" aria-label="View on TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg><span class="bento-btn-label">View on TikTok</span></a>
+                                            <button class="bento-btn bento-stats-toggle">
+                                                Stats
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                            </button>
+                                        </div>
+                                        <div class="bento-stats-panel">
+                                            <div class="bento-stat"><span class="stat-val">162.3K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                            <div class="bento-stat"><span class="stat-val">4,467</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                            <div class="bento-stat"><span class="stat-val">51</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                            <div class="bento-stat"><span class="stat-val">2,732</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                            <div class="bento-stat"><span class="stat-val">3,565</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Item 2 (TikTok) -->
+                                <div class="bento-item">
+                                    <video class="bento-video" loop="" muted="" playsinline="" preload="metadata"><source src="/assets/videos/project/tsukamie/tiktok-2.mp4" type="video/mp4"></video>
+                                    <div class="bento-overlay">
+                                        <h3 class="bento-title">Restaurant Short Tour</h3>
+                                        <p class="bento-desc">A quick and engaging visual tour showcasing the restaurant's interior, cozy dining atmosphere, and authentic brand vibe.</p>
+                                        <div class="bento-actions">
+                                            <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                            </button>
+                                            <a href="https://www.tiktok.com/@tsukamienoodlebar/video/7526873041544957190?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7627881722859947538" target="_blank" class="bento-btn" aria-label="View on TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg><span class="bento-btn-label">View on TikTok</span></a>
+                                            <button class="bento-btn bento-stats-toggle">
+                                                Stats
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                            </button>
+                                        </div>
+                                        <div class="bento-stats-panel">
+                                            <div class="bento-stat"><span class="stat-val">15.3K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                            <div class="bento-stat"><span class="stat-val">254</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                            <div class="bento-stat"><span class="stat-val">13</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                            <div class="bento-stat"><span class="stat-val">31</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                            <div class="bento-stat"><span class="stat-val">12</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INSTAGRAM TAB -->
+                        <div id="outputs-instagram" class="output-tab-pane">
+                            <!-- Sub Tabs Navigation -->
+                            <div class="sub-tab-nav-wrapper">
+                                <div class="sub-tab-nav">
+                                    <button class="sub-tab-btn active" data-target="ig-carousel">Carousels &amp; Grids</button>
+                                    <button class="sub-tab-btn" data-target="ig-reels">Instagram Reels</button>
+                                </div>
+                            </div>
+
+                            <div class="sub-tabs-container">
+                                <!-- IG CAROUSEL TAB -->
+                                <div id="ig-carousel" class="sub-tab-pane active">
+                                    <div class="bento-grid">
+                                        <!-- Item 1 (Carousel) -->
+                                        <div class="bento-item">
+                                            <div class="swiper bento-carousel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                                                <div class="swiper-wrapper">
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/promo-ojol/1.webp" alt="Promo Ojol 1" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/promo-ojol/2.webp" alt="Promo Ojol 2" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/promo-ojol/3.webp" alt="Promo Ojol 3" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/promo-ojol/4.webp" alt="Promo Ojol 4" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/promo-ojol/5.webp" alt="Promo Ojol 5" class="bento-video" loading="lazy" decoding="async"></div>
+                                                </div>
+                                                <div class="swiper-button-prev" style="color: #fff; transform: scale(0.6); left: 10px; z-index: 10;"></div>
+                                                <div class="swiper-button-next" style="color: #fff; transform: scale(0.6); right: 10px; z-index: 10;"></div>
+                                                <div class="swiper-pagination" style="bottom: 20px; top: auto; z-index: 10; --swiper-pagination-color: #fff; --swiper-pagination-bullet-inactive-color: rgba(255,255,255,0.4);"></div>
+                                            </div>
+                                            <div class="bento-overlay" style="pointer-events: none;">
+                                                <h3 class="bento-title">Promo Campaign Carousel</h3>
+                                                <p class="bento-desc">Strategic visual delivery for the 'Stay Safe, Share Warmth' community promo campaign targeted at Ojol drivers.</p>
+                                                <div class="bento-actions" style="pointer-events: auto;">
+                                                    <button class="bento-btn bento-fullscreen-btn" aria-label="View fullscreen">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg><span class="bento-btn-label">Fullscreen</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/p/DOKwiB0E4Mb/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 2 (Product Showcase) -->
+                                        <div class="bento-item is-wide">
+                                            <div class="swiper bento-carousel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                                                <div class="swiper-wrapper">
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/gyoza/1.webp" alt="Gyoza Highlight 1" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/gyoza/2.webp" alt="Gyoza Highlight 2" class="bento-video" loading="lazy" decoding="async"></div>
+                                                </div>
+                                                <div class="swiper-button-prev" style="color: #fff; transform: scale(0.6); left: 10px; z-index: 10;"></div>
+                                                <div class="swiper-button-next" style="color: #fff; transform: scale(0.6); right: 10px; z-index: 10;"></div>
+                                                <div class="swiper-pagination" style="bottom: 20px; top: auto; z-index: 10; --swiper-pagination-color: #fff; --swiper-pagination-bullet-inactive-color: rgba(255,255,255,0.4);"></div>
+                                            </div>
+                                            <div class="bento-overlay" style="pointer-events: none;">
+                                                <h3 class="bento-title">Product Visuals</h3>
+                                                <p class="bento-desc">Appetizing food photography and styling highlighting Tsukamie's signature side dishes to drive product awareness.</p>
+                                                <div class="bento-actions" style="pointer-events: auto;">
+                                                    <button class="bento-btn bento-fullscreen-btn" aria-label="View fullscreen">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg><span class="bento-btn-label">Fullscreen</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/p/DOdS6Kkk1Vt/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 3 (Loyalty Program) -->
+                                        <div class="bento-item">
+                                            <div class="swiper bento-carousel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                                                <div class="swiper-wrapper">
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/membership/1.webp" alt="Membership Promo 1" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/membership/2.webp" alt="Membership Promo 2" class="bento-video" loading="lazy" decoding="async"></div>
+                                                </div>
+                                                <div class="swiper-button-prev" style="color: #fff; transform: scale(0.6); left: 10px; z-index: 10;"></div>
+                                                <div class="swiper-button-next" style="color: #fff; transform: scale(0.6); right: 10px; z-index: 10;"></div>
+                                                <div class="swiper-pagination" style="bottom: 20px; top: auto; z-index: 10; --swiper-pagination-color: #fff; --swiper-pagination-bullet-inactive-color: rgba(255,255,255,0.4);"></div>
+                                            </div>
+                                            <div class="bento-overlay" style="pointer-events: none;">
+                                                <h3 class="bento-title">Loyalty Program Campaign</h3>
+                                                <p class="bento-desc">Visual design and social media activation for Tsukamie's loyalty card program, encouraging repeat customer visits and community engagement.</p>
+                                                <div class="bento-actions" style="pointer-events: auto;">
+                                                    <button class="bento-btn bento-fullscreen-btn" aria-label="View fullscreen">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg><span class="bento-btn-label">Fullscreen</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/p/DOScNpWE3HB/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 4 (Event Keuken) -->
+                                        <div class="bento-item">
+                                            <div class="swiper bento-carousel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                                                <div class="swiper-wrapper">
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/keuken/1.webp" alt="Keuken Festival Promo" class="bento-video" loading="lazy" decoding="async"></div>
+                                                </div>
+                                                <div class="swiper-button-prev" style="color: #fff; transform: scale(0.6); left: 10px; z-index: 10; display: none;"></div>
+                                                <div class="swiper-button-next" style="color: #fff; transform: scale(0.6); right: 10px; z-index: 10; display: none;"></div>
+                                                <div class="swiper-pagination" style="bottom: 20px; top: auto; z-index: 10; --swiper-pagination-color: #fff; --swiper-pagination-bullet-inactive-color: rgba(255,255,255,0.4);"></div>
+                                            </div>
+                                            <div class="bento-overlay" style="pointer-events: none;">
+                                                <h3 class="bento-title">Event Activation</h3>
+                                                <p class="bento-desc">Promotional collateral designed for Tsukamie's participation in local food festivals, driving offline foot traffic and brand awareness.</p>
+                                                <div class="bento-actions" style="pointer-events: auto;">
+                                                    <button class="bento-btn bento-fullscreen-btn" aria-label="View fullscreen">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg><span class="bento-btn-label">Fullscreen</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/p/DMep4KmPpOj/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Item 5 (Pop-Up Poster) -->
+                                        <div class="bento-item">
+                                            <div class="swiper bento-carousel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                                                <div class="swiper-wrapper">
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/pop-up-poster/1.webp" alt="Pop-Up Poster 1" class="bento-video" loading="lazy" decoding="async"></div>
+                                                    <div class="swiper-slide"><img src="/assets/images/project/tsukamie/pop-up-poster/2.webp" alt="Pop-Up Poster 2" class="bento-video" loading="lazy" decoding="async"></div>
+                                                </div>
+                                                <div class="swiper-button-prev" style="color: #fff; transform: scale(0.6); left: 10px; z-index: 10;"></div>
+                                                <div class="swiper-button-next" style="color: #fff; transform: scale(0.6); right: 10px; z-index: 10;"></div>
+                                                <div class="swiper-pagination" style="bottom: 20px; top: auto; z-index: 10; --swiper-pagination-color: #fff; --swiper-pagination-bullet-inactive-color: rgba(255,255,255,0.4);"></div>
+                                            </div>
+                                            <div class="bento-overlay" style="pointer-events: none;">
+                                                <h3 class="bento-title">Pop-Up Activation</h3>
+                                                <p class="bento-desc">Eye-catching poster designs for Tsukamie's limited pop-up events to drive offline foot traffic.</p>
+                                                <div class="bento-actions" style="pointer-events: auto;">
+                                                    <button class="bento-btn bento-fullscreen-btn" aria-label="View fullscreen">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg><span class="bento-btn-label">Fullscreen</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/p/DPSzvgkj6c3/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- IG REELS TAB -->
+                                <div id="ig-reels" class="sub-tab-pane">
+                                    <div class="bento-grid">
+                                        <!-- Reel 1 -->
+                                        <div class="bento-item is-wide">
+                                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/tsukamie/poster-reel-1.webp"><source src="/assets/videos/project/tsukamie/new-menu-bts.mp4" type="video/mp4"></video>
+                                            <div class="bento-overlay">
+                                                <h3 class="bento-title">New Menu Behind the Scenes</h3>
+                                                <p class="bento-desc">A dynamic culinary showcase revealing the meticulous process and fresh ingredients behind Tsukamie's latest dish.</p>
+                                                <div class="bento-actions">
+                                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/reel/DNSnvRev8xh/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                    <button class="bento-btn bento-stats-toggle">
+                                                        Stats
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                                    </button>
+                                                </div>
+                                                <div class="bento-stats-panel">
+                                                    <div class="bento-stat"><span class="stat-val">43.7K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">3.2K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">793</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">1K+</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Reel 2 -->
+                                        <div class="bento-item">
+                                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/tsukamie/poster-reel-2.webp"><source src="/assets/videos/project/tsukamie/recap-event.mp4" type="video/mp4"></video>
+                                            <div class="bento-overlay">
+                                                <h3 class="bento-title">Community Event Recap</h3>
+                                                <p class="bento-desc">Capturing the energy and high enthusiasm of the crowd during Tsukamie's special collaboration event.</p>
+                                                <div class="bento-actions">
+                                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/reel/DNABJDazVYp/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                    <button class="bento-btn bento-stats-toggle">
+                                                        Stats
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                                    </button>
+                                                </div>
+                                                <div class="bento-stats-panel">
+                                                    <div class="bento-stat"><span class="stat-val">28.1K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">1.8K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">341</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">450</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Reel 3 -->
+                                        <div class="bento-item">
+                                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/tsukamie/poster-reel-3.webp"><source src="/assets/videos/project/tsukamie/how-to-order.mp4" type="video/mp4"></video>
+                                            <div class="bento-overlay">
+                                                <h3 class="bento-title">How to Order Guide</h3>
+                                                <p class="bento-desc">An engaging step-by-step visual guide designed to educate new customers on customizing their perfect noodle bowl.</p>
+                                                <div class="bento-actions">
+                                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/reel/DMZtV9evz3b/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                    <button class="bento-btn bento-stats-toggle">
+                                                        Stats
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                                    </button>
+                                                </div>
+                                                <div class="bento-stats-panel">
+                                                    <div class="bento-stat"><span class="stat-val">52.9K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">4.5K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">902</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">2.1K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Reel 4 -->
+                                        <div class="bento-item">
+                                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/tsukamie/poster-reel-4.webp"><source src="/assets/videos/project/tsukamie/trend.mp4" type="video/mp4"></video>
+                                            <div class="bento-overlay">
+                                                <h3 class="bento-title">Trend Jacking</h3>
+                                                <p class="bento-desc">Tapping into relevant social media audio trends with an authentic brand voice to drive broader organic reach.</p>
+                                                <div class="bento-actions">
+                                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/reel/DMuvjpmvn0Z/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                    <button class="bento-btn bento-stats-toggle">
+                                                        Stats
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                                    </button>
+                                                </div>
+                                                <div class="bento-stats-panel">
+                                                    <div class="bento-stat"><span class="stat-val">85.2K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">7.1K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">1.2K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">3.4K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Reel 5 -->
+                                        <div class="bento-item">
+                                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata" poster="/assets/images/project/tsukamie/poster-reel-5.webp"><source src="/assets/videos/project/tsukamie/evening-vibes.mp4" type="video/mp4"></video>
+                                            <div class="bento-overlay">
+                                                <h3 class="bento-title">Evening Atmosphere</h3>
+                                                <p class="bento-desc">Highlighting the cozy and cinematic nighttime vibe, reinforcing the authentic Japanese dining experience.</p>
+                                                <div class="bento-actions">
+                                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                                    </button>
+                                                    <a href="https://www.instagram.com/reel/DNVQwa_TOav/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                                    <button class="bento-btn bento-stats-toggle">
+                                                        Stats
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                                    </button>
+                                                </div>
+                                                <div class="bento-stats-panel">
+                                                    <div class="bento-stat"><span class="stat-val">19.4K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">1.1K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> Likes</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">120</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                                    <div class="bento-stat"><span class="stat-val">310</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KOL TAB -->
+                        <div id="outputs-kol" class="output-tab-pane">
+                            <div class="bento-grid">
+                                <!-- Item 1 (KOL Carousel) -->
+                                <div class="bento-item is-wide">
+                                    <img src="/assets/images/project/tsukamie/poster-kol.webp" alt="Micro KOL Carousel Review" class="bento-video" loading="lazy" decoding="async">
+                                    <div class="bento-overlay">
+                                        <h3 class="bento-title">Micro KOL Carousel Review</h3>
+                                        <p class="bento-desc">A highly engaging carousel review from a micro-KOL, generating massive organic reach and a strong 4.8% engagement rate.</p>
+                                        <div class="bento-actions">
+                                            <a href="https://www.instagram.com/p/DOOF522EkB2/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                            <button class="bento-btn bento-stats-toggle">
+                                                Stats
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                            </button>
+                                        </div>
+                                        <div class="bento-stats-panel">
+                                            <div class="bento-stat"><span class="stat-val">43.7K</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Views</span></div>
+                                            <div class="bento-stat"><span class="stat-val">4.8%</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> ER</span></div>
+                                            <div class="bento-stat"><span class="stat-val">10</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Comments</span></div>
+                                            <div class="bento-stat"><span class="stat-val">2,717</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Shares</span></div>
+                                            <div class="bento-stat"><span class="stat-val">1K+</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg> Saves</span></div>
+                                            <div class="bento-stat"><span class="stat-val">30</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> Repost</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Item 2 (Wardah Partnership) -->
+                                <div class="bento-item is-wide">
+                                    <img src="/assets/images/project/tsukamie/poster-wardah.webp" alt="Wardah Color Expert Class" class="bento-video" loading="lazy" decoding="async">
+                                    <div class="bento-overlay">
+                                        <h3 class="bento-title">Wardah Color Expert Class</h3>
+                                        <p class="bento-desc">A cross-industry lifestyle and beauty collaboration featuring personal color analysis and makeup sessions. The sold-out event generated 10K+ impressions and strengthened Tsukamie's lifestyle brand positioning.</p>
+                                        <div class="bento-actions">
+                                            <a href="https://www.instagram.com/p/DPXomfaEkXD/?utm_source=ig_web_copy_link&amp;igsh=NTc4MTIwNjQ2YQ==" target="_blank" class="bento-btn" aria-label="View on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="bento-btn-label">View on Instagram</span></a>
+                                            <button class="bento-btn bento-stats-toggle">
+                                                Stats
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                                            </button>
+                                        </div>
+                                        <div class="bento-stats-panel">
+                                            <div class="bento-stat"><span class="stat-val">10K+</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Impressions</span></div>
+                                            <div class="bento-stat"><span class="stat-val">100%</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Sold Out</span></div>
+                                            <div class="bento-stat"><span class="stat-val">10+</span><span class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Participants</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Impact Section -->
+        <section id="impact" class="data-validation-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">The Impact</h2>
+                        </div>
+                        <p class="about-paragraph" style="margin-top: 16px; max-width: 65ch;">These results reflect overall engagement and audience growth achieved over a 3-month project period.</p>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number" style="font-size: clamp(2.5rem, 5vw, 5rem);">+10,896%</div>
+                            <div class="data-label">TikTok Impressions</div>
+                            <div class="metric-tooltip">Growth in TikTok impressions within the first 3 months through a more structured and cinematic visual content rollout.</div>
+                        </div>
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number" style="font-size: clamp(2.5rem, 5vw, 5rem);">+441%</div>
+                            <div class="data-label">TikTok Profile Visits</div>
+                            <div class="metric-tooltip">Increase in TikTok profile visits alongside +304% new audience growth driven by consistent social media activity.</div>
+                        </div>
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number" style="font-size: clamp(2.5rem, 5vw, 5rem);">162.3K</div>
+                            <div class="data-label">TikTok Views</div>
+                            <div class="metric-tooltip">Top-performing TikTok content reaching a 5% engagement rate through relatable short-form storytelling.</div>
+                        </div>
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number" style="font-size: clamp(2.5rem, 5vw, 5rem);">60K+</div>
+                            <div class="data-label">Total IG Views</div>
+                            <div class="metric-tooltip">Total organic views on Instagram during the project, highlighted by a single KOL post reaching 43.7K views.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Behind The Scenes</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bits-and-pieces-wrapper">
+                <div class="slider-wrapper">
+                    <div class="swiper bits-slider" data-loop="false">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/tsukamie/bts-1.webp" alt="Behind The Scenes 1" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/tsukamie/bts-2.webp" alt="Behind The Scenes 2" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/tsukamie/bts-3.webp" alt="Behind The Scenes 3" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial — scaffolded to match the canonical case study order, but kept
+             commented out until there is a real quote to publish. Filling it in means
+             replacing the three {{...}} values below and dropping the client's photo at
+             /assets/images/project/tsukamie/client-testimoni.webp (the brand badge,
+             logo-tsukamie.webp, already exists), then uncommenting. The matching
+             #testimonial dot in .cs-sticky-nav above is commented out alongside it, so
+             uncomment both together. -->
+        <!--
+        <section id="testimonial" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="cs-testimonial-inner">
+                        <svg class="cs-testimonial-icon" width="40" height="32" viewBox="0 0 40 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 20.16C0 8.64 6.72 1.6 16.96 0L18.72 4.48C11.52 6.4 8.32 10.72 7.68 15.68C8.32 15.36 9.28 15.2 10.24 15.2C14.4 15.2 17.6 18.24 17.6 22.72C17.6 27.2 14.08 30.56 9.6 30.56C4.16 30.56 0 26.24 0 20.16ZM21.76 20.16C21.76 8.64 28.48 1.6 38.72 0L40.48 4.48C33.28 6.4 30.08 10.72 29.44 15.68C30.08 15.36 31.04 15.2 32 15.2C36.16 15.2 39.36 18.24 39.36 22.72C39.36 27.2 35.84 30.56 31.36 30.56C25.92 30.56 21.76 26.24 21.76 20.16Z" fill="currentColor"/>
+                        </svg>
+
+                        <h3 class="cs-testimonial-quote">
+                            "{{TESTIMONIAL_QUOTE}}"
+                        </h3>
+
+                        <div class="cs-testimonial-attribution">
+                            <div class="cs-testimonial-avatar-wrap">
+                                <img class="cs-testimonial-avatar" src="/assets/images/project/tsukamie/client-testimoni.webp" loading="lazy" decoding="async" alt="{{TESTIMONIAL_NAME}}, {{TESTIMONIAL_ROLE}} at Tsukamie Noodle Bar">
+                                <img class="cs-testimonial-brand-badge" src="/assets/images/project/tsukamie/logo-tsukamie.webp" loading="lazy" decoding="async" alt="Tsukamie Noodle Bar logo">
+                            </div>
+                            <span class="cs-testimonial-name">{{TESTIMONIAL_NAME}}</span>
+                            <span class="cs-testimonial-role">{{TESTIMONIAL_ROLE}}, Tsukamie Noodle Bar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        -->
+
+        <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="about-layout-grid">
+                        <div class="about-sidebar">
+                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Takeaways</div>
+                        </div>
+                        <div class="about-main-content">
+                            <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 14px;">
+                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">+10,896% looks like the headline. 5% engagement on the top TikTok is the actual proof.</h4>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">A stagnant account going up by four digits in percentage terms mostly says the starting point was low. What's harder to fake is the 5% engagement rate on the best-performing TikTok, a plain, unhurried POV of ordering and eating, no discount mentioned. That's the number that says the content itself was working, not just that there was more of it.</p>
+                                </div>
+                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">The best-performing posts had no offer in them at all.</h4>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">The promo carousels and loyalty-program pushes did their job, but the content that actually pulled people in was the mundane, unremarkable stuff: the pour, the wait, the late-night order. That's a specific pattern, not a general belief in "storytelling," and it's the one worth repeating on the next brand.</p>
+                                </div>
+                                <div>
+                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.4;">A content system is only proof of discipline, not proof of taste.</h4>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">The 11-step workflow kept output consistent, which mattered after months of inactive posting. But consistency alone doesn't explain why the POV video outperformed the rest; that came down to a specific creative call about what "relatable" meant for this brand, not the system that shipped it.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="credits" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="credits-divider"></div>
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
+                        </div>
+                    </div>
+                    <div class="credits-grid">
+                        <div class="credits-group">
+                            <h3 class="credits-role">Creative Direction</h3>
+                            <ul class="credits-list">
+                                <li><a href="https://www.linkedin.com/in/aulia-anastarina-39137a6b/" target="_blank" rel="noopener noreferrer">Aulia Anastarina</a> <span>(Owner &amp; Brand Lead)</span></li>
+                                <li><a href="https://www.linkedin.com/in/riva-virga-vidiana-1770147a/" target="_blank" rel="noopener noreferrer">Riva Virga Vidiana</a> <span>(Creative Supervisor)</span></li>
+                            </ul>
+                        </div>
+                        <div class="credits-group">
+                            <h3 class="credits-role">Content &amp; Production</h3>
+                            <ul class="credits-list">
+                                <li><a href="https://www.linkedin.com/in/aulianazhirah/" target="_blank" rel="noopener noreferrer">Aulia Nazhirah</a> <span>(Content Strategy &amp; Partnerships)</span></li>
+                                <li><a href="https://www.linkedin.com/in/dimasghadavi" target="_blank" rel="noopener noreferrer">M. Dimas Krisnadhita Ghadavi</a> <span>(Videographer, Editor &amp; Content Strategist)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [NEW] Personalized Soft CTA -->
+
+        <section class="next-project-section fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <a href="/portfolio/2026/torch-x-gundam" class="next-project-link">
+                    <span class="next-label">Next Case Study</span>
+                    <h2 class="next-title">Torch x Gundam</h2>
+                </a>
+            </div>
+        </section>
+
+        <div id="footer-container"><Footer /></div>
+    </div>
+
+    <div id="mdkg-widget-container"></div>
+
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" role="button" tabindex="0" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </span>
+        <img class="lightbox-content" id="lightbox-img" alt="Full Screen View">
+
+        <!-- [NEW] Swiper Container for Fullscreen Gallery (Carousel) -->
+        <div class="swiper lightbox-swiper" style="display: none; width: 100%; height: 100%;">
+            <div class="swiper-wrapper" id="lightbox-swiper-wrapper"></div>
+            <div class="swiper-button-prev" style="color: #fff;"></div>
+            <div class="swiper-button-next" style="color: #fff;"></div>
+            <div class="swiper-pagination" style="--swiper-pagination-color: #fff;"></div>
+        </div>
+    </div>
+
+    <!-- [NEW] Video Modal (For Bento Grid Vertical Videos) -->
+    <div id="video-modal" class="lightbox-modal">
+        <span class="lightbox-close video-modal-close" role="button" tabindex="0" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </span>
+        <div class="video-modal-content">
+            <video id="modal-video-player" controls="" autoplay="" playsinline="" loop=""></video>
+        </div>
+    </div>
+
+    <script is:inline>
+        // Script for Video Players & Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const formatTime = (time) => new Date(time * 1000).toISOString().slice(14, 19);
+            document.querySelectorAll('.video-player-wrapper').forEach(playerWrapper => {
+                const video = playerWrapper.querySelector('.video-element');
+                const playPauseBtn = playerWrapper.querySelector('.video-play-pause-btn');
+                const muteBtn = playerWrapper.querySelector('.video-mute-btn');
+                const timeline = playerWrapper.querySelector('.video-timeline');
+                const currentTimeEl = playerWrapper.querySelector('.video-time-current');
+                const durationEl = playerWrapper.querySelector('.video-time-duration');
+                const fullscreenBtn = playerWrapper.querySelector('.video-fullscreen-btn');
+
+                if (!video) return;
+                playPauseBtn?.addEventListener('click', () => video.paused ? video.play() : video.pause());
+                video.addEventListener('play', () => playPauseBtn?.classList.add('is-playing'));
+                video.addEventListener('pause', () => playPauseBtn?.classList.remove('is-playing'));
+                muteBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation(); video.muted = !video.muted; muteBtn.classList.toggle('is-muted', video.muted);
+                });
+                const applyDuration = () => {
+                    if (!isFinite(video.duration) || video.duration <= 0) return;
+                    if (durationEl) durationEl.textContent = formatTime(video.duration);
+                    if (timeline) timeline.max = video.duration;
+                };
+                // readyState can already be >= HAVE_METADATA by the time this listener
+                // attaches (e.g. a cached video resolves metadata before JS runs), in which
+                // case 'loadedmetadata' never fires again and duration stayed stuck at
+                // 0:00 — check the current state immediately as well as listening for the
+                // event, so both the "already loaded" and "loads later" cases are covered.
+                video.addEventListener('loadedmetadata', applyDuration);
+                if (video.readyState >= 1) applyDuration();
+                video.addEventListener('timeupdate', () => {
+                    if (currentTimeEl) currentTimeEl.textContent = formatTime(video.currentTime);
+                    if (timeline) timeline.value = video.currentTime;
+                });
+                timeline?.addEventListener('input', () => video.currentTime = timeline.value);
+                fullscreenBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!document.fullscreenElement) { playerWrapper.requestFullscreen().catch(err => console.error(err)); }
+                    else if (document.exitFullscreen) { document.exitFullscreen().catch(err => console.error(err)); }
+                });
+
+                const feedbackContainer = playerWrapper.querySelector('.video-center-feedback');
+                const playFeedback = feedbackContainer?.querySelector('.icon-feedback-play');
+                const pauseFeedback = feedbackContainer?.querySelector('.icon-feedback-pause');
+                const triggerFeedback = (action) => {
+                    if (!playFeedback || !pauseFeedback) return;
+                    playFeedback.classList.remove('animate'); pauseFeedback.classList.remove('animate');
+                    void playFeedback.offsetWidth; 
+                    (action === 'play' ? playFeedback : pauseFeedback).classList.add('animate');
+                };
+                const togglePlay = () => { if (video.paused) { video.play(); triggerFeedback('play'); } else { video.pause(); triggerFeedback('pause'); } };
+                video.addEventListener('click', togglePlay);
+                playerWrapper.querySelector('.video-hover-overlay')?.addEventListener('click', (e) => {
+                    if (e.target.closest('button') || e.target.closest('input')) return;
+                    togglePlay();
+                });
+            });
+
+            const items = document.querySelectorAll('.solution-video-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+                });
+            }, { threshold: 0.02, rootMargin: "0px 0px -50px 0px" });
+            items.forEach(item => observer.observe(item));
+
+            // Horizontal Workflow Scroll (All Devices - Sticky Reveal)
+            const workflowWrapper = document.getElementById('workflow-wrapper');
+            const workflowTrack = document.getElementById('workflow-track');
+            const lineProgress = document.getElementById('workflow-line-progress');
+            const workflowPinTarget = document.getElementById('workflow-pin-target');
+
+            if (workflowWrapper && workflowTrack && workflowPinTarget && typeof gsap !== 'undefined') {
+                const getScrollAmount = () => -(workflowTrack.scrollWidth - window.innerWidth);
+
+                gsap.to(workflowTrack, {
+                    x: getScrollAmount,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: workflowPinTarget,
+                        start: "center center",
+                        end: () => `+=${workflowTrack.scrollWidth - window.innerWidth}`,
+                        pin: true,
+                        anticipatePin: 1, // Mencegah layout lompat/glitch
+                        scrub: 1,
+                        invalidateOnRefresh: true
+                    }
+                });
+
+                if (lineProgress) {
+                    gsap.to(lineProgress, {
+                        scaleX: 1,
+                        ease: "none",
+                        scrollTrigger: { trigger: workflowPinTarget, start: "center center", end: () => `+=${workflowTrack.scrollWidth - window.innerWidth}`, scrub: 1 }
+                    });
+                }
+            }
+
+            // [NEW] Initialize Solution Slider
+            if (typeof Swiper !== 'undefined') {
+                const solutionSwiper = new Swiper('.solution-slider', {
+                    loop: false,
+                    slidesPerView: 'auto',
+                    centeredSlides: true,
+                    spaceBetween: 20,
+                    grabCursor: true,
+                    speed: 350,
+                    keyboard: { enabled: true },
+                    pagination: {
+                        el: '.solution-slider .swiper-pagination',
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: '.solution-slider .swiper-button-next',
+                        prevEl: '.solution-slider .swiper-button-prev',
+                    },
+                    breakpoints: {
+                        768: {
+                            slidesPerView: "auto",
+                            spaceBetween: 30
+                        }
+                    }
+                });
+                window.initEditorialAutoplay?.(solutionSwiper);
+
+                // Tilt Effect Logic
+                const sliderEl = document.querySelector('.solution-slider');
+                if (sliderEl) {
+                    sliderEl.addEventListener('mousemove', (e) => {
+                        const activeSlide = sliderEl.querySelector('.swiper-slide-active');
+                        if (!activeSlide) return;
+                        const card = activeSlide.querySelector('.photo-card');
+                        if (!card) return;
+                        const rect = card.getBoundingClientRect();
+                        const isOver = (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom);
+                        if (isOver) {
+                            const centerX = rect.width / 2;
+                            const centerY = rect.height / 2;
+                            const mouseX = e.clientX - rect.left;
+                            const mouseY = e.clientY - rect.top;
+                            const rotateX = ((mouseY - centerY) / centerY) * -10;
+                            const rotateY = ((mouseX - centerX) / centerX) * 10;
+                            if(typeof gsap !== 'undefined') gsap.to(card, { rotationX: rotateX, rotationY: rotateY, scale: 1.03, transformPerspective: 1200, duration: 0.6, ease: "power3.out" });
+                        } else {
+                            if(typeof gsap !== 'undefined') gsap.to(card, { rotationX: 0, rotationY: 0, scale: 1, duration: 0.8, ease: "power3.out" });
+                        }
+                    });
+                    sliderEl.addEventListener('mouseleave', () => {
+                        const activeSlide = sliderEl.querySelector('.swiper-slide-active');
+                        if (activeSlide) {
+                            const card = activeSlide.querySelector('.photo-card');
+                            if (card && typeof gsap !== 'undefined') gsap.to(card, { rotationX: 0, rotationY: 0, scale: 1, duration: 0.8, ease: "power3.out" });
+                        }
+                    });
+                }
+
+                // Lightbox logic for the new slider
+                document.querySelectorAll('.solution-slider .swiper-slide').forEach(slide => {
+                    slide.addEventListener('click', (e) => {
+                        if (!slide.classList.contains('swiper-slide-active')) return;
+                        const img = slide.querySelector('img');
+                        const lightboxModal = document.getElementById('lightbox-modal');
+                        const lightboxImg = document.getElementById('lightbox-img');
+                        if (img && lightboxModal && lightboxImg) {
+                            lightboxImg.src = img.currentSrc || img.src;
+                            lightboxModal.classList.add('active');
+                            document.body.style.overflow = 'hidden';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+    <script is:inline>
+        // Script khusus untuk Bento Grid Stats & Play Toggle (Diadopsi dari Torch)
+        document.addEventListener('DOMContentLoaded', () => {
+            const bentoGrids = document.querySelectorAll('.bento-grid');
+            const videoModal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video-player');
+
+            const closeVideoModal = () => {
+                if (videoModal) {
+                    videoModal.classList.remove('active');
+                    if (modalVideo) {
+                        modalVideo.pause();
+                        modalVideo.src = '';
+                    }
+                    document.body.style.overflow = '';
+                }
+            };
+
+            if (videoModal) {
+                videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+                const closeBtn = videoModal.querySelector('.video-modal-close');
+                if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
+                document.addEventListener('keydown', (e) => { if (e.key === "Escape" && videoModal.classList.contains('active')) closeVideoModal(); });
+            }
+
+            if (bentoGrids.length > 0) {
+                bentoGrids.forEach(bentoGrid => {
+                    bentoGrid.addEventListener('click', (e) => {
+                    // Handle Stats Toggle
+                    const toggleBtn = e.target.closest('.bento-stats-toggle');
+                    if (toggleBtn) {
+                        e.preventDefault();
+                        const bentoItem = toggleBtn.closest('.bento-item');
+                        if (bentoItem) {
+                            const wasOpen = bentoItem.classList.contains('stats-open');
+                            bentoItem.classList.toggle('stats-open');
+                            toggleBtn.classList.toggle('active');
+
+                            const statElements = bentoItem.querySelectorAll('.stat-val');
+
+                            if (!wasOpen) {
+                                statElements.forEach(statEl => {
+                                    if(typeof gsap === 'undefined') return;
+                                    gsap.killTweensOf(statEl);
+                                    const originalText = statEl.dataset.originalValue || statEl.textContent;
+                                    if (!statEl.dataset.originalValue) statEl.dataset.originalValue = originalText;
+
+                                    const match = originalText.match(/^([^0-9]*)([0-9\.,]+)([^0-9]*)$/);
+                                    if (match) {
+                                        const prefix = match[1] || '';
+                                        const numericString = match[2].replace(/,/g, '');
+                                        const targetVal = parseFloat(numericString);
+                                        const suffix = match[3] || '';
+                                        const hasDecimals = match[2].includes('.');
+                                        const decimals = hasDecimals ? match[2].split('.')[1].length : 0;
+
+                                        let proxy = { val: 0 };
+                                        gsap.to(proxy, {
+                                            val: targetVal,
+                                            duration: 1.2,
+                                            ease: "power2.out",
+                                            onUpdate: () => {
+                                                let current = hasDecimals ? proxy.val.toFixed(decimals) : Math.floor(proxy.val).toLocaleString('en-US');
+                                                statEl.textContent = `${prefix}${current}${suffix}`;
+                                            },
+                                            onComplete: () => { statEl.textContent = originalText; }
+                                        });
+                                    }
+                                });
+                            } else {
+                                statElements.forEach(statEl => {
+                                    if(typeof gsap !== 'undefined') gsap.killTweensOf(statEl);
+                                    statEl.textContent = "0";
+                                });
+                            }
+                        }
+                    }
+
+                    // Handle Play Button Toggle (Open Modal)
+                    const playBtn = e.target.closest('.bento-play-btn');
+                    if (playBtn) {
+                        e.preventDefault();
+                        const bentoItem = playBtn.closest('.bento-item');
+
+                            let source = null;
+                            const activeSlide = bentoItem.querySelector('.swiper-slide-active');
+                            if (activeSlide) {
+                                source = activeSlide.querySelector('source');
+                            } else {
+                                source = bentoItem.querySelector('source');
+                            }
+
+                        if (source && videoModal && modalVideo) {
+                            modalVideo.src = source.src;
+                            videoModal.classList.add('active');
+                            modalVideo.play();
+                            document.body.style.overflow = 'hidden';
+                        }
+                    }
+
+                    // Handle Fullscreen Button Toggle (Open Image Lightbox)
+                    const fsBtn = e.target.closest('.bento-fullscreen-btn');
+                    if (fsBtn) {
+                        e.preventDefault();
+                        const bentoItem = fsBtn.closest('.bento-item');
+                        const bentoCarousel = bentoItem.querySelector('.bento-carousel');
+                        const lightboxModal = document.getElementById('lightbox-modal');
+                        const lightboxImg = document.getElementById('lightbox-img');
+                        const lightboxSwiperCont = document.querySelector('.lightbox-swiper');
+                        const lightboxSwiperWrapper = document.getElementById('lightbox-swiper-wrapper');
+
+                        if (lightboxModal) {
+                            if (bentoCarousel && lightboxSwiperCont && lightboxSwiperWrapper) {
+                                // Mode Gallery (Swiper)
+                                lightboxImg.style.display = 'none';
+                                lightboxSwiperCont.style.display = 'block';
+                                lightboxSwiperWrapper.innerHTML = ''; // Bersihkan slide lama
+
+                                const slides = bentoCarousel.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate) img');
+                                slides.forEach(img => {
+                                    const slide = document.createElement('div');
+                                    slide.className = 'swiper-slide';
+                                    slide.style.display = 'flex'; slide.style.alignItems = 'center'; slide.style.justifyContent = 'center';
+
+                                    const newImg = document.createElement('img');
+                                    newImg.src = img.currentSrc || img.src;
+                                    newImg.className = 'lightbox-content';
+                                    newImg.style.maxWidth = '90%'; newImg.style.maxHeight = '90vh'; newImg.style.objectFit = 'contain'; newImg.style.cursor = 'default';
+
+                                    slide.appendChild(newImg);
+                                    lightboxSwiperWrapper.appendChild(slide);
+                                });
+
+                                lightboxModal.classList.add('active'); document.body.style.overflow = 'hidden';
+
+                                if (!window.lightboxSwiperInstance) {
+                                    window.lightboxSwiperInstance = new Swiper('.lightbox-swiper', { loop: true, grabCursor: true, navigation: { nextEl: '.lightbox-swiper .swiper-button-next', prevEl: '.lightbox-swiper .swiper-button-prev' }, pagination: { el: '.lightbox-swiper .swiper-pagination', clickable: true } });
+                                } else { window.lightboxSwiperInstance.update(); }
+
+                                const activeOriginalSlide = bentoCarousel.querySelector('.swiper-slide-active');
+                                if (activeOriginalSlide) window.lightboxSwiperInstance.slideToLoop(parseInt(activeOriginalSlide.getAttribute('data-swiper-slide-index') || 0), 0);
+
+                            } else if (lightboxImg) {
+                                // Mode Single Image (Fallback)
+                                if (lightboxSwiperCont) lightboxSwiperCont.style.display = 'none';
+                                lightboxImg.style.display = 'block';
+                                const activeSlide = bentoItem.querySelector('.swiper-slide-active');
+                                const img = activeSlide ? activeSlide.querySelector('img') : bentoItem.querySelector('img');
+                                if (img) { lightboxImg.src = img.currentSrc || img.src; lightboxModal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+                            }
+                        }
+                    }
+                });
+
+                // Hover-to-play for background videos
+                bentoGrid.querySelectorAll('.bento-item').forEach(item => {
+                            item.addEventListener('mouseenter', () => { 
+                                const activeSlide = item.querySelector('.swiper-slide-active') || item;
+                                const video = activeSlide.querySelector('.bento-video');
+                                if (video && typeof video.play === 'function') { const p = video.play(); if (p !== undefined) p.catch(()=>{}); }
+                            });
+                            item.addEventListener('mouseleave', () => { 
+                                item.querySelectorAll('.bento-video').forEach(v => { if (typeof v.pause === 'function') { v.pause(); v.currentTime = 0; } });
+                            });
+                });
+
+                // [FIX] Tutup lightbox jika klik area kosong di dalam slider gallery
+                document.querySelector('.lightbox-swiper')?.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('swiper-slide')) {
+                        const lightboxModal = document.getElementById('lightbox-modal');
+                        if (lightboxModal) { lightboxModal.classList.remove('active'); document.body.style.overflow = ''; }
+                    }
+                });
+                });
+            }
+        });
+
+        // Script for Bento Carousel Slider
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof Swiper !== 'undefined') {
+                const bentoCarousels = document.querySelectorAll('.bento-carousel');
+                bentoCarousels.forEach(el => {
+                    new Swiper(el, {
+                        loop: true,
+                        grabCursor: true,
+                        spaceBetween: 0,
+                        observer: true,
+                        observeParents: true,
+                        pagination: {
+                            el: el.querySelector('.swiper-pagination'),
+                            clickable: true,
+                        },
+                        navigation: {
+                            nextEl: el.querySelector('.swiper-button-next'),
+                            prevEl: el.querySelector('.swiper-button-prev'),
+                        },
+                        on: {
+                            slideChange: function () {
+                                const bentoItem = this.el.closest('.bento-item');
+                                if (!bentoItem) return;
+
+                                const activeSlide = this.slides[this.activeIndex];
+                                if (!activeSlide) return;
+
+                                // 1. Update Dynamic Link URL
+                                const tiktokLink = activeSlide.getAttribute('data-tiktok-link');
+                                if (tiktokLink) {
+                                    const linkBtn = bentoItem.querySelector('.tiktok-link-btn');
+                                    if (linkBtn) linkBtn.href = tiktokLink;
+                                }
+
+                                // 2. Update Stats Data
+                                const statTypes = ['views', 'likes', 'comments', 'shares', 'saves', 'repost'];
+                                let statsUpdated = false;
+
+                                statTypes.forEach(type => {
+                                    const val = activeSlide.getAttribute(`data-stat-${type}`);
+                                    if (val) {
+                                        const statEl = bentoItem.querySelector(`.stat-val[data-stat-type="${type}"]`);
+                                        if (statEl) {
+                                            statEl.dataset.originalValue = val;
+                                            if (bentoItem.classList.contains('stats-open')) {
+                                                statsUpdated = true;
+                                            } else {
+                                                if (statEl.textContent !== "0") statEl.textContent = val;
+                                            }
+                                        }
+                                    }
+                                });
+
+                                // 3. Re-animate numbers instantly if Dropdown is currently OPEN
+                                if (statsUpdated && typeof gsap !== 'undefined') {
+                                    const statElements = bentoItem.querySelectorAll('.stat-val');
+                                    statElements.forEach(statEl => {
+                                        gsap.killTweensOf(statEl);
+                                        const targetText = statEl.dataset.originalValue;
+                                        if (!targetText) return;
+                                        const match = targetText.match(/^([^0-9]*)([0-9\.,]+)([^0-9]*)$/);
+                                        if (match) {
+                                            const prefix = match[1] || '';
+                                            const targetVal = parseFloat(match[2].replace(/,/g, ''));
+                                            const suffix = match[3] || '';
+                                            const hasDecimals = match[2].includes('.');
+                                            const decimals = hasDecimals ? match[2].split('.')[1].length : 0;
+                                            let proxy = { val: 0 };
+                                            gsap.to(proxy, {
+                                                val: targetVal, duration: 0.8, ease: "power2.out",
+                                                onUpdate: () => { statEl.textContent = `${prefix}${hasDecimals ? proxy.val.toFixed(decimals) : Math.floor(proxy.val).toLocaleString('en-US')}${suffix}`; },
+                                                onComplete: () => { statEl.textContent = targetText; }
+                                            });
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+        });
+
+        // Script for Tabs in Selected Content Outputs
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.output-tab-btn');
+            const tabPanes = document.querySelectorAll('.output-tab-pane');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('active')) return; // Abaikan jika tab sudah aktif
+
+                    // Remove active state
+                    tabBtns.forEach(b => b.classList.remove('active'));
+
+                    // Hide all panes & kill tweens
+                    tabPanes.forEach(p => {
+                        p.classList.remove('active');
+                        p.style.display = 'none';
+                        p.style.opacity = '0';
+                        if (typeof gsap !== 'undefined') {
+                            gsap.killTweensOf(p);
+                            gsap.killTweensOf(p.querySelectorAll('.bento-item'));
+                        }
+                    });
+
+                    // Add active state to clicked tab
+                    btn.classList.add('active');
+                    const targetId = btn.getAttribute('data-target');
+                    const targetPane = document.getElementById(targetId);
+
+                    if (targetPane) {
+                        targetPane.style.display = 'block';
+                        targetPane.classList.add('active');
+
+                        // Refresh Swiper carousels so they don't break when shown from display:none
+                        const swipers = targetPane.querySelectorAll('.swiper');
+                        swipers.forEach(s => {
+                            if (s.swiper) s.swiper.update();
+                        });
+
+                        if (typeof gsap !== 'undefined') {
+                            targetPane.style.opacity = '1'; // Pastikan container terlihat
+                            const bentoItems = targetPane.querySelectorAll('.bento-item');
+                            if (bentoItems.length > 0) {
+                                // Animate bento items with stagger
+                                gsap.fromTo(bentoItems, 
+                                    { opacity: 0, y: 40 }, 
+                                    { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }
+                                );
+                            } else {
+                                gsap.fromTo(targetPane, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
+                            }
+                        } else {
+                            // Fallback CSS jika GSAP gagal load
+                            void targetPane.offsetWidth;
+                            targetPane.style.opacity = '1';
+                        }
+                    }
+                });
+            });
+
+            // Script for Sub-Tabs (Instagram Reels & Carousels)
+            const subTabBtns = document.querySelectorAll('.sub-tab-btn');
+
+            subTabBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (btn.classList.contains('active')) return;
+
+                    // Get parent nav and container to isolate logic
+                    const nav = btn.closest('.sub-tab-nav');
+                    const container = btn.closest('.output-tab-pane').querySelector('.sub-tabs-container');
+
+                    nav.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+                    container.querySelectorAll('.sub-tab-pane').forEach(p => {
+                        p.classList.remove('active');
+                        p.style.display = 'none';
+                        p.style.opacity = '0';
+                        if (typeof gsap !== 'undefined') {
+                            gsap.killTweensOf(p);
+                            gsap.killTweensOf(p.querySelectorAll('.bento-item'));
+                        }
+                    });
+
+                    btn.classList.add('active');
+                    const targetId = btn.getAttribute('data-target');
+                    const targetPane = document.getElementById(targetId);
+
+                    if (targetPane) {
+                        targetPane.style.display = 'block';
+                        targetPane.classList.add('active');
+
+                        // Refresh Swipers
+                        const swipers = targetPane.querySelectorAll('.swiper');
+                        swipers.forEach(s => { if (s.swiper) s.swiper.update(); });
+
+                        if (typeof gsap !== 'undefined') {
+                            targetPane.style.opacity = '1';
+                            const bentoItems = targetPane.querySelectorAll('.bento-item');
+                            if (bentoItems.length > 0) {
+                                gsap.fromTo(bentoItems, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" });
+                            } else {
+                                gsap.fromTo(targetPane, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
+                            }
+                        } else {
+                            void targetPane.offsetWidth;
+                            targetPane.style.opacity = '1';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</BaseLayout>

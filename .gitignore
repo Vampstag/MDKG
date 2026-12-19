@@ -5,17 +5,16 @@ Thumbs.db
 # Dependencies
 node_modules/
 
-# Build & Cache Folders
-.next/
+# Build output & caches
 dist/
-build/
+.astro/
 .cache/
 
 # Secrets / Environment Variables
 .env
 .env.local
-# Raw/full-size Pink Roulette exports (~1GB, 12-21MB per file). Used only as a local
-# layout preview; export compressed WebP copies into pink-roulette/ before publishing.
-assets/images/project/pink-roulette/edited/
-assets/videos/project/pink-roulette/original/
-assets/images/project/pink-roulette/product only/
+
+# Raw/full-size exports (~1GB, 12-21MB per file). Local source material only, kept
+# outside public/ so it never ends up in the build. Export compressed WebP copies into
+# public/assets/... before publishing.
+_raw/

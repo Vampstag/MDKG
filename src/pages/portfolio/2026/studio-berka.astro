@@ -1,0 +1,661 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+---
+<BaseLayout
+    bodyAttrs={{"class":"body-2","style":"--page-accent: #1a5fb4;","data-hero-image":"/assets/images/project/berka/cover-web-berka.webp"}}
+    styles={["swiper","widget"]}
+    scripts={["swiper","draggable","custom","widget","caseStudy"]}
+>
+    <Fragment slot="head-meta">
+        <title>Studio Berka | Web Case Study by M. Dimas K. G.</title>
+        <meta content="Case study: Immersive digital web experience and front-end development for Studio Berka by M. Dimas K.G. Featuring intuitive UI/UX, smooth GSAP animations, and perfect 100 Lighthouse performance scores." name="description">
+        <meta content="Studio Berka | Web Case Study by M. Dimas K. G." property="og:title">
+        <meta content="Case study: Immersive digital web experience and front-end development for Studio Berka by M. Dimas K.G. Featuring intuitive UI/UX, smooth GSAP animations, and perfect 100 Lighthouse performance scores." property="og:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" property="og:image">
+        <meta content="Studio Berka | Web Case Study by M. Dimas K. G." property="twitter:title">
+        <meta content="Case study: Immersive digital web experience and front-end development for Studio Berka by M. Dimas K.G. Featuring intuitive UI/UX, smooth GSAP animations, and perfect 100 Lighthouse performance scores." property="twitter:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" name="twitter:image">
+        <meta property="og:url" content="https://hellodimas.my.id/portfolio/2026/studio-berka">
+        <meta property="og:site_name" content="MDKG Portfolio">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta content="summary_large_image" name="twitter:card">
+                <meta content="Webflow" name="generator">
+
+        <!-- Draft: this page's images and videos point at /assets/.../studi-berka/, a folder
+             that doesn't exist (the real one is berka/, and holds only 2 of the ~15 referenced
+             files), so the page currently renders with broken media throughout. It's also
+             absent from sitemap.xml and from the portfolio listing. Kept out of search until
+             the assets land and the paths are corrected, matching how the other unfinished
+             case studies are handled; remove this once the page is real. -->
+        <meta name="robots" content="noindex, nofollow">
+
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://hellodimas.my.id/portfolio/2026/studio-berka">
+
+                <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "name": "Studio Berka",
+          "author": {
+            "@type": "Person",
+            "name": "M. Dimas K. G.",
+            "url": "https://hellodimas.my.id"
+          },
+          "about": {
+            "@type": "Organization",
+            "name": "Studio Berka"
+          },
+          "description": "Case study: Immersive digital web experience and front-end development for Studio Berka by M. Dimas K.G. Featuring intuitive UI/UX, smooth GSAP animations, and perfect 100 Lighthouse performance scores.",
+          "image": "https://hellodimas.my.id/assets/images/project/berka/cover-web-berka.webp",
+          "url": "https://hellodimas.my.id/portfolio/2026/studio-berka",
+          "keywords": "Studio Berka, web design, front-end development, GSAP animation, UI/UX, web case study"
+        }
+        </script>
+        <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hellodimas.my.id"
+          },{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Portfolio",
+            "item": "https://hellodimas.my.id/portfolio"
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Studio Berka",
+            "item": "https://hellodimas.my.id/portfolio/2026/studio-berka"
+          }]
+        }
+        </script>
+    </Fragment>
+
+    <Fragment slot="head">
+        <style is:inline>
+            /* KUSTOMISASI GAMBAR LATAR HERO STUDIO BERKA */
+            .hero-bg-image {
+                background-image: url('/assets/images/project/studi-berka/hero-bg.webp'); /* Ganti dengan mockup website / hero image Studio Berka */
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-size: cover;
+                background-position: center center;
+                z-index: 0;
+                animation: kenBurns 20s ease-out forwards;
+            }
+
+            @keyframes kenBurns {
+                from { transform: scale(1.15); }
+                to { transform: scale(1.0); }
+            }
+
+            /* Mockup Web Showcase Wrapper */
+            .web-mockup-wrapper {
+                background-color: #f5f5f7;
+                border-radius: 0;
+                padding: 40px;
+                box-shadow: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                border: 1px solid rgba(0,0,0,0.05);
+            }
+            .web-mockup-wrapper img, .web-mockup-wrapper video {
+                width: 100%;
+                height: auto;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        </style>
+
+        <!-- Anti-Flicker Inline CSS — must sit here, in <head>, before both the external
+             stylesheets above finish loading and before #preloader's own markup exists in
+             <body>. See journal/index.html for the bug this prevents: #preloader briefly
+             rendering with no positioning before snapping into place once CSS applied. -->
+        <style is:inline>
+            body.preloader-active { overflow: hidden; }
+            #preloader { position: fixed; inset: 0; background-color: #000; color: #fff; z-index: 99999; display: flex; justify-content: center; align-items: center; flex-direction: column; transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); transform-origin: top; }
+            #preloader.finished { transform: translateY(-100%); }
+            .counter-wrapper { position: relative; text-align: center; transition: opacity 0.5s ease; }
+            .counter-wrapper.fade-out { opacity: 0; }
+            /* Fixed-width boxes: the counter/phrase text changing every tick used to resize these boxes, which Lighthouse scored as layout shift (CLS). */
+            .counter-wrapper, #counter { width: 100%; } #counter { font-variant-numeric: tabular-nums; } .top-corners > .corner-text, .bottom-corners > .corner-text { flex: 1 1 0; } .top-corners > .corner-text:last-child, .bottom-corners > .corner-text:last-child { text-align: right; }
+            #counter { font-size: 15vw; font-weight: 700; letter-spacing: -0.04em; font-family: 'Inter', sans-serif; display: block; }
+            .corner-text { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; font-family: 'Inter', sans-serif; }
+            .top-corners, .bottom-corners { position: absolute; width: calc(100% - 60px); left: 30px; right: 30px; display: flex; justify-content: space-between; }
+            .top-corners { top: 30px; } .bottom-corners { bottom: 40px; }
+            .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
+            .progress-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.2s ease; }
+            @media (max-width: 767px) { #counter { font-size: 20vw; } .corner-text { font-size: 9px; } .top-corners, .bottom-corners { width: calc(100% - 40px); left: 20px; right: 20px; } .top-corners { top: 20px; } .bottom-corners { bottom: 25px; } }
+        </style>
+    </Fragment>
+
+    <div id="preloader">
+        <div class="top-corners">
+            <div class="corner-text">LOADING</div>
+            <div class="corner-text">PLEASE WAIT</div>
+        </div>
+        <div class="counter-wrapper"><span id="counter">0%</span></div>
+        <div class="bottom-corners">
+            <div class="corner-text">SYSTEM CHECK</div>
+            <div class="corner-text">FETCHING CASE STUDY</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    </div>
+
+    <!-- Sticky Dot Navigation -->
+    <nav class="cs-sticky-nav" aria-label="Portfolio Navigation">
+        <a href="#overview" class="cs-nav-item"><span class="cs-nav-label">Overview</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#showreel" class="cs-nav-item"><span class="cs-nav-label">Showreel</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#essence" class="cs-nav-item"><span class="cs-nav-label">Project Essence</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#solution" class="cs-nav-item"><span class="cs-nav-label">The Solution</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <!-- Uncomment together with the #outputs section further down, once this project's
+             deliverables are exported. Left in place so the pair stays visible as one task. -->
+        <!--
+        <a href="#outputs" class="cs-nav-item"><span class="cs-nav-label">Selected Outputs</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        -->
+        <a href="#impact" class="cs-nav-item"><span class="cs-nav-label">The Impact</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#process" class="cs-nav-item"><span class="cs-nav-label">Process</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#testimonial" class="cs-nav-item"><span class="cs-nav-label">Testimonial</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#key-takeaways" class="cs-nav-item"><span class="cs-nav-label">Takeaways</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#credits" class="cs-nav-item"><span class="cs-nav-label">Credits</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+    </nav>
+
+    <div class="body-wrapper">
+        <div id="navbar-container"><Navbar /></div>
+
+        <section id="top" class="ed-hero section-margin">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding ed-hero-inner">
+                    <h1 class="ed-hero-title cs-anim-el" style="opacity: 0;">Studio Berka</h1>
+                    <div class="ed-hero-band">
+                        <div class="ed-hero-lead">
+                            <p class="ed-hero-tagline cs-anim-el" style="opacity: 0;">Redesigning Studio Berka's digital presence around its work, ideas, and creative practice.</p>
+                            <button class="cs-share-btn cs-anim-el" style="opacity: 0;" aria-label="Share this project">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                </svg>
+                                Share Project
+                            </button>
+                        </div>
+                        <!-- Shared .ed-hero component (css/style.css, region 49). Metadata fills row by row. -->
+                        <dl class="ed-hero-meta cs-anim-el" style="opacity: 0;">
+                            <div><dt>Industry</dt><dd>Creative Agency</dd></div>
+                            <div><dt>Year</dt><dd>2025</dd></div>
+                            <div><dt>Role</dt><dd>Web Design</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <figure class="ed-hero-media cs-anim-el" style="opacity: 0;">
+                <img src="/assets/images/project/berka/cover-web-berka.webp" alt="Studio Berka" fetchpriority="high" decoding="async">
+            </figure>
+        </section>
+
+        <section id="overview" class="home-about-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="about-layout-grid"> 
+                        <div class="about-sidebar">
+                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
+                        </div>
+                        <div class="about-main-content">
+                            <div class="audio-narrator-wrapper">
+                                <div class="audio-label">Listen to Project</div>
+                                <div class="audio-player-container">
+                                    <audio id="audio-narrator" preload="metadata">
+                                        <source src="/assets/audio/studi-berka-case-study.mp3" type="audio/mpeg">
+                                    </audio>
+                                    <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
+                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                    </button>
+                                    <div class="audio-time-current">0:00</div>
+                                    <div class="audio-progress-container"><div class="audio-progress-fill"></div><div class="audio-tooltip">0:00</div></div>
+                                    <div class="audio-time-total">0:00</div>
+                                    <button class="audio-control-btn speed-btn">1x</button>
+                                </div>
+                            </div>
+
+                            <div class="about-text-block">
+                                <p class="about-paragraph">
+                                    Studio Berka is a forward-thinking creative agency that required a digital home as innovative as their projects. Their previous website was slow, difficult to manage, and failed to reflect their premium branding.
+                                </p>
+                                <p class="about-paragraph">
+                                    My role involved defining the visual direction, UI/UX design, and immersive frontend development from scratch. By bridging brand aesthetics with a clean UI and smooth GSAP micro-interactions, we delivered an immersive digital experience that captivates visitors while achieving near-perfect Lighthouse performance scores.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Walkthrough / Showreel -->
+        <section id="showreel" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="showreel-wrapper" style="border-radius: 0;">
+                        <video class="showreel-video" autoplay="" loop="" muted="" playsinline="" poster="/assets/images/project/studi-berka/hero-bg.webp">
+                            <source src="/assets/videos/project/studi-berka/web-walkthrough.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Essence -->
+        <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
+            <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+                <div class="global-padding" style="position: relative;">
+
+                    <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 22ch; margin: 0 auto; color: #111;">
+                        "A great website is the perfect balance between beautiful aesthetics and robust, invisible engineering."
+                    </blockquote>
+                    <p style="position: relative; z-index: 3; text-align: center; margin: 24px auto 0; font-family: var(--font-primary); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #999;">How I'd describe the assignment</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">The Solution</h2>
+                        </div>
+                    </div>
+
+                    <div class="solution-showcase">
+                        <!-- Solution 1: UI/UX Design -->
+                        <div class="solution-video-item">
+                            <div class="solution-video-content">
+                                <span class="sol-number">[01]</span>
+                                <h3 class="sol-title">Intentional UI/UX Design</h3>
+                                <p class="sol-desc">Starting with wireframes in Figma, we established a clean, grid-based layout that prioritizes high-quality visuals and typography. Whitespace was utilized strategically to guide the user's eye and highlight Studio Berka's portfolio.</p>
+                            </div>
+                            <div class="solution-video-player" style="box-shadow: none; border-radius: 0;">
+                                <div class="web-mockup-wrapper">
+                                    <img src="/assets/images/project/studi-berka/figma-design.webp" alt="Figma UI/UX Mockups" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Solution 2: GSAP & Interactions -->
+                        <div class="solution-video-item has-reel">
+                            <div class="solution-video-content">
+                                <span class="sol-number">[02]</span>
+                                <h3 class="sol-title">Fluid Micro-Interactions</h3>
+                                <p class="sol-desc">The previous site felt stiff, so to bring the design to life, we integrated GSAP (GreenSock) for custom scroll-triggered animations and Lenis for buttery-smooth scrolling. This created a highly interactive and engaging feel without sacrificing page load speed.</p>
+                            </div>
+                            <div class="solution-video-player">
+                                <div class="video-player-wrapper is-reel">
+                                    <video class="video-element" playsinline="" loop="" muted="" preload="metadata" poster="/assets/images/project/studi-berka/interaction-poster.webp">
+                                        <source src="/assets/videos/project/studi-berka/scroll-interaction.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="video-center-feedback">
+                                        <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+                                        <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
+                                    </div>
+                                    <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Solution 3: Architecture & CMS -->
+                        <div class="solution-video-item">
+                            <div class="solution-video-content">
+                                <span class="sol-number">[03]</span>
+                                <h3 class="sol-title">Scalable Architecture</h3>
+                                <p class="sol-desc">The old platform was slow and hard for the internal team to update. We moved away from bloated monolithic templates to a modern, custom HTML/CSS/JS build. By structuring the codebase efficiently and integrating a streamlined CMS, the client can now publish new projects in minutes without touching a single line of code.</p>
+                            </div>
+                            <div class="solution-video-player" style="box-shadow: none; border-radius: 0;">
+                                <div class="web-mockup-wrapper" style="background: #1e1e1e;">
+                                    <img src="/assets/images/project/studi-berka/code-snippet.webp" alt="Code Architecture" loading="lazy" style="box-shadow: none;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Outputs — scaffolded to match the canonical case study order, kept
+             commented out until this project's deliverables are exported. Unlike the video
+             case studies, the outputs here are screens and interaction captures, so each
+             bento item takes a <video> walkthrough or a still of the built page rather
+             than a social cut. Filling it in means dropping the assets into
+             /assets/videos/project/berka/ and /assets/images/project/berka/, replacing
+             the {{...}} values, and uncommenting both this and the #outputs dot in
+             .cs-sticky-nav above. Note the existing markup on this page points at a
+             studi-berka/ folder that does not exist; use berka/ for anything new. -->
+        <!--
+        <section id="outputs" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Outputs</h2>
+                        </div>
+                    </div>
+                    <div class="bento-grid">
+                        <div class="bento-item is-wide">
+                            <video class="bento-video" loop muted playsinline preload="metadata" poster="/assets/images/project/berka/{{OUTPUT_1_POSTER}}"><source src="/assets/videos/project/berka/{{OUTPUT_1_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">{{OUTPUT_1_TITLE}}</h3>
+                                <p class="bento-desc">{{OUTPUT_1_DESCRIPTION}}</p>
+                                <div class="bento-actions">
+                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="bento-btn-label">Play</span>
+                                    </button>
+                                    <a href="{{LIVE_SITE_URL}}" target="_blank" rel="noopener noreferrer" class="bento-btn" aria-label="Visit live site"><span class="bento-btn-label">Visit Live Site</span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bento-item">
+                            <video class="bento-video" loop muted playsinline preload="metadata" poster="/assets/images/project/berka/{{OUTPUT_2_POSTER}}"><source src="/assets/videos/project/berka/{{OUTPUT_2_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">{{OUTPUT_2_TITLE}}</h3>
+                                <p class="bento-desc">{{OUTPUT_2_DESCRIPTION}}</p>
+                            </div>
+                        </div>
+                        <div class="bento-item">
+                            <video class="bento-video" loop muted playsinline preload="metadata" poster="/assets/images/project/berka/{{OUTPUT_3_POSTER}}"><source src="/assets/videos/project/berka/{{OUTPUT_3_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">{{OUTPUT_3_TITLE}}</h3>
+                                <p class="bento-desc">{{OUTPUT_3_DESCRIPTION}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        -->
+
+        <section id="impact" class="data-validation-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">The Impact</h2>
+                        </div>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <div class="data-number">1.2s</div>
+                            <div class="data-label">Avg. Load Time</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-number">100</div>
+                            <div class="data-label">Lighthouse Score</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-number">+40%</div>
+                            <div class="data-label">User Retention</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headlne-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Process &amp; Craft</h2>
+                        </div>
+                    </div>
+                    <div class="swiper bits-slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-1.webp" alt="Wireframing" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-2.webp" alt="UI Design" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-3.webp" alt="Development" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-4.webp" alt="Final Launch" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+
+                            <!-- Next 4 slides for a full 8-item showcase -->
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-5.webp" alt="Component System" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-6.webp" alt="Animation Testing" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-7.webp" alt="Performance Audit" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/studi-berka/bts-8.webp" alt="Responsive Check" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonial" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div style="max-width: 900px; margin: 0 auto; text-align: center; padding: 40px 0;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 32px; color: rgba(0,0,0,0.1);">
+                            <path d="M9 11V16C9 17.6569 7.65685 19 6 19C4.34315 19 3 17.6569 3 16C3 14.3431 4.34315 13 6 13C6.46328 13 6.90117 13.1053 7.29177 13.2926C7.42084 12.637 7.5 11.854 7.5 11V8L9 8V11ZM19 11V16C19 17.6569 17.6569 19 16 19C14.3431 19 13 17.6569 13 16C13 14.3431 14.3431 13 16 13C16.4633 13 16.9012 13.1053 17.2918 13.2926C17.4208 12.637 17.5 11.854 17.5 11V8L19 8V11Z" fill="currentColor"></path>
+                        </svg>
+
+                        <h3 style="font-family: var(--font-primary); font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 500; line-height: 1.4; letter-spacing: -0.02em; color: #111; margin-bottom: 40px;">
+                            "Dimas translated our creative vision into a flawless digital experience. The new website is incredibly fast, looks stunning on all devices, and the custom animations elevate our brand identity completely."
+                        </h3>
+
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                            <img src="/assets/images/project/studi-berka/client.webp" alt="Client Avatar" style="width: 64px; height: 64px; border-radius: 0; object-fit: cover; margin-bottom: 8px; box-shadow: none; border: 1px solid rgba(0,0,0,0.05);">
+                            <span style="font-family: var(--font-primary); font-weight: 700; font-size: 1.1rem; color: #111;">Berka Team</span>
+                            <span style="font-family: var(--font-primary); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: #888;">Founders, Studio Berka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="about-layout-grid"> 
+                        <div class="about-sidebar">
+                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Takeaways</div>
+                        </div>
+                        <div class="about-main-content">
+                            <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
+                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Custom development aligns with brand intent.</h4>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">A bespoke, fast-loading digital experience communicates professionalism and clear intent better than generic templates, directly addressing the user's needs.</p>
+                                </div>
+                                <div>
+                                    <h4 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Micro-interactions matter.</h4>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">Smooth, purposeful animations (via GSAP) keep users engaged longer without sacrificing overall site performance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="credits" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="credits-divider"></div>
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
+                        </div>
+                    </div>
+                    <div class="credits-grid">
+                        <div class="credits-group">
+                            <h3 class="credits-role">Client</h3>
+                            <ul class="credits-list">
+                                <li>Studio Berka</li>
+                            </ul>
+                        </div>
+                        <div class="credits-group">
+                            <h3 class="credits-role">Design &amp; Development</h3>
+                            <ul class="credits-list">
+                                <li><a href="https://www.linkedin.com/in/dimasghadavi" target="_blank" rel="noopener noreferrer">M. Dimas Krisnadhita Ghadavi</a> <span>(Web Designer &amp; Developer)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="next-project-section fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <a href="/portfolio/2025/tsukamie" class="next-project-link">
+                    <span class="next-label">Next Project</span>
+                    <h2 class="next-title">Tsukamie Noodle Bar</h2>
+                </a>
+            </div>
+        </section>
+
+        <div id="footer-container"><Footer /></div>
+    </div>
+
+    <div id="mdkg-widget-container"></div>
+
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" role="button" tabindex="0" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </span>
+        <img class="lightbox-content" id="lightbox-img" alt="Full Screen View">
+    </div>
+
+    <script is:inline>
+
+        // [NEW] Project Essence: per-word reveal scrubbed to scroll position.
+        // Scrubbing (not a one-shot play) is what makes it reverse cleanly on scroll-up.
+
+        // Script for Video Players & Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const formatTime = (time) => new Date(time * 1000).toISOString().slice(14, 19);
+            document.querySelectorAll('.video-player-wrapper').forEach(playerWrapper => {
+                const video = playerWrapper.querySelector('.video-element');
+                const playPauseBtn = playerWrapper.querySelector('.video-play-pause-btn');
+                const muteBtn = playerWrapper.querySelector('.video-mute-btn');
+                const timeline = playerWrapper.querySelector('.video-timeline');
+                const currentTimeEl = playerWrapper.querySelector('.video-time-current');
+                const durationEl = playerWrapper.querySelector('.video-time-duration');
+                const fullscreenBtn = playerWrapper.querySelector('.video-fullscreen-btn');
+
+                if (!video) return;
+                playPauseBtn?.addEventListener('click', () => video.paused ? video.play() : video.pause());
+                video.addEventListener('play', () => playPauseBtn?.classList.add('is-playing'));
+                video.addEventListener('pause', () => playPauseBtn?.classList.remove('is-playing'));
+                muteBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation(); video.muted = !video.muted; muteBtn.classList.toggle('is-muted', video.muted);
+                });
+                const applyDuration = () => {
+                    if (!isFinite(video.duration) || video.duration <= 0) return;
+                    if (durationEl) durationEl.textContent = formatTime(video.duration);
+                    if (timeline) timeline.max = video.duration;
+                };
+                // readyState can already be >= HAVE_METADATA by the time this listener
+                // attaches (e.g. a cached video resolves metadata before JS runs), in which
+                // case 'loadedmetadata' never fires again and duration stayed stuck at
+                // 0:00 — check the current state immediately as well as listening for the
+                // event, so both the "already loaded" and "loads later" cases are covered.
+                video.addEventListener('loadedmetadata', applyDuration);
+                if (video.readyState >= 1) applyDuration();
+                video.addEventListener('timeupdate', () => {
+                    if (currentTimeEl) currentTimeEl.textContent = formatTime(video.currentTime);
+                    if (timeline) timeline.value = video.currentTime;
+                });
+                timeline?.addEventListener('input', () => video.currentTime = timeline.value);
+                fullscreenBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!document.fullscreenElement) { playerWrapper.requestFullscreen().catch(err => console.error(err)); }
+                    else if (document.exitFullscreen) { document.exitFullscreen().catch(err => console.error(err)); }
+                });
+
+                const feedbackContainer = playerWrapper.querySelector('.video-center-feedback');
+                const playFeedback = feedbackContainer?.querySelector('.icon-feedback-play');
+                const pauseFeedback = feedbackContainer?.querySelector('.icon-feedback-pause');
+                const triggerFeedback = (action) => {
+                    if (!playFeedback || !pauseFeedback) return;
+                    playFeedback.classList.remove('animate'); pauseFeedback.classList.remove('animate');
+                    void playFeedback.offsetWidth; 
+                    (action === 'play' ? playFeedback : pauseFeedback).classList.add('animate');
+                };
+                const togglePlay = () => { if (video.paused) { video.play(); triggerFeedback('play'); } else { video.pause(); triggerFeedback('pause'); } };
+                video.addEventListener('click', togglePlay);
+                playerWrapper.querySelector('.video-hover-overlay')?.addEventListener('click', (e) => {
+                    if (e.target.closest('button') || e.target.closest('input')) return;
+                    togglePlay();
+                });
+            });
+
+            const items = document.querySelectorAll('.solution-video-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+                });
+            }, { threshold: 0.2, rootMargin: "0px 0px -100px 0px" });
+            items.forEach(item => observer.observe(item));
+        });
+    </script>
+</BaseLayout>

@@ -1,0 +1,883 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout
+    bodyAttrs={{"class":"body-2"}}
+    styles={["widget"]}
+    scripts={["draggable","three","custom","widget"]}
+>
+    <Fragment slot="head-meta">
+        <title>M. Dimas K. G. | Digital Creative: Video, Motion &amp; Web, Bandung</title>
+        <meta content="Bandung-based digital creative in video, motion, and web. I start with who's watching and how they should feel, then build the craft from there." name="description">
+        <meta content="M. Dimas K. G. | Digital Creative: Video, Motion &amp; Web, Bandung" property="og:title">
+        <meta content="Bandung-based digital creative in video, motion, and web. I start with who's watching and how they should feel, then build the craft from there." property="og:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" property="og:image">
+        <meta content="M. Dimas K. G. | Digital Creative: Video, Motion &amp; Web, Bandung" property="twitter:title">
+        <meta content="Bandung-based digital creative in video, motion, and web. I start with who's watching and how they should feel, then build the craft from there." property="twitter:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" name="twitter:image">
+        <meta property="og:url" content="https://hellodimas.my.id/">
+        <meta property="og:site_name" content="MDKG Portfolio">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta content="summary_large_image" name="twitter:card">
+                <meta content="Webflow" name="generator">
+
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://hellodimas.my.id/">
+
+        <!-- Google Search Console Verification -->
+        <meta name="google-site-verification" content="CeqjZfxmrcLwHucWsvRuvYRnZM9g2wBxTZbpMfbZh0c">
+        <!-- Must stay render-blocking (see the note on style.css below). -->
+    </Fragment>
+
+    <Fragment slot="head">
+        <!-- Mobile Premium Feel: Menyesuaikan warna toolbar browser dengan background website -->
+            <meta name="theme-color" content="#ffffff">
+            <meta name="ms-application-navbutton-color" content="#ffffff">
+            <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+                    <!-- Tells Google which name to show above the result (site name) -->
+            <script is:inline type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "M. Dimas K. G.",
+              "alternateName": ["MDKG", "MDKG Portfolio"],
+              "url": "https://hellodimas.my.id/"
+            }
+            </script>
+            <script is:inline type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "name": "M. Dimas K. G.",
+              "alternateName": "Dimas",
+              "jobTitle": "Digital Creative",
+              "url": "https://hellodimas.my.id",
+              "image": "https://hellodimas.my.id/assets/images/open-graphimage.png",
+              "description": "Bandung-based digital creative working across video, motion, and web, building craft around who's watching and how they should feel.",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Bandung",
+                "addressRegion": "West Java",
+                "addressCountry": "Indonesia"
+              },
+              "sameAs": [
+                "https://www.linkedin.com/in/dimasghadavi",
+                "https://www.instagram.com/vampstag/"
+              ],
+              "email": "dhiitakrisnaa@gmail.com",
+              "telephone": "+62859106526627",
+              "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "Politeknik Negeri Bandung"
+              }
+            }
+            </script>
+            <script is:inline type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [{
+                "@type": "Question",
+                "name": "What's included when we work together?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Everything from the first conversation to the final export. I handle the concept, the shoot, and the post-production, so the piece comes out looking exactly like what we planned."
+                }
+              }, {
+                "@type": "Question",
+                "name": "How do we start a project together?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We start by talking. I need to understand what you're trying to say and who needs to hear it. Once we're on the same page, I shape the visual direction and handle the execution from start to finish."
+                }
+              }, {
+                "@type": "Question",
+                "name": "How do you ensure the content you create actually works?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I don't shoot for aesthetics alone. Every visual decision, from the pacing to the sound design, is tied back to what the piece is supposed to do. Respect the viewer's time with good storytelling, and the engagement tends to follow."
+                }
+              }, {
+                "@type": "Question",
+                "name": "Can this cover more than one format in the same campaign?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Short-form, brand film, long-form, a full launch rollout, one brief and one creative direction can carry across all of it, so the campaign feels like one thing instead of several disconnected pieces."
+                }
+              }]
+            }
+            </script>
+            <script is:inline type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://hellodimas.my.id"
+              }]
+            }
+            </script>
+            <style is:inline>
+                /* Anti-Flicker Inline CSS */
+                body.preloader-active { overflow: hidden; }
+                #preloader { position: fixed; inset: 0; background-color: #000; color: #fff; z-index: 99999; display: flex; justify-content: center; align-items: center; flex-direction: column; transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); transform-origin: top; }
+                #preloader.finished { transform: translateY(-100%); }
+                .counter-wrapper { position: relative; text-align: center; transition: opacity 0.5s ease; }
+                .counter-wrapper.fade-out { opacity: 0; }
+                /* Fixed-width boxes: the counter/phrase text changing every tick used to resize these boxes, which Lighthouse scored as layout shift (CLS). */
+                .counter-wrapper, #counter { width: 100%; } #counter { font-variant-numeric: tabular-nums; } .top-corners > .corner-text, .bottom-corners > .corner-text { flex: 1 1 0; } .top-corners > .corner-text:last-child, .bottom-corners > .corner-text:last-child { text-align: right; }
+                #counter { font-size: 15vw; font-weight: 700; letter-spacing: -0.04em; font-family: 'Inter', sans-serif; display: block; }
+                .corner-text { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; font-family: 'Inter', sans-serif; }
+                .top-corners, .bottom-corners { position: absolute; width: calc(100% - 60px); left: 30px; right: 30px; display: flex; justify-content: space-between; }
+                .top-corners { top: 30px; } .bottom-corners { bottom: 40px; }
+                .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
+                .progress-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.2s ease; }
+                @media (max-width: 767px) { #counter { font-size: 20vw; } .corner-text { font-size: 9px; } .top-corners, .bottom-corners { width: calc(100% - 40px); left: 20px; right: 20px; } .top-corners { top: 20px; } .bottom-corners { bottom: 25px; } }
+            </style>
+            <script is:inline>
+                document.addEventListener("DOMContentLoaded", () => {
+                    // [OPTIMIZATION] Start fetching footer immediately (Parallel Loading)
+                    // Don't wait for animation to finish.
+                    const footerPromise = Promise.resolve(null) /* footer is rendered at build time (src/components/Footer.astro) */;
+
+                    // The preloader now waits on real asset signals instead of only a fake
+                    // progress-bar timer: footer fetch (above) and the 3D hero title's font
+                    // load (window.__hero3DTitleReady, set by script.js). script.js is a defer
+                    // script that runs after this inline one, so __hero3DTitleReady may not
+                    // exist yet at this exact moment — poll briefly until script.js has set it,
+                    // then await it alongside the footer fetch. A 4s cap prevents a stuck wait
+                    // if script.js fails to load at all (network issue, ad blocker, etc).
+                    const heroTitleReadyPromise = new Promise((resolve) => {
+                        const deadline = Date.now() + 4000;
+                        const waitForSignal = () => {
+                            if (window.__hero3DTitleReady) {
+                                window.__hero3DTitleReady.then(resolve);
+                            } else if (Date.now() > deadline) {
+                                resolve(); // script.js never set it — don't block the page forever
+                            } else {
+                                setTimeout(waitForSignal, 30);
+                            }
+                        };
+                        waitForSignal();
+                    });
+
+                    const counter = document.getElementById('counter');
+                    const bar = document.getElementById('bar');
+                    const preloader = document.getElementById('preloader');
+                    const phraseEl = preloader ? preloader.querySelectorAll('.corner-text')[3] : null;
+                    const phrases = ["SYSTEM CHECK...", "PREPARING ASSETS...", "ALIGNING PIXELS...", "OPTIMIZING UI..."];
+
+                    let currentProgress = 0;
+                    // The bar animates up to 90% on its own pace (kept snappy/decorative for
+                    // feel), then holds there — genuinely idle, not faked — until the real
+                    // asset promises below resolve. Only then does it complete to 100%. This
+                    // is what makes the preloader an actual gate on load state instead of a
+                    // fixed-duration animation that happens to run while loading occurs.
+                    const HOLD_AT = 90;
+                    let assetsSettled = false;
+                    // Rejections are swallowed so one failed fetch can't leave assetsSettled false
+                    // forever, and the hard cap means a slow font/footer request never pins the
+                    // bar at 90% for more than ~2.5s.
+                    Promise.all([footerPromise, heroTitleReadyPromise].map(p => p.catch(() => {}))).then(() => {
+                        assetsSettled = true;
+                    });
+                    setTimeout(() => { assetsSettled = true; }, 2500);
+
+                    function updateCounter() {
+                        // Jump range diperbesar agar progress bar melesat sangat cepat
+                        const jump = Math.floor(Math.random() * 40) + 30;
+                        currentProgress += jump;
+                        const ceiling = assetsSettled ? 100 : HOLD_AT;
+                        if (currentProgress > ceiling) currentProgress = ceiling;
+
+                        if(counter) counter.innerText = currentProgress.toString().padStart(2, '0') + "%";
+                        if(bar) bar.style.width = currentProgress + "%";
+
+                        if(phraseEl) {
+                            let pIndex = Math.floor((currentProgress / 100) * phrases.length);
+                            if (pIndex >= phrases.length) pIndex = phrases.length - 1;
+                            phraseEl.innerText = phrases[pIndex];
+                        }
+
+                        // Delay sangat minim (10-30ms) while climbing; once held at 90% waiting
+                        // on real assets, poll a little slower since there's nothing new to paint
+                        // until assetsSettled flips — no reason to burn frames re-checking fast.
+                        const delay = currentProgress < ceiling
+                            ? Math.floor(Math.random() * 20) + 10
+                            : 80;
+
+                        if (currentProgress < 100) {
+                            setTimeout(updateCounter, delay);
+                        } else {
+                            // Tambahkan kelas fade-out agar angka menghilang perlahan
+                            const counterWrapper = document.querySelector('.counter-wrapper');
+                            if (counterWrapper) counterWrapper.classList.add('fade-out');
+
+                            // Use the promise we started at the beginning
+                            // Timeout so a still-pending footer can't stall the preloader at 100%.
+                            Promise.race([footerPromise, new Promise((_, reject) => setTimeout(() => reject(new Error('footer fetch timed out')), 4000))]).then((footerData) => {
+                                // [FIX] Bersihkan atribut data Webflow (data-w-id) dari footer sebelum diinjeksi
+                                // Ini akan mematikan animasi lawas/berantakan dari Webflow IX2 pada footer
+                                const tempDiv = document.createElement('div');
+                                tempDiv.innerHTML = footerData;
+                                tempDiv.querySelectorAll('[data-w-id]').forEach(el => el.removeAttribute('data-w-id'));
+
+                                // Injeksi HTML footer yang sudah bersih
+                                const footerContainer = document.getElementById('footer-container');
+
+                                if (footerContainer && footerData !== null) footerContainer.innerHTML = tempDiv.innerHTML;
+
+                                // [OPTIMIZATION] Lakukan semua setup berat SEBELUM mengizinkan scroll.
+                                // Gunakan requestAnimationFrame untuk memastikan DOM sudah di-render.
+                                requestAnimationFrame(() => {
+                                    // Re-initialize Webflow scripts to apply interactions to the new content
+                                    if (window.Webflow) {
+                                        Webflow.destroy();
+                                        Webflow.ready();
+                                        if (Webflow.require('ix2')) {
+                                            Webflow.require('ix2').init();
+                                        }
+                                    }
+                                    // [FIX] Panggil animasi footer premium konsisten dari script.js
+                                    if (typeof window.initFooterGSAP === 'function') {
+                                        window.initFooterGSAP();
+                                    }
+                                    // [FIX] Beri tahu ScrollTrigger untuk menghitung ulang posisi setelah footer ditambahkan.
+                                    // Ini adalah kunci untuk menghilangkan lag animasi scroll.
+                                    if (window.ScrollTrigger) {
+                                        ScrollTrigger.refresh();
+                                    }
+
+                                    // Pastikan halaman dirender utuh (gambar & aset) agar tidak abu-abu
+                                    const hidePreloader = () => {
+                                        setTimeout(finishLoading, 50);
+                                    };
+
+                                    if (document.readyState === 'complete') {
+                                        hidePreloader();
+                                    } else {
+                                        // Fallback aman: jika internet berat, paksa buka dalam 1 detik
+                                        const fallbackTimer = setTimeout(hidePreloader, 1000);
+                                        window.addEventListener('load', () => {
+                                            clearTimeout(fallbackTimer);
+                                            hidePreloader();
+                                        });
+                                    }
+                                });
+                            }).catch(error => {
+                                console.error("Error fetching content:", error);
+                                finishLoading();
+                            });
+                        }
+                    }
+
+                    function finishLoading() {
+                        if(preloader) {
+                            preloader.classList.add('finished');
+                        }
+                        document.body.style.overflow = "auto";
+                        document.body.classList.remove('preloader-active');
+                        // Mulai Lenis scroll setelah loading selesai
+                        if (window.lenis) window.lenis.start();
+                        // Dispatch event agar custom.js tahu preloader sudah selesai
+                        window.dispatchEvent(new CustomEvent('preloaderDone'));
+                    }
+
+                    document.body.classList.add('preloader-active');
+                    setTimeout(updateCounter, 50); // Start hampir seketika (dulu delay 500ms)
+                });
+            </script>
+            <script is:inline type="text/javascript">
+                !function(o, c) {
+                    var n = c.documentElement
+                      , t = " w-mod-";
+                    n.className += t + "js",
+                    ("ontouchstart"in o || o.DocumentTouch && c instanceof DocumentTouch) && (n.className += t + "touch")
+                }(window, document);
+            </script>
+                                            <script is:inline type="text/javascript">
+                window.__WEBFLOW_CURRENCY_SETTINGS = {
+                    "currencyCode": "USD",
+                    "symbol": "$",
+                    "decimal": ".",
+                    "fractionDigits": 2,
+                    "group": ",",
+                    "template": "{{wf {\"path\":\"symbol\",\"type\":\"PlainText\"} }} {{wf {\"path\":\"amount\",\"type\":\"CommercePrice\"} }} {{wf {\"path\":\"currencyCode\",\"type\":\"PlainText\"} }}",
+                    "hideDecimalForWholeNumbers": false
+                };
+            </script>
+
+        <!-- Showreel video/poster are intentionally NOT preloaded here — they're below-the-fold
+             (About section) and the showreel <video> already declares preload="metadata", so it
+             only fetches metadata until it scrolls into view / plays. Forcing them via
+             fetchpriority="high" link preload competed with the LCP image and fonts for
+             bandwidth on first paint, which is what made mobile feel heavy on load. -->
+    </Fragment>
+
+    <div id="preloader">
+                <div class="top-corners">
+                    <div class="corner-text">LOADING</div>
+                    <div class="corner-text">PLEASE WAIT</div>
+                </div>
+                <div class="counter-wrapper">
+                    <span id="counter">0%</span>
+                </div>
+                <div class="bottom-corners">
+                    <div class="corner-text">SYSTEM CHECK</div>
+                    <div class="corner-text">DOWNLOADING ASSETS</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="bar"></div>
+                </div>
+            </div>
+            <main class="body-wrapper">
+                <!-- navbar will be injected here via fetch -->
+                <div id="navbar-container"><Navbar /></div>
+                <section id="top" class="hero-playground-section section-margin">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="hero-playground-container">
+
+                            <!-- LAYER 1: Static Text (Background) -->
+                            <div class="hero-static-layer">
+                                <!-- [NEW] 3D title canvas: initHero3DTitle() in script.js renders "Digital Creative"
+                                     as real extruded WebGL geometry here and hides the h1 below once it succeeds.
+                                     The h1 stays in the DOM as the accessible/SEO text and as the fallback for
+                                     browsers without WebGL support — see the try/catch guard in that function. -->
+                                <canvas id="hero-3d-title-canvas" class="hero-3d-title-canvas" aria-hidden="true"></canvas>
+                                <h1 class="hero-huge-title">
+                                    Digital<br>Creative
+                                </h1>
+                            </div>
+
+                            <!-- LAYER 2: Draggable Elements (Foreground) -->
+                            <div class="hero-drag-layer">
+
+                                <!-- Item 1: Chrome 3D sparkle, left side of the title — balances the one on
+                                     the right. Rendered by initHero3DSparkles() in script.js. -->
+                                <div class="drag-item sticker-icon sticker-icon--video">
+                                    <canvas class="sparkle-3d-canvas" data-sparkle-id="1" aria-hidden="true"></canvas>
+                                    <span class="sparkle-fallback">✦</span>
+                                </div>
+
+                                <!-- Item 2: Chrome 3D sparkle, right side of the title. Rendered by
+                                     initHero3DSparkles() in script.js. -->
+                                <div class="drag-item sticker-icon sticker-icon--pill">
+                                    <canvas class="sparkle-3d-canvas" data-sparkle-id="2" aria-hidden="true"></canvas>
+                                    <span class="sparkle-fallback">✦</span>
+                                </div>
+
+                            </div>
+
+                            <!-- Full-bleed curved video carousel: 15 real project clips arranged on a
+                                 gentle arc beneath the 3D title, auto-rotating slowly and drag/spin-able
+                                 by the visitor. Muted/looping proof-of-work, replacing the single
+                                 cursor/orbit reel. See initHeroCarousel() in script.js for the arc math,
+                                 autoplay-rotation, and drag-to-spin (with inertia) logic. -->
+                            <div class="hero-carousel" id="hero-carousel">
+                                <div class="hero-carousel__track" id="hero-carousel-track">
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/project/torch/campaign-launch.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/teaser-1.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-3.webp"><source data-src="/assets/videos/project/torch/teaser-2.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/project/torch/behind-the-design.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/project/torch/hyper.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/hero-card/Nura.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/hero-card/Bag-Theory-Eps-1.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/hero-card/Asmr-Packing.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/fit-check.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-3.webp"><source data-src="/assets/videos/project/torch/radar%20motion%20top%20funnel%20ad%20torch%20x%20gundam%20batch%202.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/project/torch/magazine%20flipped%20top%20funnel%20ad%20torch%20x%20gundam%20batch%202.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/project/torch/interview-prestachill.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/tsukamie/poster-reel-1.webp"><source data-src="/assets/videos/project/tsukamie/new-menu-bts.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/project/torch/campaign-launch.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/teaser-1.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-3.webp"><source data-src="/assets/videos/project/torch/teaser-2.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/project/torch/behind-the-design.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/project/torch/hyper.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/hero-card/Nura.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/hero-card/Bag-Theory-Eps-1.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/hero-card/Asmr-Packing.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/fit-check.mp4" type="video/mp4"></video></div>
+                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/tsukamie/poster-reel-1.webp"><source data-src="/assets/videos/project/tsukamie/new-menu-bts.mp4" type="video/mp4"></video></div>
+                                </div>
+                                <!-- Transparent hit-target sitting above every card: some browsers reserve
+                                     the top portion of a playing <video> for native scrub/PiP gestures even
+                                     with pointer-events:none set on it, which was swallowing the drag-to-spin
+                                     gesture specifically over the top of the frontmost cards. This plain div
+                                     has no such special-cased behavior, so pointerdown always reaches it. -->
+                                <div class="hero-carousel__hit-layer" aria-hidden="true"></div>
+                            </div>
+
+                            <!-- Scroll cue: simple bouncing down-arrow, replaces the text label + drawn line. -->
+                            <div class="hero-scroll-cue" aria-hidden="true">
+                                <svg class="hero-scroll-cue-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 9L12 17L20 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- [NEW] Content Reveal Wrapper: rises over the pinned hero as one block while
+                     scrolling, instead of scrolling away flat. See #content-reveal in style.css
+                     for the sticky/z-index mechanics; the radius+shadow here is what sells the
+                     "rising card" read. Closes just before the footer, which stays outside this
+                     wrapper and scrolls normally underneath it. -->
+                <div id="content-reveal" style="position: relative; z-index: 2; background-color: #FFFFFF; border-radius: 0; overflow: hidden; box-shadow: none;">
+                <!-- Site Essence -->
+                <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible; border-top: 1px solid #F0F0F0; padding-top: 120px; padding-bottom: 120px; margin-bottom: 0 !important;">
+                    <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+                        <div class="global-padding" style="position: relative;">
+
+                            <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.2rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111; word-break: keep-all;">
+                                Turning human insight<br>into video, content, and<br>digital experiences.
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+                <section class="about-facts-strip section-margin fade-in-section">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="global-padding">
+                            <div class="about-facts-grid">
+                                <div class="about-facts-col about-facts-col--left">
+                                    <p class="about-facts-line">Based in Bandung</p>
+                                </div>
+                                <div class="about-facts-col about-facts-col--center">
+                                    <!-- 3D asterisk (real WebGL geometry — same chrome/metalness
+                                         material language as the other 3D accents on this page,
+                                         see initAboutAccent3D in script.js) replaces the flat "*"
+                                         text character this used to be. Below 992px .about-accent-3d
+                                         hides entirely and this falls back to the plain glyph, same
+                                         pattern as every other 3D accent on this page (no separate
+                                         fallback element needed — CSS below just un-hides the text
+                                         marker at that breakpoint instead). -->
+                                    <canvas class="about-accent-3d about-accent-3d--asterisk" aria-hidden="true"></canvas>
+                                    <span class="about-facts-marker">*</span>
+                                </div>
+                                <div class="about-facts-col about-facts-col--right">
+                                    <p class="about-facts-line">Currently pushing<br>visual boundaries at <a href="https://www.instagram.com/observisual/" target="_blank" rel="noopener noreferrer" class="about-facts-link" data-label="@Observ">@Observ</a></p>
+                                    <p class="about-facts-line">Formerly at <a href="https://www.instagram.com/torch.id/" target="_blank" rel="noopener noreferrer" class="about-facts-link" data-label="@Torch">@Torch</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="home-about-section home-about-section--intro section-margin fade-in-section reveal-no-clip">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="global-padding">
+                            <section id="about-section" class="about-section-wrapper">
+                                <!-- Text-only two-column layout now — headline left, "*" note right.
+                                     The showreel used to live in this grid as a small card; it's now
+                                     its own full-bleed section below (see .about-showreel-section),
+                                     edge-to-edge instead of boxed in a corner. -->
+                                <div class="about-intro-grid">
+                                    <div class="about-intro-text">
+                                        <h3 class="about-lead-text about-intro-headline text-reveal">Hi, I'm Dimas.<br>I cherish simplicity, thoughtful details, and a little room for the unexpected.</h3>
+                                    </div>
+                                    <div class="about-intro-note">
+                                        <div class="about-intro-note__body">
+                                            <p class="about-paragraph fade-in-section">
+                                                Thanks for stopping by. I hope you enjoy looking through the work as much as I enjoyed making it.
+                                            </p>
+                                            <p class="about-paragraph fade-in-section">
+                                                Whether you're here out of curiosity, looking for inspiration, or simply having a look around, I hope you find something worth staying for.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- Small abstract 3D accents (real WebGL geometry — same
+                                         chrome/metalness material language as the hero's 3D
+                                         title/sparkles, see initAboutAccent3D in script.js), placed
+                                         in the empty gap BETWEEN the two text columns rather than
+                                         attached to either one's own text — anchored directly to
+                                         .about-intro-grid (position:relative there) and positioned
+                                         by percentage, independent of both columns' internal layout. -->
+                                    <canvas class="about-accent-3d about-accent-3d--play" aria-hidden="true"></canvas>
+                                    <canvas class="about-accent-3d about-accent-3d--camera" aria-hidden="true"></canvas>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </section>
+                <!-- Full-bleed showreel: breaks out of the padded page column entirely (same
+                     viewport-relative-width technique as the hero carousel) so it reads as a
+                     genuine edge-to-edge cinematic strip, not a boxed card. Scroll-driven reveal
+                     (clip-path opening + slight parallax scale via GSAP ScrollTrigger, see
+                     initAboutShowreelReveal in script.js) gives it a premium "unveiling" motion
+                     as it enters the viewport, instead of just fading in like a normal section. -->
+                <section class="about-showreel-section fade-in-section reveal-no-clip">
+                    <div class="about-showreel-wrapper" id="about-intro-magnetic">
+                        <button type="button" class="about-showreel-player" id="about-intro-watch-trigger" aria-label="Watch full showreel">
+                            <!-- Lazy: poster (~0.5MB) and the 6MB webm are only fetched once the strip
+                                 nears the viewport (initAboutIntroPlayer in script.js). Autoplay here
+                                 used to start the full download during the preloader. -->
+                            <video class="about-showreel-video" loop="" muted="" playsinline="" preload="none" data-poster="/assets/images/project/torch/poster_showreel_torchxgundam.webp">
+                                <source data-src="/assets/videos/project/torch/showreel_torchxgundam.webm" type="video/webm">
+                            </video>
+                            <div class="about-showreel-scrim"></div>
+                            <div class="about-intro-watch-label">
+                                <span class="about-intro-watch-label__icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                </span>
+                                Watch Showreel
+                            </div>
+                            <!-- Plain transparent div sitting above the video, matching the hero carousel's
+                                 own hit-layer fix: some browsers reserve part of a playing <video> for
+                                 native scrub/PiP gesture handling even with pointer-events:none set on it,
+                                 which was swallowing mousemove before it ever reached the button. A
+                                 non-media element has no such special casing. -->
+                            <div class="about-intro-hit-layer" aria-hidden="true"></div>
+                        </button>
+                    </div>
+                </section>
+                <section id="latest-work" class="latest-work-section section-margin fade-in-section">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="global-padding">
+                            <div class="home-services-wrapper">
+                                <div class="home-services-headline-content-wrapper section-headline-margin headline-with-cta">
+                                    <div class="home-services-headline" style="margin: 0;">
+                                        <h2 class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Featured Case Study</h2>
+                                    </div>
+                                    <div style="margin: 0; display: flex; align-items: center;" class="home-section-contact-button">
+                                        <a href="/portfolio" class="button-normal-white-wrapper-2 button-arrow-nudge w-inline-block">
+                                            <div class="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">Explore More</div>
+                                            <div class="button-normal-white-arrow-block-2">
+                                                <img loading="lazy" src="/assets/webflow/arrow-black.svg" alt="" class="button-white-arrow-image-black-2">
+                                                <img loading="lazy" src="/assets/webflow/arrow-white.svg" alt="" class="button-white-arrow-image-white-2">
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!-- 2. Refactored Latest Work Section — asymmetric featured pair: lead card
+                                     (Andrea Bocelli, on-going) wider/taller, second (Torch x Gundam) narrower.
+                                     Hover-dim between the two is handled purely in CSS via
+                                     .work-cards-grid--featured:has(.work-card:hover). -->
+                                <!-- reveal-stagger sequences the two cards; reveal-no-clip because the cursor-driven
+                                     3D tilt (initWorkCardTilt) renders outside the border box a clip-path would cut. -->
+                                <div class="work-cards-grid work-cards-grid--featured fade-in-section reveal-stagger reveal-no-clip">
+                                <div class="work-card is-ongoing">
+                                    <!-- [FIX] card-featured-bocelli.webp is cropped specifically for the
+                                         featured layout's wide ~2.5:1 desktop aspect ratio (see
+                                         .work-card__image--precropped in style.css). Below 768px this
+                                         card falls back to the standard 4:3 ratio (no featured-layout
+                                         override applies there), and object-fit:cover on that much
+                                         taller/narrower box was cropping the subject out of the wide
+                                         source image. <picture>'s <source media> swaps back to the
+                                         original uncropped photo (romanza-main-hero.webp, same one used
+                                         as this project's own case-study hero) at that breakpoint instead. -->
+                                    <div class="work-card__image-wrapper work-card__image-wrapper--bocelli">
+                                        <picture>
+                                            <source media="(max-width: 991px)" srcset="/assets/images/project/andrea-bocelli/romanza-main-hero.webp">
+                                            <img src="/assets/images/project/andrea-bocelli/card-featured-bocelli.webp" alt="Andrea Bocelli World Tour" class="work-card__image work-card__image--precropped" loading="lazy" decoding="async">
+                                        </picture>
+                                        <div class="ongoing-badge">ON-GOING</div>
+                                        <div class="work-card__overlay">
+                                            <div class="work-card__metrics">
+                                                <div class="metric-tag">Romanza 30th Anniversary World Tour</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="work-card__info">
+                                        <h3 class="work-card__title">Andrea Bocelli World Tour</h3>
+                                        <div class="work-card__cta">
+                                            <span>On-going Project</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="/portfolio/2026/torch-x-gundam" class="work-card">
+                                    <div class="work-card__image-wrapper" style="background-color: #f5f5f7;">
+                                        <img src="/assets/images/project/torch/torch-model-backpack.webp" alt="Torch x Gundam" class="work-card__image" loading="lazy" decoding="async">
+                                        <!-- Existing Overlay -->
+                                        <div class="work-card__overlay">
+                                            <div class="work-card__metrics">
+                                            <div class="metric-tag">1.82M Organic Views</div>
+                                            <div class="metric-tag">4.7K+ Interactions</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="work-card__info">
+                                        <h3 class="work-card__title">Torch x Gundam</h3>
+                                        <div class="work-card__cta">
+                                        <span>View Project</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="/portfolio/2026/torch-prestachill" class="work-card">
+                                    <div class="work-card__image-wrapper" style="background-color: #f5f5f7;">
+                                        <img src="/assets/images/project/torch-prestachill/prestachill-main-model.webp" alt="Torch Prestachill" class="work-card__image" loading="lazy" decoding="async">
+                                        <div class="work-card__overlay">
+                                            <div class="work-card__metrics">
+                                                <div class="metric-tag">Organic Short-Form</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="work-card__info">
+                                        <h3 class="work-card__title">Torch Prestachill</h3>
+                                        <div class="work-card__cta">
+                                            <span>View Project</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="logo-marquee-section section-margin fade-in-section">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="global-padding">
+                            <h2 class="marquee-heading text-reveal">Brands I've had the pleasure to work with</h2>
+                            <div class="marquee-wrapper" id="logo-marquee-wrapper">
+                                <div class="marquee-track" id="logo-marquee-track">
+                                    <!-- Set 1 -->
+                                    <div class="marquee-content">
+                                        <div class="marquee-item"><img src="/assets/images/home/torch-logo.svg" alt="Torch" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/berka/logo-berka-typeface.webp" alt="Studio Berka" class="marquee-logo logo-berka" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/tsukamie/logo-tsukamie.webp" alt="Tsukamie" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/pink-roulette/logo-pink-roulette.png" alt="Pink Roulette" class="marquee-logo logo-pink-roulette" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/andrea-bocelli/logo-bocelli.webp" alt="Andrea Bocelli" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/ngaliwet-raos/logo-ngaliwet.webp" alt="Ngaliwet Raos" class="marquee-logo logo-ngaliwet" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/asritektur/logo-utama.png" alt="Asritektur" class="marquee-logo logo-asritektur" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/home/torch-logo.svg" alt="Torch" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/berka/logo-berka-typeface.webp" alt="Studio Berka" class="marquee-logo logo-berka" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/tsukamie/logo-tsukamie.webp" alt="Tsukamie" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/pink-roulette/logo-pink-roulette.png" alt="Pink Roulette" class="marquee-logo logo-pink-roulette" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/andrea-bocelli/logo-bocelli.webp" alt="Andrea Bocelli" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/ngaliwet-raos/logo-ngaliwet.webp" alt="Ngaliwet Raos" class="marquee-logo logo-ngaliwet" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/asritektur/logo-utama.png" alt="Asritektur" class="marquee-logo logo-asritektur" loading="lazy" decoding="async" draggable="false"></div>
+                                    </div>
+                                    <!-- Set 2 (Exact Duplicate for seamless infinite loop) -->
+                                    <div class="marquee-content" aria-hidden="true">
+                                        <div class="marquee-item"><img src="/assets/images/home/torch-logo.svg" alt="Torch" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/berka/logo-berka-typeface.webp" alt="Studio Berka" class="marquee-logo logo-berka" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/tsukamie/logo-tsukamie.webp" alt="Tsukamie" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/pink-roulette/logo-pink-roulette.png" alt="Pink Roulette" class="marquee-logo logo-pink-roulette" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/andrea-bocelli/logo-bocelli.webp" alt="Andrea Bocelli" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/ngaliwet-raos/logo-ngaliwet.webp" alt="Ngaliwet Raos" class="marquee-logo logo-ngaliwet" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/asritektur/logo-utama.png" alt="Asritektur" class="marquee-logo logo-asritektur" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/home/torch-logo.svg" alt="Torch" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/berka/logo-berka-typeface.webp" alt="Studio Berka" class="marquee-logo logo-berka" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/tsukamie/logo-tsukamie.webp" alt="Tsukamie" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/pink-roulette/logo-pink-roulette.png" alt="Pink Roulette" class="marquee-logo logo-pink-roulette" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/andrea-bocelli/logo-bocelli.webp" alt="Andrea Bocelli" class="marquee-logo" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/ngaliwet-raos/logo-ngaliwet.webp" alt="Ngaliwet Raos" class="marquee-logo logo-ngaliwet" loading="lazy" decoding="async" draggable="false"></div>
+                                        <div class="marquee-item"><img src="/assets/images/project/asritektur/logo-utama.png" alt="Asritektur" class="marquee-logo logo-asritektur" loading="lazy" decoding="async" draggable="false"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="latest-journal" class="journal-section section-margin fade-in-section">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="global-padding">
+                            <div class="latest-journal-wrapper">
+                                <div class="section-headline-content-wrapper section-headline-margin headline-with-cta">
+                                    <div class="section-headline" style="margin: 0;">
+                                        <h2 class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Journal</h2>
+                                    </div>
+                                    <div style="margin: 0; display: flex; align-items: center;" class="experience-section-contact-button">
+                                        <a href="/journal" class="button-normal-white-wrapper-2 button-arrow-nudge w-inline-block">
+                                            <div class="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">Explore More</div>
+                                            <div class="button-normal-white-arrow-block-2">
+                                                <img loading="lazy" src="/assets/webflow/arrow-black.svg" alt="" class="button-white-arrow-image-black-2">
+                                                <img loading="lazy" src="/assets/webflow/arrow-white.svg" alt="" class="button-white-arrow-image-white-2">
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!-- Container untuk JS Injector -->
+                                <div id="latest-journal-grid" class="journal-home-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="faq" class="faq-section section-margin fade-in-section">
+                    <div class="w-layout-blockcontainer global-wrapper w-container">
+                        <div class="global-padding">
+                            <div class="faq-section-wrapper">
+                                <div class="section-headlne-content-wrapper section-headline-margin">
+                                    <div class="section-headline">
+                                        <h2 class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">FAQ</h2>
+                                    </div>
+                                    <div class="section-headline-contact-button-block">
+                                        <a href="https://wa.link/ufzewj" target="_blank" rel="noopener noreferrer" class="button-normal-white-wrapper-2 button-arrow-nudge w-inline-block">
+                                            <div class="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">Ask a Question</div>
+                                            <div class="button-normal-white-arrow-block-2">
+                                                <img loading="lazy" src="/assets/webflow/arrow-black.svg" alt="" class="button-white-arrow-image-black-2">
+                                                <img loading="lazy" src="/assets/webflow/arrow-white.svg" alt="" class="button-white-arrow-image-white-2">
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!-- New Premium FAQ List -->
+                                <div class="faq__list">
+                                    <!-- Item 1 -->
+                                    <div class="faq__item">
+                                        <button class="faq__trigger" aria-expanded="false">
+                                            <span class="faq__question">What's included when we work together?</span>
+                                            <div class="faq__icon">
+                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 0V16" stroke="currentColor" stroke-width="1.5"></path><path d="M0 8H16" stroke="currentColor" stroke-width="1.5"></path></svg>
+                                            </div>
+                                        </button>
+                                        <div class="faq__content" aria-hidden="true">
+                                        <div class="faq__answer"><p>Everything from the first conversation to the final export. I handle the concept, the shoot, and the post-production, so the piece comes out looking exactly like what we planned.</p></div>
+                                        </div>
+                                    </div>
+                                    <!-- Item 2 -->
+                                    <div class="faq__item">
+                                        <button class="faq__trigger" aria-expanded="false">
+                                            <span class="faq__question">How do we start a project together?</span>
+                                            <div class="faq__icon">
+                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 0V16" stroke="currentColor" stroke-width="1.5"></path><path d="M0 8H16" stroke="currentColor" stroke-width="1.5"></path></svg>
+                                            </div>
+                                        </button>
+                                        <div class="faq__content" aria-hidden="true">
+                                        <div class="faq__answer"><p>We start by talking. I need to understand what you're trying to say and who needs to hear it. Once we're on the same page, I shape the visual direction and handle the execution from start to finish.</p></div>
+                                        </div>
+                                    </div>
+                                    <!-- Item 3 -->
+                                    <div class="faq__item">
+                                        <button class="faq__trigger" aria-expanded="false">
+                                            <span class="faq__question">How do you ensure the content you create actually works?</span>
+                                            <div class="faq__icon">
+                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 0V16" stroke="currentColor" stroke-width="1.5"></path><path d="M0 8H16" stroke="currentColor" stroke-width="1.5"></path></svg>
+                                            </div>
+                                        </button>
+                                        <div class="faq__content" aria-hidden="true">
+                                        <div class="faq__answer"><p>I don't shoot for aesthetics alone. Every visual decision, from the pacing to the sound design, is tied back to what the piece is supposed to do. Respect the viewer's time with good storytelling, and the engagement tends to follow.</p></div>
+                                        </div>
+                                    </div>
+                                    <!-- Item 4 -->
+                                    <div class="faq__item">
+                                        <button class="faq__trigger" aria-expanded="false">
+                                            <span class="faq__question">Can this cover more than one format in the same campaign?</span>
+                                            <div class="faq__icon">
+                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 0V16" stroke="currentColor" stroke-width="1.5"></path><path d="M0 8H16" stroke="currentColor" stroke-width="1.5"></path></svg>
+                                            </div>
+                                        </button>
+                                        <div class="faq__content" aria-hidden="true">
+                                        <div class="faq__answer"><p>Yes. Short-form, brand film, long-form, a full launch rollout, one brief and one creative direction can carry across all of it, so the campaign feels like one thing instead of several disconnected pieces.</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div><!-- /#content-reveal -->
+                <div id="footer-container"><Footer /></div>
+
+            <!-- MDKG Widget Container -->
+            <div id="mdkg-widget-container"></div>
+
+            <!-- Lightbox Modal -->
+            <div id="lightbox-modal" class="lightbox-modal">
+                <span class="lightbox-close" role="button" tabindex="0" aria-label="Close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </span>
+                <img class="lightbox-content" id="lightbox-img" alt="Full Screen View">
+            </div>
+
+            <!-- [NEW] Video Modal for the About section showreel — hover on the card only
+                 shows the "Watch Showreel" label (no scrub controls), clicking opens this
+                 fullscreen modal where the native <video controls> timeline/playhead lives. -->
+            <div id="video-modal" class="lightbox-modal">
+                <span class="lightbox-close video-modal-close" role="button" tabindex="0" aria-label="Close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </span>
+                <div class="video-modal-content video-modal-content--landscape">
+                    <video id="modal-video-player" controls="" autoplay="" playsinline="" loop=""></video>
+                </div>
+            </div>
+
+                                                    <script is:inline>
+                // [NEW] Site Essence reveal. Desktop keeps the per-word reveal scrubbed to scroll
+                // position (scrubbing is what makes it reverse cleanly on scroll-up). Mobile gets
+                // a plain one-shot fade-up instead — matching the site's standard .fade-in-section
+                // language (translateY(30)->0 + opacity, ~0.6s, power2.out, played once via
+                // IntersectionObserver) rather than a scroll-tied per-word animation. The per-word
+                // span-splitting used to run on mobile too but with the translateY dropped (kept
+                // opacity-only) purely for GPU cost — that made the reveal read as a flat fade
+                // with no motion, not a deliberate stylistic choice, so mobile now skips the
+                // word-splitting machinery entirely rather than running a degraded version of it.
+                document.addEventListener('DOMContentLoaded', () => {
+                    const initEssenceReveal = () => {
+                        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+                            setTimeout(initEssenceReveal, 50);
+                            return;
+                        }
+                        gsap.registerPlugin(ScrollTrigger);
+
+                        const quote = document.getElementById('essence-quote');
+                        if (!quote) return;
+
+                        const isMobile = !window.matchMedia('(min-width: 992px)').matches;
+
+                        if (isMobile) {
+                            gsap.set(quote, { opacity: 0, y: 30 });
+                            gsap.to(quote, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.6,
+                                ease: 'power2.out',
+                                scrollTrigger: {
+                                    trigger: quote,
+                                    start: 'top 90%',
+                                    once: true // one-shot, not scroll-scrubbed — plays once and stays
+                                }
+                            });
+                            return;
+                        }
+
+                        // Split on the markup's own <br> tags first, so hand-authored line breaks
+                        // survive — otherwise reading plain textContent below would collapse them
+                        // away and let the browser rewrap the quote at arbitrary word boundaries.
+                        const lines = quote.innerHTML.split(/<br\s*\/?>/i).map(line =>
+                            line.replace(/\s+/g, ' ').trim()
+                        );
+
+                        // Wrap each WORD in a span (word-level, not per-character) so the browser still
+                        // wraps lines normally between words instead of splitting mid-word.
+                        quote.innerHTML = lines
+                            .map(line => line
+                                .split(' ')
+                                .map(word => `<span class="essence-word-wrap" style="display:inline-block; overflow:hidden; vertical-align:top;"><span class="essence-word" style="opacity:0.08; display:inline-block; font-weight:800; transform:translateY(30px);">${word}</span></span>`)
+                                .join(' ')
+                            )
+                            .join('<br>');
+
+                        const words = quote.querySelectorAll('.essence-word');
+
+                        gsap.to(words, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.4, // shorter than the gap between words, so each word's transition finishes before the next starts
+                            stagger: 4 / words.length, // wide gap between words so each reveal reads as a distinct step, not a blurred sweep
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: quote,
+                                start: 'top 95%',   // reveal starts as soon as the quote first appears at the bottom
+                                end: 'bottom 60%',  // finishes well after the quote has scrolled up, so it plays out slowly
+                                scrub: 0.3, // ties progress directly to scroll position, so scrolling up reverses it (text-out)
+                                fastScrollEnd: true, // a fast fling shouldn't leave later words stuck mid-fade waiting for scroll to "catch up"
+                                invalidateOnRefresh: true
+                            }
+                        });
+                    };
+                    initEssenceReveal();
+                });
+            </script>
+    </main>
+</BaseLayout>

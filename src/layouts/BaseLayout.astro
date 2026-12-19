@@ -1,0 +1,77 @@
+---
+// Shared document shell for every page: <head> basics, stylesheets in the order the cascade
+// depends on, analytics, and the bundled scripts.
+//
+// Stylesheets are imported with ?url and linked by hand rather than imported plainly,
+// because Astro appends plainly imported CSS at the very end of <head>. Pages put their
+// own <style> blocks in the "head" slot and those must come after style.css to win ties.
+import webflowCss from '../styles/webflow.css?url';
+import styleCss from '../styles/style.css?url';
+import widgetCss from '../styles/widget.css?url';
+import swiperCss from 'swiper/css/bundle?url';
+import SiteScripts from '../components/SiteScripts.astro';
+import type { ScriptName } from '../components/SiteScripts.astro';
+
+type StyleName = 'swiper' | 'widget';
+
+interface Props {
+    /** Attributes for <html>. Defaults to lang="en". */
+    htmlAttrs?: Record<string, string>;
+    /** Attributes for <body> (class, style, data-hero-image, ...). */
+    bodyAttrs?: Record<string, string>;
+    /** Optional stylesheets this page needs on top of the site CSS. */
+    styles?: StyleName[];
+    /** Optional scripts and libraries this page needs; see SiteScripts.astro. */
+    scripts?: ScriptName[];
+}
+
+const { htmlAttrs = { lang: 'en' }, bodyAttrs = {}, styles = [], scripts = [] } = Astro.props;
+---
+<!DOCTYPE html>
+<html {...htmlAttrs}>
+    <head>
+        <meta charset="utf-8"/>
+
+        <!-- Inter is requested first: the preloader's #counter renders at 15vw, so fetching
+             the font earliest reduces the visible jump when the fallback font swaps out. -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+        <link rel="icon" type="image/png" href="/assets/icons/icon-192.png" sizes="192x192"/>
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+        <link rel="manifest" href="/manifest.json">
+
+        <!-- Google tag (gtag.js) -->
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-57RMNL3S4P"></script>
+        <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-57RMNL3S4P');
+        </script>
+
+        <!-- Title, description, Open Graph, canonical, structured data, preloads -->
+        <slot name="head-meta" />
+
+        <!-- Base styles from the original Webflow export, now self-hosted (fonts and images in /assets/webflow/) -->
+        <link rel="stylesheet" href={webflowCss}>
+        <link rel="stylesheet" href={styleCss}>
+        <!-- Sets the flag the scroll-reveal CSS is scoped to (see SCROLL REVEAL CONTRACT in
+             style.css). Inline and before first paint so revealed content never flashes; if
+             this or script.js fails, the page renders fully visible instead of blank. -->
+        <script is:inline>document.documentElement.classList.add("js-reveal");</script>
+        {styles.includes('swiper') && <link rel="stylesheet" href={swiperCss}>}
+        {styles.includes('widget') && <link rel="stylesheet" href={widgetCss}>}
+
+        <!-- Page-specific styles and scripts; after the site CSS so they win ties -->
+        <slot name="head" />
+    </head>
+    <body {...bodyAttrs}>
+        <slot />
+
+        <SiteScripts scripts={scripts} />
+    </body>
+</html>

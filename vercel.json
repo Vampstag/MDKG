@@ -1,4 +1,8 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
@@ -22,29 +26,88 @@
       "destination": "/library",
       "permanent": true
     },
-    { "source": "/portfolio/torch-x-gundam", "destination": "/portfolio/2026/torch-x-gundam", "permanent": true },
-    { "source": "/portfolio/torch-prestachill", "destination": "/portfolio/2026/torch-prestachill", "permanent": true },
-    { "source": "/portfolio/torch-main-cantik", "destination": "/portfolio/2026/torch-main-cantik", "permanent": true },
-    { "source": "/portfolio/pink-roulette", "destination": "/portfolio/2026/pink-roulette", "permanent": true },
-    { "source": "/portfolio/andrea-bocelli-romanza-indonesia", "destination": "/portfolio/2026/andrea-bocelli-romanza-indonesia", "permanent": true },
-    { "source": "/portfolio/asritektur-web", "destination": "/portfolio/2026/asritektur-web", "permanent": true },
-    { "source": "/portfolio/asritektur", "destination": "/portfolio/2026/asritektur", "permanent": true },
-    { "source": "/portfolio/studio-berka", "destination": "/portfolio/2026/studio-berka", "permanent": true },
-    { "source": "/portfolio/ngaliwet-raos", "destination": "/portfolio/2026/ngaliwet-raos", "permanent": true },
-    { "source": "/portfolio/tsukamie", "destination": "/portfolio/2025/tsukamie", "permanent": true },
-    { "source": "/portfolio/:year(20\\d{2})", "destination": "/portfolio", "permanent": true }
+    {
+      "source": "/portfolio/torch-x-gundam",
+      "destination": "/portfolio/2026/torch-x-gundam",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/torch-prestachill",
+      "destination": "/portfolio/2026/torch-prestachill",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/torch-main-cantik",
+      "destination": "/portfolio/2026/torch-main-cantik",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/pink-roulette",
+      "destination": "/portfolio/2026/pink-roulette",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/andrea-bocelli-romanza-indonesia",
+      "destination": "/portfolio/2026/andrea-bocelli-romanza-indonesia",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/asritektur-web",
+      "destination": "/portfolio/2026/asritektur-web",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/asritektur",
+      "destination": "/portfolio/2026/asritektur",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/studio-berka",
+      "destination": "/portfolio/2026/studio-berka",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ngaliwet-raos",
+      "destination": "/portfolio/2026/ngaliwet-raos",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/tsukamie",
+      "destination": "/portfolio/2025/tsukamie",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/:year(20\\d{2})",
+      "destination": "/portfolio",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]

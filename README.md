@@ -6,55 +6,98 @@ Personal portfolio website for M. Dimas K. G., a Digital Creative specializing i
 🌍 [hellodimas.my.id](https://hellodimas.my.id)
 
 ## Tech Stack
-- **Structure & Style:** HTML5, CSS3, Vanilla JavaScript
-- **Animations:** GSAP (GreenSock), ScrollTrigger
+- **Framework:** [Astro](https://astro.build), static output (plain HTML, no client framework)
+- **Animations:** GSAP (ScrollTrigger, Draggable), Three.js for the homepage's WebGL pieces
 - **Smooth Scroll:** Lenis
-- **Interactivity:** Swiper.js, Draggable
+- **Sliders:** Swiper
 - **Forms:** Formspree
 
+All libraries come from npm and are bundled, minified and content-hashed by the build.
+Nothing is loaded from a CDN except Google Fonts, Google Analytics and Formspree.
+
+## Commands
+Requires Node.js 22.23.4 or newer.
+
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm install`     | Install dependencies (once, and after pulling dependency changes) |
+| `npm run dev`     | Local dev server at http://localhost:4321 with live reload |
+| `npm run build`   | Build the site into `dist/`                    |
+| `npm run preview` | Serve the built `dist/` locally to check it    |
 
 ## Project Structure
 ```
 /
-├── index.html              Home
-├── 404.html
-├── about/index.html        /about
-├── services/index.html     /services
-├── library/index.html      /library
-├── journal/                /journal (index + articles)
-├── portfolio/              /portfolio (the grid page)
-│   ├── 2026/               /portfolio/2026/<slug>, one file per case study, grouped by year
-│   ├── 2025/               /portfolio/2025/<slug>
-│   └── _template-case-study.html   Copy into portfolio/<year>/ to start a new case study
-├── partials/               navbar.html, footer.html (fetched into every page)
-├── css/                    style.css (site), widget.css (music widget)
-├── js/                     script.js (site), portfolio.js (grid data),
-│                           widget.js, custom.js, case-study.js
-├── data/                   journal.json, library-*.json
-├── assets/
-│   ├── images/             home/, journal/, project/<project>/
-│   ├── videos/             hero-card/, about/, project/<project>/
-│   ├── audio/              vo-<project>.mp3 narration, music/ (widget playlist)
-│   ├── fonts/  pdf/
-├── docs/                   DESIGN-SYSTEM.md, vo-scripts/, notes/
-├── _archive/legacy/        Unused files kept for reference (safe to delete)
-└── sw.js, manifest.json, robots.txt, sitemap.xml, vercel.json, .htaccess
+├── src/
+│   ├── pages/                  One .astro file per page; the path is the URL
+│   │   ├── index.astro         /
+│   │   ├── 404.astro
+│   │   ├── about/index.astro   /about   (services/, library/ the same way)
+│   │   ├── journal/            /journal and the articles
+│   │   └── portfolio/
+│   │       ├── index.astro     /portfolio (the grid)
+│   │       ├── 2025/, 2026/    /portfolio/<year>/<slug>, one file per case study
+│   │       └── _template-case-study.astro   Starting point for a new case study (not built: "_" prefix)
+│   ├── layouts/BaseLayout.astro    <head>, stylesheets, analytics and scripts shared by every page
+│   ├── components/
+│   │   ├── Navbar.astro, Footer.astro   Rendered into every page at build time
+│   │   ├── SiteScripts.astro            Picks which scripts a page loads
+│   │   └── scripts/                     One tiny component per script bundle
+│   ├── scripts/                script.js (site), custom.js, widget.js, case-study.js, portfolio.js (grid data)
+│   │   └── vendor/             npm libraries, exposed on window for the site and inline scripts
+│   └── styles/                 style.css (site), widget.css (music widget), webflow.css (base styles)
+├── public/                     Copied to the site as-is, served from "/"
+│   ├── assets/                 images/, videos/, audio/, fonts/, icons/, pdf/, webflow/
+│   ├── data/                   journal.json, library-*.json
+│   └── sw.js, manifest.json, robots.txt, sitemap.xml, .htaccess, favicon.ico, ...
+├── docs/                       DESIGN-SYSTEM.md, vo-scripts/, notes/
+├── _archive/legacy/            Unused files kept for reference (not deployed)
+├── _raw/                       Full-size source exports, git-ignored, never deployed
+├── .github/workflows/deploy.yml   Builds and publishes to the `deploy` branch
+├── astro.config.mjs, package.json, vercel.json
 ```
 
-Every page is `<name>/index.html`, so the public URL stays `/name`. Pages one level deep
-reference shared files with `../` (`../css/style.css`, `../js/script.js`).
-`sw.js` must stay at the root so its scope covers the whole site.
+Asset paths are always absolute from the site root (`/assets/...`, `/data/...`), whatever
+folder the page is in.
+
+### Choosing scripts and styles for a page
+Each page passes what it needs to `BaseLayout`:
+
+```astro
+<BaseLayout
+    styles={["swiper", "widget"]}
+    scripts={["swiper", "draggable", "custom", "widget", "caseStudy"]}
+>
+```
+
+`scripts` options: `swiper`, `draggable`, `three`, `custom`, `widget`, `caseStudy`, `portfolio`.
+GSAP, ScrollTrigger, Lenis and `script.js` are always included. A page only downloads what it
+lists; Three.js (the largest library) is only on the homepage.
+
+Page-specific `<style>` and `<script>` blocks keep `is:inline`, so Astro leaves them exactly as
+written. In page text, write `&#123;` and `&#125;` for literal curly braces: Astro reads `{ }`
+as code.
 
 ## Deployment
-This repository is hooked to a live server. Any pushes to the `main` branch will automatically trigger a deployment webhook and update the live site.
+The live site is on Hostinger, which deploys by pulling a Git branch. Hostinger does not run
+the build, so it must pull the **built** site, not the source:
+
+1. Push to `main`.
+2. GitHub Actions (`.github/workflows/deploy.yml`) runs `npm run build` and commits `dist/`
+   to the `deploy` branch.
+3. Hostinger pulls `deploy` (hPanel: Websites > Advanced > Git, branch `deploy`).
+
+`vercel.json` is kept in sync for Vercel, which builds Astro by itself.
+
+## Adding a case study
+1. Copy `src/pages/portfolio/_template-case-study.astro` to `src/pages/portfolio/<year>/<slug>.astro`
+   and replace the `[[...]]` placeholders, including `[[YEAR]]`.
+2. Add its card to `src/scripts/portfolio.js` (`year` and `link: "/portfolio/<year>/<slug>"`) and its URL to `public/sitemap.xml`.
+3. Put its images and videos under `public/assets/images/project/<slug>/` and
+   `public/assets/videos/project/<slug>/`, and reference them as `/assets/...`.
+4. Old flat URLs (`/portfolio/<slug>`) are 301-redirected to the year URLs in `public/.htaccess` and `vercel.json`. Keep those when renaming or moving a page again.
 
 ---
 *Designed and developed to reflect cinematic pacing and thoughtful visual execution.*
 
 &copy; 2025 M. Dimas K. G.
-
-## Adding a case study
-1. Copy `portfolio/_template-case-study.html` to `portfolio/<year>/<slug>.html` (create the year folder if new) and fill in the `{{...}}` placeholders, including `{{YEAR}}`.
-2. Add its card to `js/portfolio.js` (`year` and `link: "/portfolio/<year>/<slug>"`) and its URL to `sitemap.xml`.
-3. Pages in `portfolio/<year>/` sit two folders deep, so shared files are referenced as `../../assets/...`; `script.js` and `widget.js` handle that depth through `window.MDKG_ROOT_PREFIX`.
-4. Old flat URLs (`/portfolio/<slug>`) are 301-redirected to the year URLs in `.htaccess` and `vercel.json`. Keep those when renaming or moving a page again.

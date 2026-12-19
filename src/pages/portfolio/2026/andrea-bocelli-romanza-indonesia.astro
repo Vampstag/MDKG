@@ -1,0 +1,835 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+---
+<BaseLayout
+    bodyAttrs={{"class":"body-2","style":"--page-accent: #C9A96E;","data-hero-image":"/assets/images/project/andrea-bocelli/cover-bocelli-concert.webp"}}
+    styles={["swiper","widget"]}
+    scripts={["swiper","draggable","custom","widget","caseStudy"]}
+>
+    <Fragment slot="head-meta">
+        <title>Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia | M. Dimas K. G.</title>
+        <meta content="Video editing and motion design for Andrea Bocelli's Romanza 30th Anniversary World Tour Indonesia, across digital campaign, OOH, and press conference assets for Shoemaker Live." name="description">
+        <meta content="Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia" property="og:title">
+        <meta content="Video editing and motion design for the Romanza 30th Anniversary World Tour in Indonesia." property="og:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" property="og:image">
+        <meta content="Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia" property="twitter:title">
+        <meta content="Video editing and motion design for the Romanza 30th Anniversary World Tour in Indonesia." property="twitter:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" name="twitter:image">
+        <meta property="og:url" content="https://hellodimas.my.id/portfolio/2026/andrea-bocelli-romanza-indonesia">
+        <meta property="og:site_name" content="MDKG Portfolio">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta content="summary_large_image" name="twitter:card">
+                <meta content="Webflow" name="generator">
+
+        <!-- Still has unfilled {{PLACEHOLDER}} content (video filenames, credit links) — kept
+             out of search results until those are replaced with real content, then remove this. -->
+        <meta name="robots" content="noindex, nofollow">
+
+        <link rel="canonical" href="https://hellodimas.my.id/portfolio/2026/andrea-bocelli-romanza-indonesia">
+
+                        <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "name": "Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia",
+          "author": {
+            "@type": "Person",
+            "name": "M. Dimas K. G.",
+            "url": "https://hellodimas.my.id"
+          },
+          "about": {
+            "@type": "Event",
+            "name": "Romanza 30th Anniversary World Tour Indonesia",
+            "performer": "Andrea Bocelli"
+          },
+          "creator": {
+            "@type": "Organization",
+            "name": "Shoemaker Live"
+          },
+          "description": "Video editing and motion design for Andrea Bocelli's Romanza 30th Anniversary World Tour Indonesia, across digital campaign, OOH, and press conference assets for Shoemaker Live.",
+          "image": "https://hellodimas.my.id/assets/images/project/andrea-bocelli/cover-bocelli-concert.webp",
+          "url": "https://hellodimas.my.id/portfolio/2026/andrea-bocelli-romanza-indonesia",
+          "keywords": "Andrea Bocelli, Romanza 30th Anniversary World Tour, Shoemaker Live, Borobudur, JIEXPO Jakarta, concert campaign production, video case study, Observisual"
+        }
+        </script>
+        <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hellodimas.my.id"
+          },{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Portfolio",
+            "item": "https://hellodimas.my.id/portfolio"
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Andrea Bocelli: Romanza 30th Anniversary World Tour Indonesia",
+            "item": "https://hellodimas.my.id/portfolio/2026/andrea-bocelli-romanza-indonesia"
+          }]
+        }
+        </script>
+
+        <link rel="preload" as="image" href="/assets/images/project/andrea-bocelli/cover-bocelli-concert.webp" fetchpriority="high">
+    </Fragment>
+
+    <Fragment slot="head">
+        <style is:inline>
+            .hero-bg-image {
+                background-image: url('/assets/images/project/andrea-bocelli/cover-bocelli-concert.webp');
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-size: cover;
+                background-position: center center;
+                z-index: 0;
+                will-change: transform;
+                animation: kenBurns 24s ease-in-out infinite;
+            }
+
+            @keyframes kenBurns {
+                0% { transform: scale(1.08); }
+                50% { transform: scale(1.16); }
+                100% { transform: scale(1.08); }
+            }
+        </style>
+
+        <script is:inline type="text/javascript">
+            !function(o, c) {
+                var n = c.documentElement
+                  , t = " w-mod-";
+                n.className += t + "js",
+                ("ontouchstart"in o || o.DocumentTouch && c instanceof DocumentTouch) && (n.className += t + "touch")
+            }(window, document);
+        </script>
+
+        <style is:inline>
+            body.preloader-active { overflow: hidden; }
+            #preloader { position: fixed; inset: 0; background-color: #000; color: #fff; z-index: 99999; display: flex; justify-content: center; align-items: center; flex-direction: column; transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); transform-origin: top; }
+            #preloader.finished { transform: translateY(-100%); }
+            .counter-wrapper { position: relative; text-align: center; transition: opacity 0.5s ease; }
+            .counter-wrapper.fade-out { opacity: 0; }
+            /* Fixed-width boxes: the counter/phrase text changing every tick used to resize these boxes, which Lighthouse scored as layout shift (CLS). */
+            .counter-wrapper, #counter { width: 100%; } #counter { font-variant-numeric: tabular-nums; } .top-corners > .corner-text, .bottom-corners > .corner-text { flex: 1 1 0; } .top-corners > .corner-text:last-child, .bottom-corners > .corner-text:last-child { text-align: right; }
+            #counter { font-size: 15vw; font-weight: 700; letter-spacing: -0.04em; font-family: 'Inter', sans-serif; display: block; }
+            .corner-text { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; font-family: 'Inter', sans-serif; }
+            .top-corners, .bottom-corners { position: absolute; width: calc(100% - 60px); left: 30px; right: 30px; display: flex; justify-content: space-between; }
+            .top-corners { top: 30px; } .bottom-corners { bottom: 40px; }
+            .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
+            .progress-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.2s ease; }
+            @media (max-width: 767px) { #counter { font-size: 20vw; } .corner-text { font-size: 9px; } .top-corners, .bottom-corners { width: calc(100% - 40px); left: 20px; right: 20px; } .top-corners { top: 20px; } .bottom-corners { bottom: 25px; } }
+        </style>
+    </Fragment>
+
+    <div id="preloader">
+        <div class="top-corners">
+            <div class="corner-text">LOADING</div>
+            <div class="corner-text">PLEASE WAIT</div>
+        </div>
+        <div class="counter-wrapper"><span id="counter">0%</span></div>
+        <div class="bottom-corners">
+            <div class="corner-text">SYSTEM CHECK</div>
+            <div class="corner-text">FETCHING CASE STUDY</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    </div>
+
+    <nav class="cs-sticky-nav" aria-label="Portfolio Navigation">
+        <a href="#overview" class="cs-nav-item"><span class="cs-nav-label">Overview</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#essence" class="cs-nav-item"><span class="cs-nav-label">Campaign Essence</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#solution" class="cs-nav-item"><span class="cs-nav-label">Creative Approach</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#outputs" class="cs-nav-item"><span class="cs-nav-label">Selected Outputs</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#impact" class="cs-nav-item"><span class="cs-nav-label">The Impact</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#process" class="cs-nav-item"><span class="cs-nav-label">Process</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#key-takeaways" class="cs-nav-item"><span class="cs-nav-label">Insights</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+        <a href="#credits" class="cs-nav-item"><span class="cs-nav-label">Credits</span><div class="cs-nav-dot">
+            <svg class="cs-nav-dot-ring" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke-width="1.5"></circle></svg>
+        </div></a>
+    </nav>
+
+    <main class="body-wrapper">
+        <div id="navbar-container"><Navbar /></div>
+
+        <section id="top" class="ed-hero section-margin">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding ed-hero-inner">
+                    <h1 class="ed-hero-title cs-anim-el" style="opacity: 0;">Andrea Bocelli</h1>
+                    <div class="ed-hero-band">
+                        <div class="ed-hero-lead">
+                            <p class="ed-hero-tagline cs-anim-el" style="opacity: 0;">Romanza 30th Anniversary World Tour, bringing Andrea Bocelli to Indonesia for its only Southeast Asia stop.</p>
+                            <button class="cs-share-btn cs-anim-el" style="opacity: 0;" aria-label="Share this project">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                </svg>
+                                Share Project
+                            </button>
+                        </div>
+                        <!-- Shared .ed-hero component (css/style.css, region 49). Metadata fills row by row. -->
+                        <dl class="ed-hero-meta cs-anim-el" style="opacity: 0;">
+                            <div><dt>Industry</dt><dd>Live Event</dd></div>
+                            <div><dt>Year</dt><dd>2026</dd></div>
+                            <div><dt>Role</dt><dd>Post Production<br>Motion Design</dd></div>
+                            <div><dt>Timeframe</dt><dd>3 Months</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <figure class="ed-hero-media cs-anim-el" style="opacity: 0;">
+                <!-- The concert photo has wide black margins, so at the shared object-fit: cover it reads as a framed picture rather than a bleed. Scaled in so the stage runs edge to edge (figure clips the overflow). -->
+                <img src="/assets/images/project/andrea-bocelli/cover-bocelli-concert.webp" alt="Andrea Bocelli performing with an orchestra and choir on the Romanza tour stage" style="transform: scale(1.16); transform-origin: 50% 62%;" fetchpriority="high" decoding="async">
+            </figure>
+        </section>
+
+        <!-- 2. Overview -->
+        <section id="overview" class="home-about-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="about-layout-grid">
+                        <div class="about-sidebar">
+                            <div class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
+                        </div>
+                        <div class="about-main-content">
+                            <div class="audio-narrator-wrapper">
+                                <div class="audio-label">Listen to Project</div>
+                                <div class="audio-player-container">
+                                    <audio id="audio-narrator" preload="metadata">
+                                        <source src="/assets/audio/vo-andrea-bocelli-romanza-indonesia.mp3" type="audio/mpeg">
+                                    </audio>
+                                    <button class="audio-control-btn play-pause-btn" aria-label="Play/Pause">
+                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                    </button>
+                                    <div class="audio-time-current">0:00</div>
+                                    <div class="audio-progress-container">
+                                        <div class="audio-progress-fill"></div>
+                                        <div class="audio-tooltip">0:00</div>
+                                    </div>
+                                    <div class="audio-time-total">0:00</div>
+                                    <button class="audio-control-btn speed-btn">1x</button>
+                                </div>
+                            </div>
+
+                            <div class="about-text-block">
+                                <p class="about-paragraph">
+                                    The only Southeast Asia stop on Andrea Bocelli's Romanza 30th Anniversary World Tour, and his first visit since 2011. Two nights: Borobudur on 31 October, JIEXPO Jakarta on 3 November.
+                                </p>
+                                <p class="about-paragraph">
+                                    At Observisual, I edited and animated video for the campaign "The Night You'll Tell For Years" across digital, OOH, and press conference assets.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Campaign Essence -->
+        <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
+            <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+                <div class="global-padding" style="position: relative;">
+                    <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 24ch; margin: 0 auto; color: #111;">
+                        "Two wonders, one voice. Creating a night that becomes a story you'll tell for years."
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. The Approach -->
+        <section id="solution" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Creative Approach</h2>
+                        </div>
+                    </div>
+                    <!-- Approach as a zig-zag composition: each statement sits right beside its own visual, so the
+                         reading path is obvious. Row 1: statement left, 16:9 film right. Row 2: reel pair left,
+                         statement right (offset lower). One large statement each, no titles or numbers; the empty
+                         space is the design. Phones stack in DOM order (statement, film, statement, reels).
+                         Extra film clips go in the film slider as more .swiper-slide blocks; the rest of the
+                         clips live in Selected Outputs. -->
+                    <div class="approach-editorial">
+                        <div class="approach-editorial-item approach-editorial-text approach-editorial-text--film">
+                            <p class="sol-desc sol-desc--lead">Video and motion for Shoemaker Live's Instagram, 8 OOH screens, and the press conference at JIEXPO.</p>
+                            <p class="sol-desc sol-desc--caption">All of it in one premium language.</p>
+                        </div>
+                        <div class="approach-editorial-item approach-editorial-film">
+                                <div class="approach-slider swiper"><div class="swiper-wrapper"><div class="swiper-slide">
+                                <div class="video-player-wrapper approach-hero-film">
+                                    <video class="video-element" playsinline="" loop="" muted="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{APPROACH_HERO_FILM_VIDEO_FILENAME}}" type="video/mp4"></video>
+                                    <div class="video-center-feedback">
+                                        <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+                                        <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
+                                    </div>
+                                    <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+                                </div>
+                                </div></div></div>
+                                <div class="approach-slider-controls">
+                                    <div class="swiper-pagination"></div>
+                                    <div class="approach-slider-nav">
+                                        <button type="button" class="approach-nav approach-nav-prev" aria-label="Previous video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                                        <button type="button" class="approach-nav approach-nav-next" aria-label="Next video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+                                    </div>
+                                </div>
+                        </div>
+                        <div class="approach-editorial-item approach-editorial-text approach-editorial-text--reels">
+                            <p class="sol-desc sol-desc--lead">Our team's first project at this scale, with many stakeholders and a tight timeline.</p>
+                            <p class="sol-desc sol-desc--caption">Refined for a 30-year legacy, charged with the anticipation of the night.</p>
+                        </div>
+                        <div class="approach-editorial-item approach-editorial-reels">
+                                <div class="swiper teaser-story-slider">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide">
+                                <div class="video-player-wrapper is-reel">
+                                    <video class="video-element" playsinline="" loop="" muted="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{APPROACH_1_VIDEO_FILENAME}}" type="video/mp4"></video>
+                                    <div class="video-center-feedback">
+                                        <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+                                        <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
+                                    </div>
+                                    <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+                                </div>
+                                        </div>
+                                        <div class="swiper-slide">
+                                <div class="video-player-wrapper is-reel">
+                                    <video class="video-element" playsinline="" loop="" muted="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{APPROACH_1B_VIDEO_FILENAME}}" type="video/mp4"></video>
+                                    <div class="video-center-feedback">
+                                        <div class="video-feedback-icon icon-feedback-play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+                                        <div class="video-feedback-icon icon-feedback-pause"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></div>
+                                    </div>
+                                    <div class="video-hover-overlay"><button class="video-mute-btn is-muted" aria-label="Toggle sound"><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button><div class="video-controls-bar"><button class="video-play-pause-btn" aria-label="Play/Pause"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></button><div class="video-time"><span class="video-time-current">0:00</span><span>/</span><span class="video-time-duration">0:00</span></div><input type="range" class="video-timeline" value="0" step="0.1" min="0" max="100"><button class="video-fullscreen-btn" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></div>
+                                </div>
+                                        </div>
+                                    </div>
+                                    <div class="teaser-story-pagination swiper-pagination"></div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Selected Outputs (Bento Grid) — mix content from both venues; add data-venue captions if useful -->
+        <section id="outputs" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Selected Outputs</h2>
+                        </div>
+                    </div>
+                    <div class="bento-grid">
+                        <!-- Output 1: Hero Film -->
+                        <div class="bento-item is-wide">
+                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{OUTPUT_1_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">&#123;&#123;OUTPUT_1_TITLE&#125;&#125;</h3>
+                                <p class="bento-desc">A promotional video translating the scale and atmosphere of the Romanza 30th Anniversary Tour into a campaign-ready digital format.</p>
+                                <div class="bento-actions">
+                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                    </button>
+                                    <a href="{{OUTPUT_1_SOCIAL_URL — public link if this has been posted, e.g. @shoemakerlive}}" target="_blank" rel="noopener noreferrer" class="bento-btn" aria-label="View post"><span class="bento-btn-label">View Post</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output 2: Reel 1 -->
+                        <div class="bento-item">
+                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{OUTPUT_2_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">&#123;&#123;OUTPUT_2_TITLE&#125;&#125;</h3>
+                                <p class="bento-desc">A short-form visual asset developed for the digital campaign, designed to communicate the event through a more immediate social-first format.</p>
+                                <div class="bento-actions">
+                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                    </button>
+                                    <a href="{{OUTPUT_2_SOCIAL_URL — @shoemakerlive}}" target="_blank" rel="noopener noreferrer" class="bento-btn" aria-label="View post"><span class="bento-btn-label">View Post</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output 3: Reel 2 -->
+                        <div class="bento-item">
+                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{OUTPUT_3_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">&#123;&#123;OUTPUT_3_TITLE&#125;&#125;</h3>
+                                <p class="bento-desc">A motion-led campaign asset adapting the Romanza visual language into a concise promotional format for digital communication.</p>
+                                <div class="bento-actions">
+                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                    </button>
+                                    <a href="{{OUTPUT_3_SOCIAL_URL — @shoemakerlive}}" target="_blank" rel="noopener noreferrer" class="bento-btn" aria-label="View post"><span class="bento-btn-label">View Post</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output 4: Reel 3 -->
+                        <div class="bento-item">
+                            <video class="bento-video" loop="" muted="" playsinline="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{OUTPUT_4_VIDEO_FILENAME}}" type="video/mp4"></video>
+                            <div class="bento-overlay">
+                                <h3 class="bento-title">&#123;&#123;OUTPUT_4_TITLE&#125;&#125;</h3>
+                                <p class="bento-desc">&#123;&#123;OUTPUT_4_DESCRIPTION&#125;&#125;</p>
+                                <div class="bento-actions">
+                                    <button class="bento-btn bento-play-btn" aria-label="Play video">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg><span class="bento-btn-label">Play</span>
+                                    </button>
+                                    <a href="{{OUTPUT_4_SOCIAL_URL — @shoemakerlive}}" target="_blank" rel="noopener noreferrer" class="bento-btn" aria-label="View post"><span class="bento-btn-label">View Post</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. The Impact — only public platform metrics; a live-event/legacy-artist project like this may
+             have no meaningful "views" metric at all — consider replacing this whole section with something
+             like attendance figures (if public), number of deliverables, or turnaround time instead. -->
+        <section id="impact" class="data-validation-section section-margin fade-in-section" aria-labelledby="impact-heading">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headline-content-wrapper section-headline-margin" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <div class="section-headline">
+                            <h2 id="impact-heading" class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">The Impact</h2>
+                        </div>
+                        <p class="about-paragraph" style="margin-top: 16px; max-width: 65ch;">A campaign running from announcement to showtime, across social, press, ticketing, and OOH.</p>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number">2</div>
+                            <div class="data-label">Shows Covered</div>
+                            <div class="metric-tooltip">Borobudur and JIEXPO Jakarta.</div>
+                        </div>
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number">7,000</div>
+                            <div class="data-label">Combined Seats</div>
+                            <div class="metric-tooltip">Planned capacity across both shows.</div>
+                        </div>
+                        <div class="data-item" tabindex="0">
+                            <div class="data-number">8</div>
+                            <div class="data-label">OOH Screens</div>
+                            <div class="metric-tooltip">4 units at Puri Indah Mall 2 and 4 points at JIEXPO Gedung Pusat Niaga.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Process & Craft -->
+        <section id="process" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="section-headlne-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Process &amp; Craft</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bits-and-pieces-wrapper">
+                <div class="slider-wrapper">
+                    <div class="swiper bits-slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-1.webp" alt="Creative production setup during the Borobudur shoot, showing the team preparing visual assets around the heritage site." class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-2.webp" alt="Production setup for the Jakarta campaign at JIEXPO, showing camera, lighting, or production equipment during the shoot." class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-3.webp" alt="Behind-the-scenes view of the creative team producing video or motion assets for the Romanza campaign." class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-4.webp" alt="{{BTS_4_ALT_TEXT}}" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-5.webp" alt="{{BTS_5_ALT_TEXT}}" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-6.webp" alt="{{BTS_6_ALT_TEXT}}" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-7.webp" alt="{{BTS_7_ALT_TEXT}}" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="photo-card">
+                                    <img src="/assets/images/project/andrea-bocelli-romanza-indonesia/bts-8.webp" alt="{{BTS_8_ALT_TEXT}}" class="photo-img" loading="lazy" decoding="async" fetchpriority="low">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial section removed — no verified quote available yet. Re-add using
+             the pattern from _template-case-study.html once a real testimonial exists;
+             remember to add its <a href="#testimonial"> link back into .cs-sticky-nav too. -->
+
+        <!-- 11. Key Insights -->
+        <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="about-layout-grid">
+                        <div class="about-sidebar">
+                            <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Insights</div>
+                        </div>
+                        <div class="about-main-content">
+                            <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
+                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                    <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Premium is a matter of control.</h3>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">Composition, pacing, type, and color, all intentional. For a 30-year legacy, restraint matters as much as spectacle.</p>
+                                </div>
+                                <div style="padding-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 32px;">
+                                    <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">One idea has to survive every format.</h3>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">From a social Reel to a large OOH screen, the idea has to stay recognizable.</p>
+                                </div>
+                                <div>
+                                    <h3 style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: #111; margin: 0 0 8px 0; line-height: 1.2;">Scale changes the way you work.</h3>
+                                    <p class="about-paragraph" style="margin-bottom: 0;">Many stakeholders, one tight timeline. Decisions move fast when every asset sits inside one system.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Credits -->
+        <section id="credits" class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="global-padding">
+                    <div class="credits-divider"></div>
+                    <div class="section-headline-content-wrapper section-headline-margin">
+                        <div class="section-headline">
+                            <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
+                        </div>
+                    </div>
+                    <div class="credits-grid">
+                        <div class="credits-group">
+                            <h3 class="credits-role">Client</h3>
+                            <ul class="credits-list">
+                                <li>Shoemaker Live <span>(Promoter)</span></li>
+                            </ul>
+                        </div>
+                        <div class="credits-group">
+                            <h3 class="credits-role">Agency</h3>
+                            <ul class="credits-list">
+                                <li>Panen Maya Digital <span>(Digital Marketing)</span></li>
+                                <li>Observisual <span>(Creative &amp; Production)</span></li>
+                            </ul>
+                        </div>
+                        <div class="credits-group">
+                            <!-- The team below are all Observisual, credited individually for their
+                                 roles on this project, not a separate outside team. -->
+                            <h3 class="credits-role">Creative Team</h3>
+                            <ul class="credits-list">
+                                <li>Widi Aditya <span>(Creative Director)</span></li>
+                                <li>Devi <span>(Project Manager)</span></li>
+                                <li><a href="https://www.linkedin.com/in/dimasghadavi" target="_blank" rel="noopener noreferrer">M. Dimas K. G.</a> <span>(Video Editor &amp; Motion Designer)</span></li>
+                                <li>Raihan <span>(Graphic Designer)</span></li>
+                                <li>Tsamara <span>(Graphic Designer)</span></li>
+                                <li>Raihani <span>(Copywriter &amp; Social Media)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- With thanks: a special thank you to the Panen Maya Digital team for the
+                         collaboration and to everyone at Observisual who helped move the project
+                         from planning into execution.
+                         CONFIRM: exact official role/title for each team member above, especially
+                         Raihan and Tsamara; whether "Agency / Digital Marketing" is the correct
+                         formal designation for Panen Maya Digital; and whether the client should be
+                         written exactly as "Shoemaker Live" in official credits. -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. Next Project Navigation -->
+        <section class="next-project-section fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <a href="/portfolio/2026/torch-x-gundam" class="next-project-link">
+                    <span class="next-label">Next Project</span>
+                    <h2 class="next-title">Torch x Gundam</h2>
+                </a>
+            </div>
+        </section>
+
+        <div id="footer-container"><Footer /></div>
+    </main>
+
+    <div id="mdkg-widget-container"></div>
+
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" role="button" tabindex="0" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </span>
+        <img class="lightbox-content" id="lightbox-img" alt="Full Screen View">
+    </div>
+
+    <div id="video-modal" class="lightbox-modal">
+        <span class="lightbox-close video-modal-close" role="button" tabindex="0" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </span>
+        <div class="video-modal-content">
+            <video id="modal-video-player" controls="" autoplay="" playsinline="" loop=""></video>
+        </div>
+    </div>
+
+    <script is:inline>
+        document.addEventListener('DOMContentLoaded', () => {
+            const solutionSection = document.getElementById('solution');
+            if (!solutionSection) return;
+
+            const formatTime = (time) => new Date(time * 1000).toISOString().slice(14, 19);
+
+            function setupVideoPlayer(playerWrapper) {
+                const video = playerWrapper.querySelector('.video-element');
+                const playPauseBtn = playerWrapper.querySelector('.video-play-pause-btn');
+                const muteBtn = playerWrapper.querySelector('.video-mute-btn');
+                const timeline = playerWrapper.querySelector('.video-timeline');
+                const currentTimeEl = playerWrapper.querySelector('.video-time-current');
+                const durationEl = playerWrapper.querySelector('.video-time-duration');
+                const fullscreenBtn = playerWrapper.querySelector('.video-fullscreen-btn');
+                if (!video) return;
+
+                playPauseBtn?.addEventListener('click', () => video.paused ? video.play() : video.pause());
+                video.addEventListener('play', () => playPauseBtn?.classList.add('is-playing'));
+                video.addEventListener('pause', () => playPauseBtn?.classList.remove('is-playing'));
+
+                muteBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    video.muted = !video.muted;
+                    muteBtn.classList.toggle('is-muted', video.muted);
+                });
+
+                const applyDuration = () => {
+                    if (!isFinite(video.duration) || video.duration <= 0) return;
+                    if (durationEl) durationEl.textContent = formatTime(video.duration);
+                    if (timeline) timeline.max = video.duration;
+                };
+                // readyState can already be >= HAVE_METADATA by the time this listener
+                // attaches (e.g. a cached video resolves metadata before JS runs), in which
+                // case 'loadedmetadata' never fires again and duration stayed stuck at
+                // 0:00 — check the current state immediately as well as listening for the
+                // event, so both the "already loaded" and "loads later" cases are covered.
+                video.addEventListener('loadedmetadata', applyDuration);
+                if (video.readyState >= 1) applyDuration();
+                video.addEventListener('timeupdate', () => {
+                    if (currentTimeEl) currentTimeEl.textContent = formatTime(video.currentTime);
+                    if (timeline) timeline.value = video.currentTime;
+                });
+                timeline?.addEventListener('input', () => video.currentTime = timeline.value);
+
+                fullscreenBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!document.fullscreenElement) {
+                        playerWrapper.requestFullscreen().catch(err => console.error(err));
+                    } else if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(err => console.error(err));
+                    }
+                });
+
+                const feedbackContainer = playerWrapper.querySelector('.video-center-feedback');
+                const playFeedback = feedbackContainer?.querySelector('.icon-feedback-play');
+                const pauseFeedback = feedbackContainer?.querySelector('.icon-feedback-pause');
+                const triggerFeedback = (action) => {
+                    if (!playFeedback || !pauseFeedback) return;
+                    playFeedback.classList.remove('animate');
+                    pauseFeedback.classList.remove('animate');
+                    void playFeedback.offsetWidth;
+                    (action === 'play' ? playFeedback : pauseFeedback).classList.add('animate');
+                };
+                const togglePlay = () => {
+                    if (video.paused) { video.play(); triggerFeedback('play'); }
+                    else { video.pause(); triggerFeedback('pause'); }
+                };
+                video.addEventListener('click', togglePlay);
+                const overlay = playerWrapper.querySelector('.video-hover-overlay');
+                overlay?.addEventListener('click', (e) => {
+                    if (e.target.closest('button') || e.target.closest('input')) return;
+                    togglePlay();
+                });
+            }
+
+            solutionSection.querySelectorAll('.video-player-wrapper').forEach(setupVideoPlayer);
+
+            const items = solutionSection.querySelectorAll('.solution-video-item, .approach-editorial-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: "0px 0px -100px 0px" });
+            items.forEach(item => observer.observe(item));
+        });
+    </script>
+    <script is:inline>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bentoGrid = document.querySelector('.bento-grid');
+            const videoModal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video-player');
+
+            const closeVideoModal = () => {
+                if (videoModal) {
+                    videoModal.classList.remove('active');
+                    if (modalVideo) { modalVideo.pause(); modalVideo.src = ''; }
+                    document.body.style.overflow = '';
+                }
+            };
+
+            if (videoModal) {
+                videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+                const closeBtn = videoModal.querySelector('.video-modal-close');
+                if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
+                document.addEventListener('keydown', (e) => { if (e.key === "Escape" && videoModal.classList.contains('active')) closeVideoModal(); });
+            }
+
+            if (bentoGrid) {
+                bentoGrid.addEventListener('click', (e) => {
+                    const toggleBtn = e.target.closest('.bento-stats-toggle');
+                    if (toggleBtn) {
+                        e.preventDefault();
+                        const bentoItem = toggleBtn.closest('.bento-item');
+                        if (bentoItem) {
+                            const wasOpen = bentoItem.classList.contains('stats-open');
+                            bentoItem.classList.toggle('stats-open');
+                            toggleBtn.classList.toggle('active');
+                            const statElements = bentoItem.querySelectorAll('.bento-stats-panel:not([style*="display: none"]) .stat-val');
+                            if (!wasOpen) {
+                                statElements.forEach(statEl => {
+                                    gsap.killTweensOf(statEl);
+                                    const originalText = statEl.dataset.originalValue || statEl.textContent;
+                                    if (!statEl.dataset.originalValue) statEl.dataset.originalValue = originalText;
+                                    const match = originalText.match(/^([^0-9]*)([0-9\.,]+)([^0-9]*)$/);
+                                    if (match && typeof gsap !== 'undefined') {
+                                        const prefix = match[1] || '';
+                                        const numericString = match[2].replace(/,/g, '');
+                                        const targetVal = parseFloat(numericString);
+                                        const suffix = match[3] || '';
+                                        const hasDecimals = match[2].includes('.');
+                                        const decimals = hasDecimals ? match[2].split('.')[1].length : 0;
+                                        let proxy = { val: 0 };
+                                        gsap.to(proxy, {
+                                            val: targetVal, duration: 1.2, ease: "power2.out",
+                                            onUpdate: () => {
+                                                let current;
+                                                if (hasDecimals) current = proxy.val.toFixed(decimals);
+                                                else current = Math.floor(proxy.val).toLocaleString('en-US');
+                                                statEl.textContent = `${prefix}${current}${suffix}`;
+                                            },
+                                            onComplete: () => { statEl.textContent = originalText; }
+                                        });
+                                    }
+                                });
+                            } else {
+                                statElements.forEach(statEl => {
+                                    gsap.killTweensOf(statEl);
+                                    statEl.textContent = "0";
+                                });
+                            }
+                        }
+                    }
+
+                    const playBtn = e.target.closest('.bento-play-btn');
+                    if (playBtn) {
+                        e.preventDefault();
+                        const bentoItem = playBtn.closest('.bento-item');
+                        const source = bentoItem.querySelector('source');
+                        if (source && videoModal && modalVideo) {
+                            modalVideo.src = source.src;
+                            videoModal.classList.add('active');
+                            modalVideo.play();
+                            document.body.style.overflow = 'hidden';
+                        }
+                    }
+                });
+
+                const bentoItems = bentoGrid.querySelectorAll('.bento-item');
+                bentoItems.forEach(item => {
+                    const video = item.querySelector('.bento-video');
+                    if (video) {
+                        item.addEventListener('mouseenter', () => {
+                            const playPromise = video.play();
+                            if (playPromise !== undefined) playPromise.catch(() => {});
+                        });
+                        item.addEventListener('mouseleave', () => {
+                            video.pause();
+                            video.currentTime = 0;
+                        });
+                        let scrubReady = false;
+                        video.addEventListener('loadedmetadata', () => { scrubReady = true; });
+                        item.addEventListener('mousemove', (e) => {
+                            if (!scrubReady || !video.duration) return;
+                            const rect = item.getBoundingClientRect();
+                            const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+                            video.pause();
+                            video.currentTime = ratio * video.duration;
+                        });
+                    }
+                });
+
+                document.querySelectorAll('.bento-item').forEach(item => {
+                    const MAX_TILT = 6;
+                    item.addEventListener('mouseenter', () => {
+                        item.style.transition = 'transform 0.1s linear, box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
+                    });
+                    item.addEventListener('mousemove', (e) => {
+                        const rect = item.getBoundingClientRect();
+                        const px = (e.clientX - rect.left) / rect.width - 0.5;
+                        const py = (e.clientY - rect.top) / rect.height - 0.5;
+                        item.style.transform = `translate3d(0, -8px, 0) perspective(800px) rotateX(${(-py * MAX_TILT).toFixed(2)}deg) rotateY(${(px * MAX_TILT).toFixed(2)}deg)`;
+                    });
+                    item.addEventListener('mouseleave', () => {
+                        item.style.transition = '';
+                        item.style.transform = '';
+                    });
+                });
+            }
+        });
+    </script>
+</BaseLayout>

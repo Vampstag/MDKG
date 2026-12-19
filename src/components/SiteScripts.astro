@@ -1,0 +1,33 @@
+---
+// Bundled scripts for a page. Each one lives in its own small component because Astro only
+// emits a component's <script> on pages that render it, which is how a page loads only
+// the code it uses (Three.js on the homepage, Swiper on pages with sliders, ...).
+//
+// They render as module scripts, which run in document order after the HTML is parsed
+// and before DOMContentLoaded: the same timing the old `defer` CDN scripts had. Libraries
+// come first so the site scripts and inline page scripts find them on window.
+import Core from './scripts/Core.astro';
+import Draggable from './scripts/Draggable.astro';
+import Swiper from './scripts/Swiper.astro';
+import Three from './scripts/Three.astro';
+import Custom from './scripts/Custom.astro';
+import Widget from './scripts/Widget.astro';
+import CaseStudy from './scripts/CaseStudy.astro';
+import Portfolio from './scripts/Portfolio.astro';
+
+export type ScriptName = 'swiper' | 'draggable' | 'three' | 'custom' | 'widget' | 'caseStudy' | 'portfolio';
+
+interface Props {
+    scripts: ScriptName[];
+}
+
+const has = (name: ScriptName) => Astro.props.scripts.includes(name);
+---
+{has('swiper') && <Swiper />}
+{has('draggable') && <Draggable />}
+{has('three') && <Three />}
+<Core />
+{has('custom') && <Custom />}
+{has('widget') && <Widget />}
+{has('caseStudy') && <CaseStudy />}
+{has('portfolio') && <Portfolio />}
