@@ -33,7 +33,7 @@ export function createArc(root, caption, titleBottom, still) {
             u += vel * dt;
         }
         lean += (clamp(vel * .12, -1, 1) - lean) * .12;
-        const phone = W < 768, foot = phone ? 148 : 80; // phones leave a row for the floating widget
+        const phone = W < 768, foot = phone ? 148 : 120; // phones leave a row for the floating widget
         // The title decides how tall the lead may be; .035 leaves room for corners rising mid-turn.
         const tall = Math.max(110, Math.min(H * (phone ? .5 : .45), H - top - foot - H * .035, phone ? W * .86 : 1e4));
         const y = H - foot - tall, R = Math.max(W * (phone ? 1.7 : .78), 980), wide = tall * .8;
