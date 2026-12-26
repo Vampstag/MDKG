@@ -87,3 +87,8 @@ img.is-drift, video.is-drift { scale: 1.1; will-change: translate; }
 .roll > span + span { translate: 0 105%; }
 :is(.work-card, .blog-main-wrapper, .journal-card):hover .roll > span:first-child { translate: 0 -105%; }
 :is(.work-card, .blog-main-wrapper, .journal-card):hover .roll > span + span { translate: 0 0; }
+
+/* A section that has finished revealing drops its transform and clip as well: even at rest
+   they make it the box that position: fixed children pin to, so the narrator player that floats
+   while playing stuck to the overview instead of the screen. */
+.js-reveal .fade-in-section.reveal-done { transform: none; clip-path: none; }

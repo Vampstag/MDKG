@@ -361,8 +361,8 @@ p, li, span, .paragraph, .about-text {
     align-items: center;
     margin: 0; /* Remove any default margins */
         background-color: transparent; /* Seamless blend with hero */
-        backdrop-filter: none;
         -webkit-backdrop-filter: none;
+        backdrop-filter: none;
 }
 .navbar.scrolled {
     padding: 1rem 5%; /* Keep padding generous even when scrolled */
@@ -2443,8 +2443,8 @@ html.lenis, html.lenis body { height: auto; }
     position: fixed;
     inset: 0;
     background: rgba(255,255,255,0.4);
-    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     z-index: 99;
     cursor: pointer; /* Clicking the backdrop also closes the overlay, same as #close-game-btn */
 }
@@ -2700,8 +2700,8 @@ html.lenis, html.lenis body { height: auto; }
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: none;
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.4s var(--ease-smooth);
