@@ -177,3 +177,20 @@ html body .cs-ed #impact.data-validation-section { background-color: var(--ink) 
 .cs-ed .credits-role { font: 500 12px/1.4 Inter, sans-serif; letter-spacing: .01em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 50%, transparent); }
 .cs-ed .credits-list { gap: 8px; }
 .cs-ed .credits-list li { font-size: 15px; line-height: 1.45; }
+
+/* Numbered solution blocks (Tsukamie, Studio Berka): the marker in ink like the section numbers,
+   the title at lead size and regular weight instead of a bold one-off. */
+.cs-ed .sol-number { font: 500 12px/1 Inter, sans-serif; letter-spacing: .01em; color: var(--ink); margin-bottom: 16px; }
+.cs-ed .sol-title { font-size: clamp(1.75rem, 2.8vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; color: var(--ink); margin-bottom: 20px; }
+
+/* Tsukamie workflow: on the paper between two hairlines, no white band; each step a hairline
+   card with an outlined square, the title in sentence case like the rest of the page. */
+.cs-ed .workflow-sticky-wrapper { background: none; border-color: var(--rule); padding: clamp(40px, 5vh, 64px) 0; }
+.cs-ed .workflow-line-bg { height: 1px; background: var(--rule); }
+.cs-ed .workflow-line-progress { height: 1px; background: var(--ink); }
+.cs-ed .workflow-h-icon { width: 48px; height: 48px; background: var(--paper); border: 1px solid var(--ink); color: var(--ink); }
+.cs-ed .workflow-h-icon svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.cs-ed .workflow-h-content { background: none; border: 0; border-top: 1px solid var(--rule); padding: 20px 0 0; }
+.cs-ed .workflow-h-node:hover .workflow-h-content { transform: none; }
+.cs-ed .workflow-h-title { font: 500 clamp(1.1rem, 1.3vw, 1.35rem)/1.2 Inter, sans-serif; letter-spacing: -.02em; text-transform: none; color: var(--ink); margin-bottom: 10px; }
+.cs-ed .workflow-h-desc { font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 62%, transparent); max-width: 30ch; }

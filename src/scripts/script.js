@@ -3618,10 +3618,14 @@ function initScrollTextDistortion() {
     // Restricting the blur to only the section(s) currently intersecting the viewport, and
     // giving them will-change so the browser can precompute the compositing layer instead
     // of creating it mid-scroll, brings the cost down to near-zero at rest.
+    // The same goes for any section holding a ScrollTrigger pin (the pinned element sits in a
+    // .pin-spacer): a filter or will-change: filter on the section would pin it to the section
+    // instead of the screen, so those sections are never blurred.
+    const hasPin = (el) => !!el.querySelector('.pin-spacer');
     let visibleSections = [];
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            entry.target.style.willChange = entry.isIntersecting ? 'filter' : '';
+            entry.target.style.willChange = entry.isIntersecting && !hasPin(entry.target) ? 'filter' : '';
             if (entry.isIntersecting) {
                 if (!visibleSections.includes(entry.target)) visibleSections.push(entry.target);
             } else {
@@ -3655,7 +3659,8 @@ function initScrollTextDistortion() {
         const roundedBlur = Math.round(blur * 10);
         if (roundedBlur !== lastAppliedBlur && visibleSections.length) {
             lastAppliedBlur = roundedBlur;
-            gsap.set(visibleSections, { filter: blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none' });
+            const blurrable = visibleSections.filter((el) => !hasPin(el));
+            if (blurrable.length) gsap.set(blurrable, { filter: blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none' });
         }
     });
 }
