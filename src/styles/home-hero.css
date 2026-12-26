@@ -36,37 +36,12 @@ body.x { --soft: #555; }
 .x-fly .x-notes { opacity: 0; transition: opacity .8s ease .7s; }
 .x-fly .x-in .x-notes { opacity: 1; }
 
-/* The bottom edge of the screen dissolves, on the whole homepage: what scrolls up comes out of a
-   ripple and a blur and sharpens as it rises. The ripple is .x-warp, below. Six blurs, each twice as strong as the last, each masked to a band
-   that overlaps its neighbours, so the blur grows with no visible step. In the hero an eased fade
-   into the paper (--fade) is laid over it too. Fixed and low, so it never reaches the content
-   being read, and it fades out at the very end of the page so the footer stays sharp. */
-.x-veil { position: fixed; inset: auto 0 0; z-index: 850; height: clamp(88px, 14vh, 150px); pointer-events: none; transition: opacity .4s; }
-.x-veil i, .x-veil b, .x-veil::after { position: absolute; inset: 0; }
-/* The ripple under the blur (filter #x-warp in index.astro). Browsers that cannot use an SVG filter
-   as a backdrop filter simply skip it and keep the blur. */
-.x-warp-defs { position: absolute; width: 0; height: 0; }
-.x-veil .x-warp { inset: -20% 0 0; backdrop-filter: url(#x-warp); }
-.x-veil i { --a: calc(var(--k) * 12.5%); backdrop-filter: blur(var(--b));
-    mask: linear-gradient(transparent var(--a), #000 calc(var(--a) + 12.5%), #000 calc(var(--a) + 25%), transparent calc(var(--a) + 37.5%));
-    -webkit-mask: linear-gradient(transparent var(--a), #000 calc(var(--a) + 12.5%), #000 calc(var(--a) + 25%), transparent calc(var(--a) + 37.5%)); }
-.x-veil i:nth-child(1) { --k: 0; --b: .5px; }
-.x-veil i:nth-child(2) { --k: 1; --b: 1px; }
-.x-veil i:nth-child(3) { --k: 2; --b: 2px; }
-.x-veil i:nth-child(4) { --k: 3; --b: 4px; }
-.x-veil i:nth-child(5) { --k: 4; --b: 8px; }
-.x-veil i:nth-child(6) { --k: 5; --b: 16px; mask: linear-gradient(transparent 62.5%, #000 75%); -webkit-mask: linear-gradient(transparent 62.5%, #000 75%); }
-.x-veil::after { content: ''; opacity: var(--fade, 0); --p: #f4f3ef;
-    background: linear-gradient(color-mix(in srgb, var(--p) 0%, transparent) 10%, color-mix(in srgb, var(--p) 6%, transparent) 30%,
-        color-mix(in srgb, var(--p) 18%, transparent) 48%, color-mix(in srgb, var(--p) 38%, transparent) 64%,
-        color-mix(in srgb, var(--p) 62%, transparent) 79%, color-mix(in srgb, var(--p) 82%, transparent) 91%, color-mix(in srgb, var(--p) 92%, transparent)); }
-.x-veil.x-end { opacity: 0; }
 .x-arc { position: absolute; inset: 0; z-index: 2; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .x-arc:active { cursor: grabbing; }
 .x-card { position: absolute; left: 0; top: 0; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); will-change: transform; -webkit-user-drag: none; }
 .x-card > * { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .x-hero { position: relative; }
-/* Outside the pinned frame, and fixed while the hero is pinned, so it sits above the veil. */
+/* Outside the pinned frame, and fixed while the hero is pinned. */
 .x-caption { position: absolute; z-index: 860; inset: auto 0 48px; text-align: center; pointer-events: none; color: var(--ink); }
 .x-caption b { display: block; font-weight: 500; }
 .x-caption span { color: var(--soft); font-size: inherit; }

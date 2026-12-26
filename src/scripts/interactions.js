@@ -182,7 +182,7 @@ function contactForm() {
     });
 }
 
-/* 7. Cursor: a sprayed stroke that inverts what is under it trails the pointer like a comet: long when
+/* 7. Cursor: a soft stroke that inverts what is under it trails the pointer like a comet: long when
    it moves fast, a small point when it rests. Over links and buttons a ring joins it; over a card
    that can be opened ("View") or a clip in the hero carousel ("Drag") it gives way to a label.
    Mouse and trackpad only; the system pointer comes back over form fields. */
@@ -206,23 +206,9 @@ function cursor() {
     };
     fit(); addEventListener('resize', fit);
 
-    // Spray grain: a still field of specks the stroke is cut through, so the trail reads as paint
-    // sprayed onto the page, with a speckled edge, rather than a flat vector line. It is fixed to
-    // the screen, like grain in paper, so it does not shimmer as the stroke moves over it.
-    const grain = document.createElement('canvas');
-    grain.width = grain.height = 256;
-    const g = grain.getContext('2d'), speck = g.createImageData(256, 256);
-    for (let i = 0; i < speck.data.length; i += 4) {
-        const r = Math.random();
-        speck.data[i] = speck.data[i + 1] = speck.data[i + 2] = 255;
-        speck.data[i + 3] = r < .22 ? 0 : Math.min(255, (r - .22) * 1.5 * 255);
-    }
-    g.putImageData(speck, 0, 0);
-    const spray = pen.createPattern(grain, 'repeat');
-
     // The stroke is the pointer's last few positions; its head chases the pointer a little, so a
     // flick draws out a long tail and stopping pulls it back into a point.
-    const N = 16, W = 13, HEAD = 6, pts = [];
+    const N = 16, W = 11, HEAD = 6.5, pts = [];
     let x = -100, y = -100, hx = x, hy = y, running = false, idle = 0, hidden = false;
     const draw = () => {
         hx += (x - hx) * .42; hy += (y - hy) * .42;
@@ -230,25 +216,27 @@ function cursor() {
         pts.unshift([hx, hy]); pts.length = Math.min(pts.length, N);
         pen.clearRect(0, 0, innerWidth, innerHeight);
         if (!hidden) {
-            let x0 = hx, y0 = hy, x1 = hx, y1 = hy;
-            pen.lineCap = 'round'; pen.strokeStyle = '#fff';
-            for (let i = pts.length - 1; i > 0; i--) {
-                const k = 1 - i / N, [ax, ay] = pts[i], [bx, by] = pts[i - 1];
-                x0 = Math.min(x0, ax); y0 = Math.min(y0, ay); x1 = Math.max(x1, ax); y1 = Math.max(y1, ay);
-                // A wide, faint pass for the overspray, then the core.
-                pen.globalAlpha = .28 * k; pen.lineWidth = W * 1.9 * k ** .8;
-                pen.beginPath(); pen.moveTo(ax, ay); pen.lineTo(bx, by); pen.stroke();
-                pen.globalAlpha = .9 * k ** .7; pen.lineWidth = W * k ** 1.1;
-                pen.beginPath(); pen.moveTo(ax, ay); pen.lineTo(bx, by); pen.stroke();
+            // The tail: a tapering stroke that thins and fades towards its end, drawn soft like a
+            // motion blur; the head is a crisp dot.
+            // One ribbon, filled once, so the tail has no joins: each point is pushed out to both
+            // sides by a half-width that narrows along the tail, and a gradient fades it out.
+            if (pts.length > 2) {
+                const L = [], R = [];
+                for (let i = 0; i < pts.length; i++) {
+                    const [ax, ay] = pts[Math.max(0, i - 1)], [bx, by] = pts[Math.min(pts.length - 1, i + 1)];
+                    const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, w = W / 2 * (1 - i / N) ** .9;
+                    L.push([pts[i][0] - dy / d * w, pts[i][1] + dx / d * w]); R.push([pts[i][0] + dy / d * w, pts[i][1] - dx / d * w]);
+                }
+                const [tx, ty] = pts[pts.length - 1];
+                const fade = pen.createLinearGradient(hx, hy, tx, ty);
+                fade.addColorStop(0, 'rgba(255,255,255,1)'); fade.addColorStop(1, 'rgba(255,255,255,0)');
+                pen.filter = 'blur(1.4px)'; pen.fillStyle = fade;
+                pen.beginPath(); pen.moveTo(...L[0]);
+                for (const q of L.slice(1)) pen.lineTo(...q);
+                for (const q of R.reverse()) pen.lineTo(...q);
+                pen.closePath(); pen.fill();
             }
-            // Cut the stroke through the specks, only where it is.
-            const m = W * 1.2;
-            pen.save();
-            pen.beginPath(); pen.rect(x0 - m, y0 - m, x1 - x0 + m * 2, y1 - y0 + m * 2); pen.clip();
-            pen.globalAlpha = 1; pen.globalCompositeOperation = 'destination-in';
-            pen.fillStyle = spray; pen.fillRect(x0 - m, y0 - m, x1 - x0 + m * 2, y1 - y0 + m * 2);
-            pen.restore();
-            pen.globalAlpha = 1; pen.globalCompositeOperation = 'source-over';
+            pen.filter = 'none'; pen.globalAlpha = 1;
             pen.fillStyle = '#fff'; pen.beginPath(); pen.arc(hx, hy, HEAD, 0, 7); pen.fill();
         }
         const settled = Math.abs(x - hx) + Math.abs(y - hy) < .2 && pts.every(([a, b]) => Math.abs(a - hx) + Math.abs(b - hy) < .2);

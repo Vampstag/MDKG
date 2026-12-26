@@ -27,12 +27,18 @@ export function createArc(root, caption, titleBottom, still) {
     function draw(dt, scrolled, open) {
         clock += dt;
         if (!drag) {
-            if (scrolled) goal = Math.round(goal);
-            else if (!still && clock - rest > 2.8) { goal = Math.round(goal) + 1; rest = clock; }
-            vel += ((goal - u) * 42 - vel * 12.4) * dt;
-            u += vel * dt;
+            if (scrolled) {
+                // Scrolling into the showreel: the lead squares up at once, so the reel opens from a
+                // card that sits straight where the reel expects it.
+                goal = Math.round(goal);
+                u += (goal - u) * Math.min(1, dt * 16); vel = 0; rest = clock;
+            } else {
+                if (!still && clock - rest > 2.8) { goal = Math.round(goal) + 1; rest = clock; }
+                vel += ((goal - u) * 42 - vel * 12.4) * dt;
+                u += vel * dt;
+            }
         }
-        lean += (clamp(vel * .12, -1, 1) - lean) * .12;
+        lean += (clamp(vel * .12, -1, 1) - lean) * (scrolled ? .3 : .12);
         const phone = W < 768, foot = phone ? 148 : 120; // phones leave a row for the floating widget
         // The space left by the title (or the menu) decides how tall the lead may be; .035 leaves room for corners rising mid-turn.
         const tall = Math.max(110, Math.min(H * (phone ? .5 : .52), H - top - foot - H * .035, phone ? W : 1e4));

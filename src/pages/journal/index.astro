@@ -105,8 +105,9 @@ import Footer from '../../components/Footer.astro';
             .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
             .progress-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.2s ease; }
             @media (max-width: 767px) { #counter { font-size: 20vw; } .corner-text { font-size: 9px; } .top-corners, .bottom-corners { width: calc(100% - 40px); left: 20px; right: 20px; } .top-corners { top: 20px; } .bottom-corners { bottom: 25px; } }
-            .journal-jack { margin: 0; }
-            .journal-jack figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+            .ph-foot > .journal-jack { grid-column: 1 / -1; margin: 0; text-align: center; }
+            .journal-jack #jack-quote { margin: 0 auto; }
+            .journal-jack figcaption { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; }
             .journal-jack img { width: 44px; height: 55px; object-fit: cover; border-radius: 0; }
             #jack-quote { font-style: italic; font-weight: 300; min-height: 1.35em; }
         </style>
@@ -212,7 +213,6 @@ import Footer from '../../components/Footer.astro';
 
         <!-- Hero Section -->
         <PageHead id="top" title="Journal" meta={['(02) Notes', 'Work, process & the in-between', 'Bandung, ID']}>
-            <p class="ph-small ph-aside">Field notes</p>
             <figure class="journal-jack">
                 <p id="jack-quote" class="ph-sub journal-hero-anim">"Not all treasure is silver and gold, mate."</p>
                 <figcaption class="ph-small">

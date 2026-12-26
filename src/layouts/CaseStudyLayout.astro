@@ -6,6 +6,7 @@
 // anything that belongs after the footer (lightbox and video modals, scripts) as slot "after".
 import { getEntry } from 'astro:content';
 import path from 'node:path';
+import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import BaseLayout from './BaseLayout.astro';
 import caseCss from '../styles/case-editorial.css?url';
@@ -44,7 +45,9 @@ if (typeof page.next === 'string') {
 }
 
 const ogDescription = seo.ogDescription ?? seo.description;
-const ogImage = site + seo.ogImage;
+// The share card made for this case study (public/assets/og/<slug>.jpg), when there is one.
+const ogCard = `/assets/og/${slug}.jpg`;
+const ogImage = site + (existsSync(path.join(process.cwd(), 'public', ogCard)) ? ogCard : seo.ogImage);
 const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

@@ -805,20 +805,6 @@ const cards = [
                 });
             </script>
     </main>
-    <!-- The bottom edge of the screen: what scrolls up into view comes out of a ripple and a blur.
-         The ripple is this filter, used as a backdrop filter by .x-warp: a slow noise field whose
-         pull fades in from nothing at the top of the strip to its full strength at the bottom
-         (the gradient image), so the page bends more the lower it is. home-hero.js moves it. -->
-    <svg class="x-warp-defs" width="0" height="0" aria-hidden="true">
-        <filter id="x-warp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency=".004 .03" numOctaves="2" seed="7"/>
-            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="noise"/>
-            <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.35' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Crect width='10' height='10' fill='url%28%23g%29'/%3E%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="ramp"/>
-            <feComposite in="noise" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="-.5" k4=".5" result="pull"/>
-            <feDisplacementMap in="SourceGraphic" in2="pull" scale="10" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-    </svg>
-    <div class="x-veil" aria-hidden="true"><b class="x-warp"></b><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <script>
         import '../scripts/home-hero.js';

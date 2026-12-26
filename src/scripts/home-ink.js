@@ -30,46 +30,32 @@ void main() {
 const TITLE = `precision highp float;
 uniform sampler2D text, field; uniform vec2 reach, spread, res; uniform vec3 color;
 varying vec2 uv;
-float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float vn(vec2 p) {
-    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-    return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y);
+// The type dragged along the pointer's path: the furthest a stroke has been pulled, kept whole.
+float smear(vec2 p, vec2 dir) {
+    float m = 0.;
+    for (int i = 0; i < 14; i++) m = max(m, texture2D(text, p - dir * (float(i) / 13.)).a);
+    return m;
 }
-// Paper fibre: a few octaves of value noise, stretched a little across, like the grain of a sheet.
-float fibre(vec2 p) { p.x *= .7; return vn(p) * .5 + vn(p * 2.03) * .26 + vn(p * 4.1) * .15 + vn(p * 8.3) * .09; }
 void main() {
     vec4 f = texture2D(field, uv);
     vec2 v = f.rg * 2. - 1.;
     float ink = clamp(f.b * 1.3, 0., 1.);
     float base = texture2D(text, uv).a;
     if (ink < .004) { gl_FragColor = vec4(color * base, base); return; }
-    vec2 px = uv * res;
-    float n = fibre(px / 7.), grain = h(floor(px));
-    // Diffusion, not a copy: the type is averaged back along the pointer's path, so it thins as it
-    // travels instead of being dragged whole.
     vec2 dir = v * reach * ink;
-    float smear = 0., wsum = 0.;
-    for (int i = 0; i < 10; i++) {
-        float t = float(i) / 9., w = 1. - t * .55;
-        smear += texture2D(text, uv - dir * t).a * w; wsum += w;
-    }
-    smear /= wsum;
-    // Bleed: the ink wicks outward by an uneven reach, longer where the fibres run.
+    float core = smear(uv, dir);
+    // A soft blur of the dragged type: strokes that come close swell into one drop, and the edge
+    // goes soft, like ink still wet.
     float soft = 0.;
-    for (int i = 0; i < 12; i++) {
-        float a = float(i) * .5236 + n * 2.5, r = .55 + n * 1.1;
-        soft += texture2D(text, uv - dir * .45 + vec2(cos(a), sin(a)) * spread * ink * r).a;
+    for (int i = 0; i < 8; i++) {
+        float a = float(i) * .7854;
+        soft += smear(uv + vec2(cos(a), sin(a)) * spread * ink, dir);
     }
-    soft /= 12.;
-    float body = max(smear * 1.12, soft * 1.3);
-    // The fibres decide where the ink stops: a ragged edge, with a thin speckled fringe past it.
-    float thr = .36 + (n - .5) * .5 + (grain - .5) * .1;
-    float wet = smoothstep(thr - .05, thr + .05, body);
-    float fringe = smoothstep(thr - .24, thr - .05, body) * step(.5, grain) * .6;
-    // Pooling: dense where the ink is thick, a shade lighter where it is spread thin.
-    float tone = mix(.8, 1., smoothstep(.45, .9, body));
-    float inked = max(wet, fringe) * tone;
-    float a = mix(base, max(base * (1. - ink * .92), inked), smoothstep(0., .25, ink));
+    soft /= 8.;
+    float body = max(core * .85, soft * 1.25);
+    // The letter is not lifted off: it stays and stretches, so there is no grey where it was.
+    float wet = smoothstep(.42, .6, body);
+    float a = mix(base, max(base, wet), smoothstep(0., .2, ink));
     gl_FragColor = vec4(color * a, a);
 }`;
 
