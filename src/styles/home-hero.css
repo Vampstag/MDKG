@@ -11,12 +11,10 @@ body.x { --soft: #555; }
 .x-hero :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 /* ---- Hero */
-.x-hero { --ink: #111110; --soft: #77756f; --paper: #f4f3ef; }
+.x-hero { --ink: #111110; --soft: #77756f; --paper: #ffffff; }
 .x-fly .x-hero { height: 300vh; }
 .x-pin { --top: clamp(96px, 12vh, 128px); --size: min(8.2vw, 18vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); color: var(--ink); }
 .x-fly .x-pin { position: sticky; top: 0; }
-/* The paper grain is part of the paper (editorial.css), so it never lies over the clips. */
-.x-pin { background-image: var(--grain); background-size: var(--grain-size); background-blend-mode: soft-light; }
 
 /* The title: two words in capitals, held apart at the edges, above the arc. Inter is variable, so
    the weight moves smoothly on the wght axis while the arc is flung (see home-hero.js). */

@@ -2,7 +2,7 @@
    sizes (display, lead, body) instead of one, everything is set in ink rather than grey, the
    sections are numbered, and the impact block turns to black so the page has a beat in it. */
 .cs-ed {
-    --ink: #111110; --paper: #f4f3ef; --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+    --ink: #111110; --paper: #ffffff; --rule: color-mix(in srgb, var(--ink) 16%, transparent);
     --body-copy-color: var(--ink); --body-copy-color-hover: var(--ink);
     counter-reset: cs;
 }
