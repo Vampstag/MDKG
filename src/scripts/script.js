@@ -701,8 +701,10 @@ function initPageTransitions() {
         // The next page opens with this same curtain sliding away (see BaseLayout.astro).
         try { sessionStorage.setItem('mdkg-curtain', accentSource?.dataset.accentColor || '#000'); } catch { /* private mode */ }
 
+        // Accelerate all the way up, so the curtain reaches the top at speed and the next page's
+        // curtain (ux.css) carries the same motion on, rather than easing to a stop at the top.
         gsap.to(overlay, {
-            y: "0%", duration: 0.5, ease: "power3.inOut",
+            y: "0%", duration: 0.42, ease: "power2.in",
             onComplete: () => window.location.href = targetUrl
         });
     });

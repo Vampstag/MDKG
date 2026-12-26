@@ -5,10 +5,12 @@
 // words takes over drawing them, and the text itself is made transparent; once the ink has settled
 // the canvas steps aside again. The canvas only covers the title and a margin around it.
 //
-// Two passes per frame. A small "field" texture keeps where the pointer has moved and how fast:
-// each frame it fades a little and the pointer adds a soft splat of its velocity. The title pass
-// reads the type from a texture of the words, smears it along that velocity, and thickens the
-// smear (a soft blur pushed through a threshold), which is what makes the strokes pool into drops.
+// Three passes per frame. A small "field" texture keeps where the pointer has moved and how fast:
+// each frame it fades a little and the pointer adds a soft splat of its velocity. An "ink" texture
+// holds how much ink sits on each pixel, starting as the type itself; each frame the field carries
+// that ink a step along the pointer's path and lets it spread a little, so the letters themselves
+// run and pool, one continuous body rather than copies of the type. Where the field has dried the
+// ink drains back into the type. The last pass draws the ink with a soft edge, like ink still wet.
 
 const VERT = `attribute vec2 p; varying vec2 uv; void main() { uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
 
@@ -27,35 +29,35 @@ void main() {
     gl_FragColor = vec4(clamp(v, -1., 1.) * .5 + .5, ink, 1.);
 }`;
 
-const TITLE = `precision highp float;
-uniform sampler2D text, field; uniform vec2 reach, spread, res; uniform vec3 color;
+const INK = `precision highp float;
+uniform sampler2D prev, text, field; uniform vec2 px, flow; uniform float settle;
 varying vec2 uv;
-// The type dragged along the pointer's path: the furthest a stroke has been pulled, kept whole.
-float smear(vec2 p, vec2 dir) {
-    float m = 0.;
-    for (int i = 0; i < 14; i++) m = max(m, texture2D(text, p - dir * (float(i) / 13.)).a);
-    return m;
-}
 void main() {
     vec4 f = texture2D(field, uv);
     vec2 v = f.rg * 2. - 1.;
-    float ink = clamp(f.b * 1.3, 0., 1.);
-    float base = texture2D(text, uv).a;
-    if (ink < .004) { gl_FragColor = vec4(color * base, base); return; }
-    vec2 dir = v * reach * ink;
-    float core = smear(uv, dir);
-    // A soft blur of the dragged type: strokes that come close swell into one drop, and the edge
-    // goes soft, like ink still wet.
-    float soft = 0.;
-    for (int i = 0; i < 8; i++) {
-        float a = float(i) * .7854;
-        soft += smear(uv + vec2(cos(a), sin(a)) * spread * ink, dir);
-    }
-    soft /= 8.;
-    float body = max(core * .85, soft * 1.25);
-    // The letter is not lifted off: it stays and stretches, so there is no grey where it was.
-    float wet = smoothstep(.42, .6, body);
-    float a = mix(base, max(base, wet), smoothstep(0., .2, ink));
+    float wet = clamp(f.b * 1.4, 0., 1.);
+    vec2 back = uv - v * flow * wet;
+    float d = texture2D(prev, back).r;
+    float n = texture2D(prev, back + vec2(px.x, 0.)).r + texture2D(prev, back - vec2(px.x, 0.)).r
+            + texture2D(prev, back + vec2(0., px.y)).r + texture2D(prev, back - vec2(0., px.y)).r;
+    d = mix(d, n * .25, .3 * wet);
+    float t = texture2D(text, uv).a;
+    d = max(d, t * (1. - wet));
+    d = mix(d, t, settle * (1. - wet));
+    gl_FragColor = vec4(d, d, d, 1.);
+}`;
+
+const TITLE = `#extension GL_OES_standard_derivatives : enable
+precision highp float;
+uniform sampler2D ink, text; uniform vec3 color;
+varying vec2 uv;
+void main() {
+    float d = texture2D(ink, uv).r;
+    float t = texture2D(text, uv).a;
+    // The same soft edge everywhere, about two pixels, however thin the ink has been drawn out.
+    float w = max(fwidth(d) * 2.4, .002);
+    float wet = smoothstep(.5 - w, .5 + w, d);
+    float a = mix(t, wet, smoothstep(.0, .06, abs(d - t)));
     gl_FragColor = vec4(color * a, a);
 }`;
 
@@ -64,7 +66,7 @@ export function createInk(pin, title, words, color = [17 / 255, 17 / 255, 16 / 2
     canvas.className = 'x-ink';
     canvas.setAttribute('aria-hidden', 'true');
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-    if (!gl) return { frame() {} };
+    if (!gl || !gl.getExtension('OES_standard_derivatives')) return { frame() {} };
     pin.append(canvas);
 
     const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -78,7 +80,7 @@ export function createInk(pin, title, words, color = [17 / 255, 17 / 255, 16 / 2
         for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
         return { p, u };
     };
-    const fieldProg = program(FIELD), titleProg = program(TITLE);
+    const fieldProg = program(FIELD), inkProg = program(INK), titleProg = program(TITLE);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
@@ -94,21 +96,42 @@ export function createInk(pin, title, words, color = [17 / 255, 17 / 255, 16 / 2
         return t;
     };
     const textTex = texture();
-    let fields = [], fw = 1, fh = 1;
-    const makeFields = () => {
-        fields.forEach((f) => { gl.deleteTexture(f.t); gl.deleteFramebuffer(f.b); });
+    let fields = [], inks = [], fw = 1, fh = 1;
+    const target = (w, h, fill) => {
+        const t = texture();
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, fill);
+        const b = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, b);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+        return { t, b };
+    };
+    const makeTargets = () => {
+        [...fields, ...inks].forEach((f) => { gl.deleteTexture(f.t); gl.deleteFramebuffer(f.b); });
         const blank = new Uint8Array(fw * fh * 4);
         for (let i = 0; i < blank.length; i += 4) { blank[i] = blank[i + 1] = 128; blank[i + 3] = 255; }
-        fields = [0, 1].map(() => {
-            const t = texture();
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, blank);
-            const b = gl.createFramebuffer();
-            gl.bindFramebuffer(gl.FRAMEBUFFER, b);
-            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-            return { t, b };
-        });
+        fields = [0, 1].map(() => target(fw, fh, blank));
+        inks = [0, 1].map(() => target(canvas.width, canvas.height, null));
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     };
+
+    // Carry the ink one step along the field. settle 1 resets it to the type.
+    function inkPass(settle) {
+        const [a, b] = inks;
+        gl.useProgram(inkProg.p);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, b.b);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.t);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textTex);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, fields[0].t);
+        gl.uniform1i(inkProg.u.prev, 0);
+        gl.uniform1i(inkProg.u.text, 1);
+        gl.uniform1i(inkProg.u.field, 2);
+        gl.uniform2f(inkProg.u.px, 1 / canvas.width, 1 / canvas.height);
+        gl.uniform2f(inkProg.u.flow, size * .05 / box.w, size * .05 / box.h);
+        gl.uniform1f(inkProg.u.settle, settle);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        inks = [b, a];
+    }
 
     // The words as type, drawn where the page lays them out, so the hand-over is invisible.
     const paper = document.createElement('canvas'), pen = paper.getContext('2d');
@@ -145,7 +168,8 @@ export function createInk(pin, title, words, color = [17 / 255, 17 / 255, 16 / 2
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paper);
         fw = Math.max(8, Math.round(box.w / 3)); fh = Math.max(8, Math.round(box.h / 3));
-        makeFields();
+        makeTargets();
+        inkPass(1);
     };
 
     let mx = -1e4, my = -1e4, px = mx, py = my, on = false, quiet = 0, stale = true;
@@ -189,19 +213,18 @@ export function createInk(pin, title, words, color = [17 / 255, 17 / 255, 16 / 2
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         fields = [b, a];
 
-        // Title: the type, smeared and pooled where the field says.
+        inkPass(.06);
+
+        // Title: the ink, drawn with a soft wet edge.
         gl.useProgram(titleProg.p);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textTex);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.t);
-        gl.uniform1i(titleProg.u.text, 0);
-        gl.uniform1i(titleProg.u.field, 1);
-        gl.uniform2f(titleProg.u.reach, size * .4 / box.w, size * .4 / box.h);
-        gl.uniform2f(titleProg.u.spread, size * .1 / box.w, size * .1 / box.h);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, inks[0].t);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textTex);
+        gl.uniform1i(titleProg.u.ink, 0);
+        gl.uniform1i(titleProg.u.text, 1);
         gl.uniform3fv(titleProg.u.color, color);
-        gl.uniform2f(titleProg.u.res, box.w, box.h);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         show(true);
     }

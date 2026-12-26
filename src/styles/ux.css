@@ -6,9 +6,10 @@
 .is-return body.preloader-active { overflow: visible; }
 .curtain-in::after {
     content: ''; position: fixed; inset: 0; z-index: 99999; pointer-events: none;
-    background: var(--curtain, #000); animation: curtain-out .7s cubic-bezier(.19, 1, .22, 1) .05s both;
+    background: var(--curtain, #000); animation: curtain-out .8s cubic-bezier(.3, .7, .2, 1) both;
 }
-@keyframes curtain-out { to { transform: translateY(-100%); visibility: hidden; } }
+/* It runs on past the top edge, so the last strip clears at speed instead of easing to a stop. */
+@keyframes curtain-out { to { transform: translateY(-145%); visibility: hidden; } }
 
 /* Keyboard: a way past the menu, shown only when focused. */
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 100001; padding: 14px 18px; background: #111; color: #fff; transform: translateY(-200%); }

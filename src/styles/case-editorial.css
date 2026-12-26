@@ -47,8 +47,16 @@
     font-size: clamp(1.5rem, 2.4vw, 2.6rem); font-weight: 400; line-height: 1.14; letter-spacing: -.035em; max-width: 26ch;
 }
 
-/* ---- The essence line: left-set, display size, in ink. */
-.cs-ed #essence blockquote { text-align: left !important; max-width: 16ch !important; margin: 0 !important; font-weight: 500 !important; letter-spacing: -.055em !important; line-height: .95 !important; font-size: clamp(3rem, 8.5vw, 9.5rem) !important; }
+/* ---- Creative approach on Torch: the long paragraph sits in a narrow column beside the stack, so
+   it stays at reading size there instead of the lead size, which made it run into the stack. */
+@media (min-width: 992px) {
+    .cs-ed .approach-composite-text--1 { align-self: start; margin-top: clamp(96px, 7vw, 128px); }
+    /* The stack fans out past its own width, so it sits inset from the column's right edge and
+       clear of the section dots. */
+    .cs-ed .approach-composite-stack .grading-stack { width: 80% !important; margin: 0 12% 0 auto; }
+    .cs-ed .approach-composite-text--1 .sol-desc--lead { margin-right: 12%; }
+}
+.cs-ed .approach-composite-text--1 .sol-desc--lead { font-size: clamp(1.05rem, 1.2vw, 1.3rem); line-height: 1.5; letter-spacing: -.01em; max-width: 40ch; }
 
 /* ---- Impact: a black spread with the numbers as big as the headline. */
 html body .cs-ed #impact.data-validation-section { background-color: var(--ink) !important; color: var(--paper); padding: clamp(72px, 9vw, 150px) 0; }
