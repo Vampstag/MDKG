@@ -33,11 +33,11 @@ const site = (Astro.site?.href ?? 'https://hellodimas.my.id/').replace(/\/$/, ''
 const pageUrl = site + caseStudyPath(entry);
 
 // "Next Project": a slug resolves to that project's page and card title.
-let next: { href: string; title: string };
+let next: { href: string; title: string; image?: string; imagePosition?: string };
 if (typeof page.next === 'string') {
     const target = await getEntry('caseStudies', page.next);
     if (!target) throw new Error(`${slug}.yaml: next project "${page.next}" has no entry`);
-    next = { href: caseStudyPath(target), title: page.nextTitle ?? target.data.card.title };
+    next = { href: caseStudyPath(target), title: page.nextTitle ?? target.data.card.title, image: target.data.card.image, imagePosition: target.data.card.imagePosition };
 } else {
     next = page.next;
 }
@@ -157,6 +157,10 @@ if (page.waitForHeroImage) bodyAttrs['data-hero-image'] = hero.image.src;
             </div>
             <figure class="ed-hero-media cs-anim-el" style="opacity: 0;" data-file={hero.image.placeholderFile}>
                 <img src={hero.image.src} alt={hero.image.alt} style={hero.image.style} sizes={heroSizes} fetchpriority="high" decoding="async">
+                {hero.video && (
+                    <video src={hero.video} poster={hero.image.src} autoplay muted loop playsinline preload="auto" aria-hidden="true"
+                        style={`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${hero.videoPosition ?? '50% 50%'};`}></video>
+                )}
             </figure>
         </section>
 
@@ -164,7 +168,7 @@ if (page.waitForHeroImage) bodyAttrs['data-hero-image'] = hero.image.src;
 
         <section class="next-project-section fade-in-section">
             <div class="w-layout-blockcontainer global-wrapper w-container">
-                <a href={next.href} class="next-project-link">
+                <a href={next.href} class="next-project-link" data-preview={next.image} data-preview-position={next.imagePosition}>
                     <span class="next-label">{page.nextLabel ?? 'Next Project'}</span>
                     <h2 class="next-title">{next.title}</h2>
                 </a>

@@ -469,20 +469,7 @@ function loadFooter() {
             ScrollTrigger.refresh();
         }
 
-        // 3. Initialize Formspree AJAX
-        if (!document.getElementById('formspree-sdk')) {
-            const script = document.createElement('script');
-            script.id = 'formspree-sdk';
-            script.src = "https://unpkg.com/@formspree/ajax@1";
-            script.defer = true;
-            script.onload = () => {
-                window.formspree = window.formspree || function () { (window.formspree.q = window.formspree.q || []).push(arguments); };
-                window.formspree('initForm', { formElement: '#wf-form-Email-Form', formId: 'xqenneyy' });
-            };
-            document.body.appendChild(script);
-        } else if (window.formspree) {
-            window.formspree('initForm', { formElement: '#wf-form-Email-Form', formId: 'xqenneyy' });
-        }
+        // 3. The contact form itself is handled on every page by interactions.js
     });
     return Promise.resolve();
 }
@@ -667,7 +654,7 @@ function initPageTransitions() {
 
     // [OPTIMIZATION] Smart Hover Prefetching (Membuat Pindah Halaman Terasa Instan)
     const prefetchedUrls = new Set();
-    document.addEventListener('mouseover', (e) => {
+    const prefetch = (e) => {
         const link = e.target.closest('a');
         if (link && link.href) {
             const url = link.href;
@@ -680,12 +667,14 @@ function initPageTransitions() {
                 prefetchedUrls.add(url); // Tandai agar tidak di-download dua kali
             }
         }
-    }, { passive: true });
+    };
+    document.addEventListener('mouseover', prefetch, { passive: true });
+    document.addEventListener('touchstart', prefetch, { passive: true }); // phones have no hover
 
     // Animasi Keluar (Exit) saat tautan diklik
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a');
-        if (!link) return;
+        if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // let "open in new tab" work
 
         const targetUrl = link.getAttribute('href');
         const isExternal = targetUrl && targetUrl.startsWith('http') && !targetUrl.includes(window.location.hostname);
@@ -699,6 +688,8 @@ function initPageTransitions() {
 
         e.preventDefault();
 
+        // A project card hands its picture over to the case study (interactions.js); no curtain then.
+        if (window.mdkgMorph?.(link)) { window.location.href = targetUrl; return; }
 
         // [NEW] Narrative transition: if the clicked link (or an ancestor, e.g. a project
         // card) carries a data-accent-color, tint the overlay with it instead of always
@@ -706,6 +697,9 @@ function initPageTransitions() {
         // the next one. Falls back to the overlay's default black when no accent is set.
         const accentSource = link.closest('[data-accent-color]');
         overlay.style.backgroundColor = accentSource ? accentSource.dataset.accentColor : '';
+
+        // The next page opens with this same curtain sliding away (see BaseLayout.astro).
+        try { sessionStorage.setItem('mdkg-curtain', accentSource?.dataset.accentColor || '#000'); } catch { /* private mode */ }
 
         gsap.to(overlay, {
             y: "0%", duration: 0.5, ease: "power3.inOut",
@@ -884,6 +878,29 @@ function initObserverAnimations(context = document) {
         if (el.classList.contains('text-reveal')) prepareTextReveal(el);
         observer.observe(el);
     });
+
+    // Ordinary scrolling is covered by the observer above. When the page lands in the middle of a
+    // section taller than the screen (back button, a jump), the section's hidden state clips it to
+    // an edge that is off screen, the observer never fires and the visitor sees a blank area.
+    // This looks at the section's real position instead.
+    const waiting = new Set([...animatedElements].filter((el) => el.classList.contains('fade-in-section')
+        && !el.classList.contains('experience-item') && el.id !== 'latest-journal'));
+    let queued = false;
+    const revealByPosition = () => {
+        queued = false;
+        waiting.forEach((el) => {
+            if (el.classList.contains('is-visible')) { waiting.delete(el); return; }
+            const box = el.getBoundingClientRect();
+            if (!box.height || box.top > window.innerHeight * 0.75 || box.bottom < 0) return;
+            el.classList.add('is-visible');
+            markRevealDone(el);
+            observer.unobserve(el);
+            waiting.delete(el);
+        });
+        if (!waiting.size) window.removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(revealByPosition); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 /**
@@ -3570,6 +3587,7 @@ function initDataCounter() {
 // skewY tied to scroll velocity — removed per feedback, headlines now stay level.)
 // =========================================
 function initScrollTextDistortion() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Desktop-only: mobile's touch-driven scroll velocity spikes far higher and more
     // erratically than a mouse wheel's, which pushed this effect's per-frame `filter`
     // repaints hard enough to make the whole page feel heavy/laggy from the hero down,

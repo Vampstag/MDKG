@@ -1,0 +1,26 @@
+---
+// A 3D mockup slot. The owner makes the scene; saving it at public/<dir>/<file> fills the slot on
+// the next build. Until then a dashed placeholder shows in `npm run dev`, so the layout can be
+// judged; the published site leaves the whole block out (.aw-scene-none in WebCaseStudyStyles).
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { dir: string; file: string; label: string; alt: string; ratio?: string; credit?: string }
+const { dir, file, label, alt, ratio = '16 / 10', credit } = Astro.props;
+const url = `${dir.replace(/\/$/, '')}/${file}`;
+const exists = fs.existsSync(path.join(process.cwd(), 'public', url));
+---
+{!exists && import.meta.env.PROD ? <span class="aw-scene-none" hidden></span> : <figure class="aw-scene" style={`--ratio:${ratio}`}>
+    {exists
+        ? <img src={url} alt={alt} loading="lazy" decoding="async" />
+        : <div class="aw-scene-empty"><span>3D mockup slot</span><b>{label}</b><code>public{url}</code></div>}
+    {credit && <figcaption>{credit}</figcaption>}
+</figure>}
+<style is:inline>
+    .aw-scene { margin: 0; }
+    .aw-scene img { display: block; width: 100%; aspect-ratio: var(--ratio); object-fit: cover; }
+    .aw-scene-empty { aspect-ratio: var(--ratio); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; border: 1.5px dashed rgba(17,17,17,0.3); background: repeating-linear-gradient(45deg, rgba(17,17,17,0.025) 0 12px, transparent 12px 24px); font-family: var(--font-mono); color: #666; padding: 24px; }
+    .aw-scene-empty span { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .aw-scene-empty b { font-family: var(--font-primary); font-size: clamp(1.1rem, 2vw, 1.6rem); color: #111; font-weight: 600; }
+    .aw-scene-empty code { font-size: 11px; opacity: 0.7; word-break: break-all; }
+    .aw-scene figcaption { margin-top: 12px; font-family: var(--font-primary); font-size: 0.8rem; color: #999; }
+</style>

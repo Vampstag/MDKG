@@ -1,0 +1,197 @@
+---
+import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
+import WebCaseStudyStyles from '@/components/WebCaseStudyStyles.astro';
+import SceneSlot from '@/components/SceneSlot.astro';
+// PREVIEW DRAFT. Title, SEO, hero, sticky nav and "next project" come from
+// src/content/case-studies/bangun-asa.yaml. Copy source and open questions:
+// _raw/portfolio-research/02-case-study-bangun-asa.md. Lines in .cs-confirm wait on the owner.
+// Timeline from the bangun-asa-web repo: 48 commits, 24 Nov to 11 Dec 2026, all by Vampstag.
+// Clips are screen recordings of bangunasa.com (Chromium, 1440x900, H.264): autoplay loops
+// without controls, started on scroll by the script in WebCaseStudyStyles.
+const img = (f: string) => `/assets/images/project/bangun-asa/${f}`;
+const vid = (f: string) => `/assets/videos/project/bangun-asa/${f}`;
+---
+<CaseStudyLayout
+    slug="bangun-asa"
+    styles={["widget"]}
+    scripts={["draggable","custom","widget","caseStudy"]}
+>
+    <Fragment slot="head"><WebCaseStudyStyles /></Fragment>
+
+    <!-- Overview -->
+    <section id="overview" class="home-about-section section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="about-layout-grid">
+                    <div class="about-sidebar">
+                        <div class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
+                    </div>
+                    <div class="about-main-content">
+                        <div class="about-text-block">
+                            <p class="about-paragraph">
+                                Bangun Asa Konstruksi builds and renovates homes in East Java from offices in Tuban and Malang. Its pitch is openness: a written offer within three working days, a contract with drawings and a budget, and progress photos from site.
+                            </p>
+                            <p class="about-paragraph">
+                                I rebuilt its website in three weeks to show that openness, replacing an older PHP site. I designed it and wrote the code, including the 3D scenes and the editor panel the team uses to update it.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scene: 3D mockup slot (owner-made), filled by public/assets/images/project/bangun-asa/scene-hero.webp -->
+    <section id="scene" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <SceneSlot dir="/assets/images/project/bangun-asa" file="scene-hero.webp" label="Hero scene: laptop with the home page" alt="The Bangun Asa home page on a laptop" ratio="16 / 10" />
+            </div>
+        </div>
+    </section>
+
+
+    <section id="essence" class="section-margin fade-in-section reveal-no-clip" style="position: relative; overflow: visible;">
+        <div class="w-layout-blockcontainer global-wrapper w-container" style="position: relative;">
+            <div class="global-padding" style="position: relative;">
+                <blockquote id="essence-quote" style="position: relative; z-index: 3; font-family: var(--font-primary); font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-align: center; max-width: 18ch; margin: 0 auto; color: #111;">
+                    “Show the process, not just the finished house.”
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach: no section headings, each block has its own rhythm -->
+    <section id="solution" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 5; --as: end;"><p class="about-paragraph ed-text">Most contractor sites stop at the finished facade. Here the eight steps between a first call and a handover carry the page, and each one drives a 3D scene built in code.</p></div>
+                    <div class="ed-col" style="--c: 5 / 13;"><div class="aw-frame aw-frame--web aw-frame--desktop"><video class="aw-loop" src={vid('services-3d.mp4')} poster={img('poster-services-3d.webp')} muted loop playsinline preload="none" aria-label="Recording: the services section, where the live 3D house changes from new build to renovation"></video></div></div>
+                </div>
+
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 9;"><div class="aw-frame aw-frame--web aw-frame--desktop"><video class="aw-loop" src={vid('archive.mp4')} poster={img('poster-archive.webp')} muted loop playsinline preload="none" aria-label="Recording: filtering the project archive to renovations and switching to grid view"></video></div></div>
+                    <div class="ed-col" style="--c: 9 / 13; --as: end;"><p class="about-paragraph ed-text">Nineteen projects, each a construction log with dimensions, months taken and captions from foundation to finishing.</p></div>
+                </div>
+
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 13;"><div class="aw-flush aw-flush--2"><div class="aw-frame aw-frame--web aw-frame--desktop"><img src={img('project-detail.webp')} alt="A project page with specifications and a 'build something similar' button" loading="lazy" decoding="async"></div><div class="aw-frame aw-frame--web aw-frame--desktop"><img src={img('project-lightbox.webp')} alt="The construction photo log in a zoomable lightbox" loading="lazy" decoding="async"></div></div></div>
+                </div>
+
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 10;"><p class="ed-statement">Clients decide on WhatsApp, so the site hands them over with the message already written.</p></div>
+                    <div class="ed-col" style="--c: 1 / 9;"><div class="aw-frame aw-frame--web aw-frame--desktop"><img src={img('quote-form.webp')} alt="The quote form that hands off to WhatsApp" loading="lazy" decoding="async"></div></div>
+                    <div class="ed-col" style="--c: 9 / 12; --as: end;"><div class="aw-frame aw-frame--web aw-frame--mobile"><img src={img('mobile-whatsapp.webp')} alt="The staff picker opening as a bottom sheet on a phone" loading="lazy" decoding="async"></div></div>
+                    <div class="ed-col" style="--c: 1 / 6;"><p class="about-paragraph ed-text">Every project has its own button that names the house. Each click is logged by where it happened, and ad pixels wait for consent.</p></div>
+                </div>
+
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 13;"><div class="aw-flush aw-flush--2"><div class="aw-frame aw-frame--web aw-frame--desktop"><video class="aw-loop" src={vid('about-logo.mp4')} poster={img('poster-about-logo.webp')} muted loop playsinline preload="none" aria-label="Recording: the 3D logo on the About page following the pointer"></video></div><div class="aw-frame aw-frame--web aw-frame--desktop"><video class="aw-loop" src={vid('services-lite.mp4')} poster={img('poster-services-lite.webp')} muted loop playsinline preload="none" aria-label="Recording: the same services section in lite mode, with a recorded video in place of live 3D"></video></div></div></div>
+                    <div class="ed-col" style="--c: 1 / 6;"><p class="about-paragraph ed-text">The 3D follows the pointer and the scroll. On slow connections, low-memory phones or with reduced motion on, it gives way to short recorded videos. Project pages weigh between 0.2 and 1.1 MB.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design system: the client's own palette -->
+    <section id="system" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="ed-block">
+                    <div class="ed-col">
+                        <div class="aw-tile" style="background:#F7F6F3; color:#1A1A1A;">
+                            <p class="aw-type-specimen" style="font-family:'Inter Tight','Inter',sans-serif; font-weight:500; letter-spacing:-0.038em;">Membangun Asa<br>Menjadi Nyata</p>
+                            <p class="aw-type-meta">INTER TIGHT · 500 · TRACKING −0.038EM</p>
+                            <div class="aw-swatches">
+                                <div class="aw-swatch" style="background:#F7F6F3">PAPER<br>#F7F6F3</div>
+                                <div class="aw-swatch" style="background:#EFEDE8">PAPER 2<br>#EFEDE8</div>
+                                <div class="aw-swatch" style="background:#67655F; color:#fff">MUTE<br>#67655F</div>
+                                <div class="aw-swatch" style="background:#1A1A1A; color:#fff">INK<br>#1A1A1A</div>
+                                <div class="aw-swatch" style="background:#1B1918; color:#fff">DARK<br>#1B1918</div>
+                                <div class="aw-swatch" style="background:#C62828; color:#fff">RED<br>#C62828</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ed-col" style="--c: 1 / 9;"><div class="aw-frame aw-frame--web aw-frame--desktop"><video class="aw-loop" src={vid('slider.mp4')} poster={img('poster-slider.webp')} muted loop playsinline preload="none" aria-label="Recording: vertical scroll moving the pinned project slider sideways"></video></div></div>
+                    <div class="ed-col" style="--c: 9 / 13; --as: end;"><p class="about-paragraph ed-text">One typeface, one red, warm paper. The photos are the client's, so the interface stays quiet around them.</p></div>
+                    <div class="ed-col" style="--c: 3 / 11;"><div class="aw-phones"><div class="aw-frame aw-frame--web aw-frame--mobile"><img src={img('mobile-hero.webp')} alt="The home page on a phone" loading="lazy" decoding="async"></div><div class="aw-frame aw-frame--web aw-frame--mobile"><img src={img('mobile-work.webp')} alt="The swipeable project carousel on a phone" loading="lazy" decoding="async"></div><div class="aw-frame aw-frame--web aw-frame--mobile"><img src={img('mobile-whatsapp.webp')} alt="The WhatsApp staff picker on a phone" loading="lazy" decoding="async"></div></div></div>
+                    <div class="ed-col"><a class="ed-link" href="https://bangunasa.com/" target="_blank" rel="noopener noreferrer">Visit bangunasa.com ↗</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Whole home page, top to bottom, flat and full width; then the phones scene slot -->
+    <section id="scroll-through" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 6; --as: end;"><p class="about-paragraph ed-text">The whole home page, from the first screen to the footer, in one pass.</p></div>
+                    <div class="ed-col" style="--c: 1 / 13;"><div class="aw-frame aw-frame--web aw-frame--desktop"><video class="aw-loop" src={vid('web-scroll-full.mp4')} poster={img('poster-scroll-full.webp')} muted loop playsinline preload="none" aria-label="Recording: the home page scrolled from top to bottom"></video></div></div>
+                </div>
+                <div class="ed-block">
+                    <div class="ed-col" style="--c: 1 / 13;"><SceneSlot dir="/assets/images/project/bangun-asa" file="scene-phones.webp" label="Phones scene: two key screens" alt="The Bangun Asa website on two phones" ratio="16 / 10" /></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights -->
+    <section id="key-takeaways" class="home-about-section section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="about-layout-grid">
+                    <div class="about-sidebar">
+                        <div class="section-headline-text text-3xl text-weight-semibold text-color-black-900 text-reveal">Key Insights</div>
+                    </div>
+                    <div class="about-main-content">
+                        <div class="about-text-block" style="display: flex; flex-direction: column; margin-top: 0;">
+                            <div class="aw-insight">
+                                <h4>Transparency Needs an Interface</h4>
+                                <p class="about-paragraph" style="margin-bottom: 0;">Showing the steps, the dimensions and the legal documents made "we are open" something a visitor could check.</p>
+                            </div>
+                            <div class="aw-insight">
+                                <h4>Plain Photos Work as Records</h4>
+                                <p class="about-paragraph" style="margin-bottom: 0;">With dates and captions, unpolished site photos read as evidence instead of weak marketing.</p>
+                            </div>
+                            <div class="aw-insight">
+                                <h4>Write the First Message for Them</h4>
+                                <p class="about-paragraph" style="margin-bottom: 0;">The hardest part of reaching out is the first sentence, so the site writes it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credits -->
+    <section id="credits" class="section-margin fade-in-section">
+        <div class="w-layout-blockcontainer global-wrapper w-container">
+            <div class="global-padding">
+                <div class="credits-divider"></div>
+                <div class="section-headline-content-wrapper section-headline-margin">
+                    <div class="section-headline">
+                        <h2 class="section-headline-text headline-sm text-3xl text-weight-semibold text-color-black-900 text-reveal">Credits</h2>
+                    </div>
+                </div>
+                <div class="credits-grid">
+                    <div class="credits-group">
+                        <h3 class="credits-role">Design &amp; Development</h3>
+                        <ul class="credits-list"><li>M. Dimas K. G. <span>(MDKG)</span></li></ul>
+                    </div>
+                    <div class="credits-group">
+                        <h3 class="credits-role">Site Photography &amp; Footage</h3>
+                        <ul class="credits-list"><li>Bangun Asa team</li></ul>
+                    </div>
+                    <div class="credits-group">
+                        <h3 class="credits-role">Client</h3>
+                        <ul class="credits-list"><li>PT Bangun Asa Konstruksi <span>(Tuban &amp; Malang)</span></li></ul>
+                    </div>
+                </div>
+                <p class="ed-note">Framed screens are the website. Photos and footage inside them belong to Bangun Asa.</p>
+            </div>
+        </div>
+    </section>
+</CaseStudyLayout>

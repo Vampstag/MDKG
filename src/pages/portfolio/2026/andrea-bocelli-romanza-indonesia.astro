@@ -2,6 +2,11 @@
 import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
 // Title, SEO, hero, sticky nav and "next project" come from
 // src/content/case-studies/andrea-bocelli-romanza-indonesia.yaml. This file holds the page's own sections.
+
+// The films, their titles, the behind-the-scenes photos and the voice-over are not in the project yet.
+// Fill in every {{PLACEHOLDER}}, add the files, then set this to true, unhide the two sections in the
+// YAML and set linked there.
+const ready = false;
 ---
 <CaseStudyLayout
     slug="andrea-bocelli-romanza-indonesia"
@@ -67,7 +72,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                         <div class="section-headline-text headline-lg text-3xl text-weight-semibold text-color-black-900 text-reveal">Overview</div>
                     </div>
                     <div class="about-main-content">
-                        <div class="audio-narrator-wrapper">
+                        {ready && (<div class="audio-narrator-wrapper">
                             <div class="audio-label">Listen to Project</div>
                             <div class="audio-player-container">
                                 <audio id="audio-narrator" preload="metadata">
@@ -85,7 +90,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                                 <div class="audio-time-total">0:00</div>
                                 <button class="audio-control-btn speed-btn">1x</button>
                             </div>
-                        </div>
+                        </div>)}
 
                         <div class="about-text-block">
                             <p class="about-paragraph">
@@ -133,7 +138,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                         <p class="sol-desc sol-desc--lead">Video and motion for Shoemaker Live's Instagram, 8 OOH screens, and the press conference at JIEXPO.</p>
                         <p class="sol-desc sol-desc--caption">All of it in one premium language.</p>
                     </div>
-                    <div class="approach-editorial-item approach-editorial-film">
+                    {ready && (<div class="approach-editorial-item approach-editorial-film">
                             <div class="approach-slider swiper"><div class="swiper-wrapper"><div class="swiper-slide">
                             <div class="video-player-wrapper approach-hero-film">
                                 <video class="video-element" playsinline="" loop="" muted="" preload="metadata"><source src="/assets/videos/project/andrea-bocelli-romanza-indonesia/{{APPROACH_HERO_FILM_VIDEO_FILENAME}}" type="video/mp4"></video>
@@ -151,12 +156,12 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                                     <button type="button" class="approach-nav approach-nav-next" aria-label="Next video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
                                 </div>
                             </div>
-                    </div>
+                    </div>)}
                     <div class="approach-editorial-item approach-editorial-text approach-editorial-text--reels">
                         <p class="sol-desc sol-desc--lead">Our team's first project at this scale, with many stakeholders and a tight timeline.</p>
                         <p class="sol-desc sol-desc--caption">Refined for a 30-year legacy, charged with the anticipation of the night.</p>
                     </div>
-                    <div class="approach-editorial-item approach-editorial-reels">
+                    {ready && (<div class="approach-editorial-item approach-editorial-reels">
                             <div class="swiper teaser-story-slider">
                                 <div class="swiper-wrapper">
                                     <div class="swiper-slide">
@@ -182,14 +187,14 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                                 </div>
                                 <div class="teaser-story-pagination swiper-pagination"></div>
                             </div>
-                    </div>
+                    </div>)}
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 7. Selected Outputs (Bento Grid) — mix content from both venues; add data-venue captions if useful -->
-    <section id="outputs" class="section-margin fade-in-section">
+    {ready && (<section id="outputs" class="section-margin fade-in-section">
         <div class="w-layout-blockcontainer global-wrapper w-container">
             <div class="global-padding">
                 <div class="section-headline-content-wrapper section-headline-margin">
@@ -260,7 +265,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                 </div>
             </div>
         </div>
-    </section>
+    </section>)}
 
     <!-- 8. The Impact — only public platform metrics; a live-event/legacy-artist project like this may
          have no meaningful "views" metric at all — consider replacing this whole section with something
@@ -296,7 +301,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
     </section>
 
     <!-- 9. Process & Craft -->
-    <section id="process" class="section-margin fade-in-section">
+    {ready && (<section id="process" class="section-margin fade-in-section">
         <div class="w-layout-blockcontainer global-wrapper w-container">
             <div class="global-padding">
                 <div class="section-headlne-content-wrapper section-headline-margin">
@@ -357,7 +362,7 @@ import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
                 </div>
             </div>
         </div>
-    </section>
+    </section>)}
 
     <!-- Testimonial section removed — no verified quote available yet. Re-add using
          the pattern from _template-case-study.html once a real testimonial exists;

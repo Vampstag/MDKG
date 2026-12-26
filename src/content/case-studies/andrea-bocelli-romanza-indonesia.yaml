@@ -6,7 +6,7 @@
 id: 9
 year: "2026"
 listed: true
-linked: true
+linked: false
 card:
   title: Andrea Bocelli World Tour
   category: Post Production · Motion Design
@@ -53,10 +53,12 @@ page:
       label: Creative Approach
     - id: outputs
       label: Selected Outputs
+      hidden: true
     - id: impact
       label: The Impact
     - id: process
       label: Process
+      hidden: true
     - id: key-takeaways
       label: Insights
     - id: credits

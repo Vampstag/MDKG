@@ -2,9 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+// The hero (3D title, arc of clips, opening into the showreel) lives in styles/home-hero.css and
+// scripts/home-hero.js, home-arc.js and home-title.js.
+import { getCollection } from 'astro:content';
+import { caseStudyPath } from '../lib/caseStudies';
+import heroCss from '../styles/home-hero.css?url';
+
+const all = await getCollection('caseStudies');
+const get = (id: string) => all.find((e) => e.id === id)!;
+const link = (id: string) => caseStudyPath(get(id));
+const A = '/assets/home-hero/', I = '/assets/images/project/';
+const cards = [
+    ['teaser2', 'torch-x-gundam'], ['nura', 'torch-prestachill'], [I + 'torch-main-cantik/model-card-cover.webp', 'torch-main-cantik'],
+    ['btd', 'torch-x-gundam'], ['menu', 'tsukamie'], ['street', 'torch-prestachill'], [I + 'pink-roulette/card-pink-roulette.jpg', 'pink-roulette'],
+    ['launch', 'torch-x-gundam'], ['bag', 'torch-prestachill'], ['fit', 'torch-prestachill'], ['asmr', 'torch-prestachill'], ['hyper', 'torch-prestachill'],
+].map(([src, id]) => ({ src, id, clip: !src.startsWith('/'), name: get(id).data.card.title, role: get(id).data.card.category.replaceAll(' · ', ', ') }));
 ---
 <BaseLayout
-    bodyAttrs={{"class":"body-2"}}
+    bodyAttrs={{"class":"body-2 x"}}
     styles={["widget"]}
     scripts={["draggable","three","custom","widget"]}
 >
@@ -33,6 +48,7 @@ import Footer from '../components/Footer.astro';
     </Fragment>
 
     <Fragment slot="head">
+        <link rel="stylesheet" href={heroCss}>
         <!-- Mobile Premium Feel: Menyesuaikan warna toolbar browser dengan background website -->
             <meta name="theme-color" content="#ffffff">
             <meta name="ms-application-navbutton-color" content="#ffffff">
@@ -339,89 +355,27 @@ import Footer from '../components/Footer.astro';
             <main class="body-wrapper">
                 <!-- navbar will be injected here via fetch -->
                 <div id="navbar-container"><Navbar /></div>
-                <section id="top" class="hero-playground-section section-margin">
-                    <div class="w-layout-blockcontainer global-wrapper w-container">
-                        <div class="hero-playground-container">
-
-                            <!-- LAYER 1: Static Text (Background) -->
-                            <div class="hero-static-layer">
-                                <!-- [NEW] 3D title canvas: initHero3DTitle() in script.js renders "Digital Creative"
-                                     as real extruded WebGL geometry here and hides the h1 below once it succeeds.
-                                     The h1 stays in the DOM as the accessible/SEO text and as the fallback for
-                                     browsers without WebGL support — see the try/catch guard in that function. -->
-                                <canvas id="hero-3d-title-canvas" class="hero-3d-title-canvas" aria-hidden="true"></canvas>
-                                <h1 class="hero-huge-title">
-                                    Digital<br>Creative
-                                </h1>
-                            </div>
-
-                            <!-- LAYER 2: Draggable Elements (Foreground) -->
-                            <div class="hero-drag-layer">
-
-                                <!-- Item 1: Chrome 3D sparkle, left side of the title — balances the one on
-                                     the right. Rendered by initHero3DSparkles() in script.js. -->
-                                <div class="drag-item sticker-icon sticker-icon--video">
-                                    <canvas class="sparkle-3d-canvas" data-sparkle-id="1" aria-hidden="true"></canvas>
-                                    <span class="sparkle-fallback">✦</span>
-                                </div>
-
-                                <!-- Item 2: Chrome 3D sparkle, right side of the title. Rendered by
-                                     initHero3DSparkles() in script.js. -->
-                                <div class="drag-item sticker-icon sticker-icon--pill">
-                                    <canvas class="sparkle-3d-canvas" data-sparkle-id="2" aria-hidden="true"></canvas>
-                                    <span class="sparkle-fallback">✦</span>
-                                </div>
-
-                            </div>
-
-                            <!-- Full-bleed curved video carousel: 15 real project clips arranged on a
-                                 gentle arc beneath the 3D title, auto-rotating slowly and drag/spin-able
-                                 by the visitor. Muted/looping proof-of-work, replacing the single
-                                 cursor/orbit reel. See initHeroCarousel() in script.js for the arc math,
-                                 autoplay-rotation, and drag-to-spin (with inertia) logic. -->
-                            <div class="hero-carousel" id="hero-carousel">
-                                <div class="hero-carousel__track" id="hero-carousel-track">
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/project/torch/campaign-launch.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/teaser-1.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-3.webp"><source data-src="/assets/videos/project/torch/teaser-2.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/project/torch/behind-the-design.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/project/torch/hyper.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/hero-card/Nura.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/hero-card/Bag-Theory-Eps-1.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/hero-card/Asmr-Packing.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/fit-check.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-3.webp"><source data-src="/assets/videos/project/torch/radar%20motion%20top%20funnel%20ad%20torch%20x%20gundam%20batch%202.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/project/torch/magazine%20flipped%20top%20funnel%20ad%20torch%20x%20gundam%20batch%202.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/project/torch/interview-prestachill.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/tsukamie/poster-reel-1.webp"><source data-src="/assets/videos/project/tsukamie/new-menu-bts.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/project/torch/campaign-launch.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/teaser-1.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-3.webp"><source data-src="/assets/videos/project/torch/teaser-2.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/project/torch/behind-the-design.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/project/torch/hyper.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-1.webp"><source data-src="/assets/videos/hero-card/Nura.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-4.webp"><source data-src="/assets/videos/hero-card/Bag-Theory-Eps-1.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster_bento-5.webp"><source data-src="/assets/videos/hero-card/Asmr-Packing.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/torch/poster-bento-2.webp"><source data-src="/assets/videos/project/torch/fit-check.mp4" type="video/mp4"></video></div>
-                                    <div class="hero-carousel__item"><video muted="" loop="" playsinline="" preload="none" poster="/assets/images/project/tsukamie/poster-reel-1.webp"><source data-src="/assets/videos/project/tsukamie/new-menu-bts.mp4" type="video/mp4"></video></div>
-                                </div>
-                                <!-- Transparent hit-target sitting above every card: some browsers reserve
-                                     the top portion of a playing <video> for native scrub/PiP gestures even
-                                     with pointer-events:none set on it, which was swallowing the drag-to-spin
-                                     gesture specifically over the top of the frontmost cards. This plain div
-                                     has no such special-cased behavior, so pointerdown always reaches it. -->
-                                <div class="hero-carousel__hit-layer" aria-hidden="true"></div>
-                            </div>
-
-                            <!-- Scroll cue: simple bouncing down-arrow, replaces the text label + drawn line. -->
-                            <div class="hero-scroll-cue" aria-hidden="true">
-                                <svg class="hero-scroll-cue-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M4 9L12 17L20 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <section class="x-hero" id="top">
+            <div class="x-pin">
+                <h1 class="x-title" aria-label="Digital Creative"><span class="line">Digital</span><br><span class="line">Creative</span></h1>
+                <i class="x-spark"></i><i class="x-spark"></i>
+                <div class="x-arc" role="group" aria-label="Selected clips. Drag, or use the arrow keys.">
+                    {cards.map((c) => (
+                        <a class="x-card" href={link(c.id)} data-name={c.name} data-role={c.role} aria-label={c.name} draggable="false">
+                            {c.clip
+                                ? <video muted loop playsinline preload="none" poster={`${A}${c.src}.jpg`} data-src={`${A}${c.src}.mp4`}></video>
+                                : <img src={c.src} alt="" sizes="360px" draggable="false">}
+                        </a>
+                    ))}
+                </div>
+                <canvas class="x-gl" aria-hidden="true"></canvas>
+                <p class="x-caption"><b></b><span></span></p>
+                <div class="x-reel">
+                    <video muted loop playsinline preload="none" poster={A + 'reel.jpg'} data-src={A + 'reel.mp4'}></video>
+                    <button class="x-watch" type="button" data-full="/assets/videos/project/torch/showreel_torchxgundam.webm">Watch Showreel</button>
+                </div>
+            </div>
+        </section>
                 <!-- [NEW] Content Reveal Wrapper: rises over the pinned hero as one block while
                      scrolling, instead of scrolling away flat. See #content-reveal in style.css
                      for the sticky/z-index mechanics; the radius+shadow here is what sells the
@@ -502,37 +456,7 @@ import Footer from '../components/Footer.astro';
                         </div>
                     </div>
                 </section>
-                <!-- Full-bleed showreel: breaks out of the padded page column entirely (same
-                     viewport-relative-width technique as the hero carousel) so it reads as a
-                     genuine edge-to-edge cinematic strip, not a boxed card. Scroll-driven reveal
-                     (clip-path opening + slight parallax scale via GSAP ScrollTrigger, see
-                     initAboutShowreelReveal in script.js) gives it a premium "unveiling" motion
-                     as it enters the viewport, instead of just fading in like a normal section. -->
-                <section class="about-showreel-section fade-in-section reveal-no-clip">
-                    <div class="about-showreel-wrapper" id="about-intro-magnetic">
-                        <button type="button" class="about-showreel-player" id="about-intro-watch-trigger" aria-label="Watch full showreel">
-                            <!-- Lazy: poster (~0.5MB) and the 6MB webm are only fetched once the strip
-                                 nears the viewport (initAboutIntroPlayer in script.js). Autoplay here
-                                 used to start the full download during the preloader. -->
-                            <video class="about-showreel-video" loop="" muted="" playsinline="" preload="none" data-poster="/assets/images/project/torch/poster_showreel_torchxgundam.webp">
-                                <source data-src="/assets/videos/project/torch/showreel_torchxgundam.webm" type="video/webm">
-                            </video>
-                            <div class="about-showreel-scrim"></div>
-                            <div class="about-intro-watch-label">
-                                <span class="about-intro-watch-label__icon">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-                                </span>
-                                Watch Showreel
-                            </div>
-                            <!-- Plain transparent div sitting above the video, matching the hero carousel's
-                                 own hit-layer fix: some browsers reserve part of a playing <video> for
-                                 native scrub/PiP gesture handling even with pointer-events:none set on it,
-                                 which was swallowing mousemove before it ever reached the button. A
-                                 non-media element has no such special casing. -->
-                            <div class="about-intro-hit-layer" aria-hidden="true"></div>
-                        </button>
-                    </div>
-                </section>
+                
                 <section id="latest-work" class="latest-work-section section-margin fade-in-section">
                     <div class="w-layout-blockcontainer global-wrapper w-container">
                         <div class="global-padding">
@@ -595,7 +519,7 @@ import Footer from '../components/Footer.astro';
                                         <div class="work-card__overlay">
                                             <div class="work-card__metrics">
                                             <div class="metric-tag">1.82M Organic Views</div>
-                                            <div class="metric-tag">4.7K+ Interactions</div>
+                                            <div class="metric-tag">340K Teaser Views</div>
                                             </div>
                                         </div>
                                     </div>
@@ -880,4 +804,7 @@ import Footer from '../components/Footer.astro';
                 });
             </script>
     </main>
+    <script>
+        import '../scripts/home-hero.js';
+    </script>
 </BaseLayout>

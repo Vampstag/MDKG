@@ -57,6 +57,10 @@ const page = z.object({
             /** File name shown as a placeholder until the image is delivered. */
             placeholderFile: z.string().optional(),
         }),
+        /** Optional muted autoplay loop over the hero image; the image stays as poster and LCP. */
+        video: z.string().optional(),
+        /** CSS object-position for the hero video, e.g. "20% 50%" to keep its subject in the mobile 4:5 crop. */
+        videoPosition: z.string().optional(),
     }),
     /** The preloader waits for the hero image to load before revealing the page. */
     waitForHeroImage: z.boolean().optional(),

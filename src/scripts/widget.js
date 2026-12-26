@@ -144,7 +144,7 @@ class MdkgWidget {
         
         container.innerHTML = `
             <!-- Live Status Widget -->
-            <a href="${this.bookingLink}" target="_blank" class="mdkg-widget-status hover-trigger">
+            <a href="${this.bookingLink}" target="_blank" class="mdkg-widget-status hover-trigger" rel="noopener noreferrer">
                 <div class="mdkg-widget-header">
                     <span class="mdkg-widget-location">${this.locationText}</span>
                     <span class="mdkg-widget-clock">00:00:00</span>
@@ -177,7 +177,7 @@ class MdkgWidget {
                 <!-- [NEW] Hover Tooltip -->
                 <div class="mdkg-cover-tooltip">Now Playing</div>
                 
-                <div class="mdkg-player-icon">
+                <div class="mdkg-player-icon" role="button" tabindex="0" aria-label="Play or pause music">
                     <!-- Muted Icon -->
                     <svg class="mdkg-icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -205,7 +205,7 @@ class MdkgWidget {
                     </div>
                 </div>
                 <!-- Next Track Button -->
-                <div class="mdkg-next-btn" title="Next Track">
+                <div class="mdkg-next-btn" role="button" tabindex="0" aria-label="Next track" title="Next Track">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="5 4 15 12 5 20 5 4"></polygon>
                         <line x1="19" y1="5" x2="19" y2="19"></line>
@@ -218,7 +218,7 @@ class MdkgWidget {
                      button + a mobile nav button), so this is just a third instance, no JS
                      changes needed. -->
                 <div class="mdkg-player-playlist-wrapper">
-                    <button type="button" class="nav-playlist-btn" title="Playlist" aria-expanded="false" aria-haspopup="listbox">
+                    <button type="button" class="nav-playlist-btn" title="Playlist" aria-label="Playlist" aria-expanded="false" aria-haspopup="listbox">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="8" y1="6" x2="21" y2="6"></line>
                             <line x1="8" y1="12" x2="21" y2="12"></line>

@@ -8,6 +8,7 @@
 import webflowCss from '../styles/webflow.css?url';
 import styleCss from '../styles/style.css?url';
 import widgetCss from '../styles/widget.css?url';
+import uxCss from '../styles/ux.css?url';
 import swiperCss from 'swiper/css/bundle?url';
 import SiteScripts from '../components/SiteScripts.astro';
 import type { ScriptName } from '../components/SiteScripts.astro';
@@ -63,6 +64,62 @@ const { htmlAttrs = { lang: 'en' }, bodyAttrs = {}, styles = [], scripts = [] } 
              style.css). Inline and before first paint so revealed content never flashes; if
              this or script.js fails, the page renders fully visible instead of blank. -->
         <script is:inline>document.documentElement.classList.add("js-reveal");</script>
+        <link rel="stylesheet" href={uxCss}>
+        <!-- The preloader plays once per visit. On later pages it is hidden (ux.css) and its
+             "done" signal fires as soon as the page is ready, so content starts right away.
+             The page's own preloader script still runs; its later signal is swallowed. -->
+        <script is:inline>
+            (() => {
+                let seen, color;
+                try {
+                    seen = sessionStorage.getItem('mdkg-seen');
+                    color = sessionStorage.getItem('mdkg-curtain');
+                    sessionStorage.removeItem('mdkg-curtain');
+                    sessionStorage.setItem('mdkg-seen', '1');
+                } catch { return; }
+                if (!seen) return;
+                const root = document.documentElement;
+                root.classList.add('is-return');
+                if (color) { root.classList.add('curtain-in'); root.style.setProperty('--curtain', color); }
+                let fired = false;
+                addEventListener('preloaderDone', (e) => { if (fired) e.stopImmediatePropagation(); fired = true; });
+                document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+                    window.lenis?.start();
+                    if (document.getElementById('preloader')) dispatchEvent(new CustomEvent('preloaderDone'));
+                })));
+            })();
+        </script>
+        <!-- Arriving from a project card: its picture fills the screen, then settles as the hero
+             (interactions.js sends it, ux.css styles it). Without support nothing here runs. -->
+        <script is:inline>
+            (() => {
+                let from;
+                try { from = JSON.parse(sessionStorage.getItem('mdkg-morph')); sessionStorage.removeItem('mdkg-morph'); } catch { return; }
+                if (!from) return;
+                const root = document.documentElement;
+                const rule = document.createElement('style'), wait = document.createElement('link');
+                rule.textContent = '@view-transition { navigation: auto; }';
+                wait.rel = 'expect'; wait.href = '#top'; wait.setAttribute('blocking', 'render'); // hold the first frame until the hero is parsed
+                document.head.append(rule, wait);
+                root.classList.add('morph-in', 'morph-live');
+                const done = () => { rule.remove(); root.classList.remove('morph-live'); };
+                addEventListener('pagereveal', ({ viewTransition: vt }) => {
+                    if (!vt) return done();
+                    const hero = document.querySelector('.ed-hero-media');
+                    if (!hero) { vt.skipTransition(); return done(); }
+                    const box = ([x, y, w, h]) => ({ transform: `translate(${x}px, ${y}px)`, width: `${w}px`, height: `${h}px` });
+                    vt.ready.then(() => {
+                        const r = hero.getBoundingClientRect();
+                        root.animate([
+                            { ...box(from), easing: 'cubic-bezier(.7, 0, .2, 1)' },
+                            { ...box([0, 0, root.clientWidth, innerHeight]), offset: .5, easing: 'cubic-bezier(.7, 0, .15, 1)' },
+                            box([r.left, r.top, r.width, r.height]),
+                        ], { duration: 1200, fill: 'both', pseudoElement: '::view-transition-group(case-hero)' });
+                    }).catch(() => {});
+                    vt.finished.finally(done);
+                }, { once: true });
+            })();
+        </script>
         {styles.includes('swiper') && <link rel="stylesheet" href={swiperCss}>}
         {styles.includes('widget') && <link rel="stylesheet" href={widgetCss}>}
 
@@ -70,7 +127,9 @@ const { htmlAttrs = { lang: 'en' }, bodyAttrs = {}, styles = [], scripts = [] } 
         <slot name="head" />
     </head>
     <body {...bodyAttrs}>
+        <a class="skip-link" href="#main">Skip to content</a>
         <slot />
+        <script is:inline>document.querySelector('main')?.setAttribute('id', 'main');</script>
 
         <SiteScripts scripts={scripts} />
     </body>

@@ -310,14 +310,14 @@ const projectsJson = JSON.stringify(await getPortfolioCards()).replace(/</g, '\\
                                             <div class="search-icon">
                                                 <svg width="100%" height="100%" viewBox="1.35 1.35 20.65 20.65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                                             </div>
-                                            <input type="text" id="portfolio-search" class="search-input" placeholder="Search projects...">
+                                            <input type="text" id="portfolio-search" class="search-input" aria-label="Search projects" placeholder="Search projects...">
                                             <div class="clear-icon">
                                                 <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                             </div>
                                         </div>
 
                                         <!-- Shows / hides the filter drawer below (accordion). -->
-                                        <button type="button" id="filter-toggle" class="filter-trigger" aria-expanded="false" aria-controls="portfolio-filter-drawer">
+                                        <button type="button" id="filter-toggle" class="filter-trigger" aria-label="Filter projects" aria-expanded="false" aria-controls="portfolio-filter-drawer">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="17" x2="20" y2="17"></line><circle cx="9" cy="7" r="2.2" fill="#f9f9f9"></circle><circle cx="15" cy="17" r="2.2" fill="#f9f9f9"></circle></svg>
                                             <span>Filter</span>
                                             <span class="filter-count" hidden=""></span>
@@ -338,7 +338,7 @@ const projectsJson = JSON.stringify(await getPortfolioCards()).replace(/</g, '\\
                                     <div id="portfolio-filter-drawer" class="portfolio-filter-drawer">
                                         <div class="portfolio-filter-drawer-inner">
                                             <div class="portfolio-filter-drawer-row">
-                                                <select id="filter-industry" class="custom-select">
+                                                <select id="filter-industry" aria-label="Industry" class="custom-select">
                                                     <option value="all">All Industries</option>
                                                     <option value="Beauty">Beauty</option>
                                                     <option value="Fashion">Fashion</option>
@@ -346,7 +346,7 @@ const projectsJson = JSON.stringify(await getPortfolioCards()).replace(/</g, '\\
                                                     <option value="F&amp;B">F&amp;B</option>
                                                     <option value="Live Event">Live Event</option>                                            </select>
 
-                                                <select id="filter-role" class="custom-select">
+                                                <select id="filter-role" aria-label="Role" class="custom-select">
                                                     <option value="all">All Services</option>
                                                     <option value="Art Direction">Art Direction</option>
                                                     <option value="Content Strategy">Content Strategy</option>
@@ -358,14 +358,14 @@ const projectsJson = JSON.stringify(await getPortfolioCards()).replace(/</g, '\\
                                                     <option value="Motion Design">Motion Design</option>
                                                 </select>
 
-                                                <select id="filter-year" class="custom-select">
+                                                <select id="filter-year" aria-label="Year" class="custom-select">
                                                     <option value="all">All Years</option>
                                                     <option value="2026">2026</option>
                                                     <option value="2025">2025</option>
                                                     <option value="2024">2024</option>
                                                 </select>
 
-                                                <select id="sort-projects" class="custom-select">
+                                                <select id="sort-projects" aria-label="Sort projects" class="custom-select">
                                                     <option value="latest">Latest</option>
                                                     <option value="oldest">Oldest</option>
                                                     <option value="az">A–Z</option>

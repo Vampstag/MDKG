@@ -1,0 +1,58 @@
+/* Comfort fixes that leave the design as it is. Loaded on every page after style.css. */
+
+/* Preloader once per visit (see BaseLayout.astro). Later pages open with the black curtain
+   sliding away, the same move the preloader ends with. */
+.is-return #preloader { display: none; }
+.is-return body.preloader-active { overflow: visible; }
+.curtain-in::after {
+    content: ''; position: fixed; inset: 0; z-index: 99999; pointer-events: none;
+    background: var(--curtain, #000); animation: curtain-out .7s cubic-bezier(.19, 1, .22, 1) .05s both;
+}
+@keyframes curtain-out { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Keyboard: a way past the menu, shown only when focused. */
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 100001; padding: 14px 18px; background: #111; color: #fff; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+
+/* Small controls keep their look but answer to a finger-sized area around them. */
+@media (pointer: coarse) {
+    .cs-share-btn, .audio-control-btn, .nav-playlist-btn, .mdkg-next-btn, .video-play-pause-btn, .video-fullscreen-btn,
+    .licenses-link-text, .portfolio-title-link { position: relative; }
+    :is(.cs-share-btn, .audio-control-btn, .nav-playlist-btn, .mdkg-next-btn, .video-play-pause-btn, .video-fullscreen-btn,
+    .licenses-link-text, .portfolio-title-link)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 40px); height: 44px; transform: translate(-50%, -50%); }
+}
+
+/* While someone fills in the contact form on a phone, the floating widget steps aside. */
+@media (max-width: 767px) {
+    body:has(#footer-container :is(input, select, textarea):focus) #mdkg-widget-container { opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .curtain-in::after { animation-duration: .01s; }
+    .footer-marquee-track { animation: none !important; }
+}
+
+/* Card to case study (interactions.js, BaseLayout.astro). The picture covers the screen half way,
+   which is where the old page is swapped for the new one. */
+.morph-in .ed-hero-media { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.morph-live .ed-hero-media { view-transition-name: case-hero; }
+::view-transition { pointer-events: none; }
+::view-transition-group(case-hero) { animation: none; overflow: clip; }
+::view-transition-old(case-hero), ::view-transition-new(case-hero) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+::view-transition-old(case-hero) { animation: none; }
+::view-transition-new(case-hero) { animation: morph-show .35s .45s ease both; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: morph-show 1ms .6s both; mix-blend-mode: normal; }
+@keyframes morph-show { from { opacity: 0; } }
+
+/* Menu line */
+.has-glide .navigation-link .line-below { visibility: hidden; }
+.nav-glide {
+    position: absolute; height: 2px; background: #000; scale: 0 1; pointer-events: none;
+    transition: left .45s cubic-bezier(.19, 1, .22, 1), width .45s cubic-bezier(.19, 1, .22, 1), scale .3s ease, background-color .4s ease;
+}
+.navbar.navbar-invert-top:not(.scrolled):not(.menu-open) .nav-glide { background: #fff; }
+
+/* The press effect replaces the browser's grey tap flash. */
+.x-card, .work-card, .blog-main-wrapper a, .next-project-link, .btn-submit, .premium-soft-cta-btn, .back-to-top,
+.button-normal-black-wrapper-2, .button-normal-white-wrapper-2 { -webkit-tap-highlight-color: transparent; }

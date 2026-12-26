@@ -1,0 +1,6 @@
+- Use Node.js 22.23.4 or newer before running `npm run dev` or `npm run build`.
+- Remove retired files from the server by hand, since deploys never delete anything.
+- Add `data-no-srcset` to any image whose `src` a script changes.
+- Export photos at the largest size they are shown; do not make smaller copies by hand.
+- Keep `is:inline` on page-specific `<style>` and `<script>` blocks.
+- Write `&#123;` and `&#125;` in page text for literal curly braces.

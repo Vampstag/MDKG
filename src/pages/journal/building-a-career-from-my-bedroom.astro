@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+---
+<BaseLayout
+    bodyAttrs={{"class":"body-2"}}
+    styles={["widget"]}
+    scripts={["custom"]}
+>
+    <Fragment slot="head-meta">
+        <title>Building a Career From My Bedroom | Journal | MDKG Portfolio</title>
+        <meta content="Finding a different way to work, grow, and build something of my own." name="description">
+        <meta content="Building a Career From My Bedroom | Journal | MDKG Portfolio" property="og:title">
+        <meta content="Finding a different way to work, grow, and build something of my own." property="og:description">
+        <!-- TODO: swap to the article photo once it exists -->
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" property="og:image">
+        <meta content="Building a Career From My Bedroom | Journal | MDKG Portfolio" property="twitter:title">
+        <meta content="Finding a different way to work, grow, and build something of my own." property="twitter:description">
+        <meta content="https://hellodimas.my.id/assets/images/open-graphimage.png" name="twitter:image">
+        <meta property="og:url" content="https://hellodimas.my.id/journal/building-a-career-from-my-bedroom">
+        <meta property="og:site_name" content="MDKG Portfolio">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="article">
+        <meta content="summary_large_image" name="twitter:card">
+
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://hellodimas.my.id/journal/building-a-career-from-my-bedroom">
+
+        <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Building a Career From My Bedroom",
+          "description": "Finding a different way to work, grow, and build something of my own.",
+          "image": "https://hellodimas.my.id/assets/images/open-graphimage.png",
+          "datePublished": "2026-12-22",
+          "author": {
+            "@type": "Person",
+            "name": "M. Dimas K. G.",
+            "url": "https://hellodimas.my.id"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "M. Dimas K. G."
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://hellodimas.my.id/journal/building-a-career-from-my-bedroom"
+          }
+        }
+        </script>
+        <script is:inline type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [{
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hellodimas.my.id"
+          },{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journal",
+            "item": "https://hellodimas.my.id/journal"
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Building a Career From My Bedroom",
+            "item": "https://hellodimas.my.id/journal/building-a-career-from-my-bedroom"
+          }]
+        }
+        </script>
+    </Fragment>
+
+    <main class="body-wrapper">
+        <!-- Navbar Injection -->
+        <div id="navbar-container"><Navbar /></div>
+
+        <!-- Back Button -->
+        <a href="../index.html#journal" class="back-to-journal" aria-label="Back to Home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span class="back-text">Back</span>
+        </a>
+
+        <section class="section-margin fade-in-section">
+            <div class="w-layout-blockcontainer global-wrapper w-container">
+                <div class="article-container">
+
+                    <header class="article-header cs-anim-el" style="opacity: 0;">
+                        <h1 class="article-title">Building a Career From My Bedroom</h1>
+                        <div class="article-author-block">
+                            <img src="/assets/images/home/dimas-profile-2.webp" alt="M. Dimas K. G." class="article-author-avatar" width="32" height="32" onerror="this.style.display='none'">
+                            <span class="article-author-name">M. Dimas K. G.</span>
+                        </div>
+                        <div class="article-meta">
+                            <span>December 22, 2026</span>
+                            <span>•</span>
+                            <span>2 Min Read</span>
+                        </div>
+                    </header>
+
+                    <!-- Hero Image: photo pending. When it is ready, add it here like the other
+                         articles (and the preload link + og:image/twitter:image in the head):
+                    <div class="article-hero-image cs-anim-el" style="opacity: 0; margin-bottom: 16px;">
+                        <img src="/assets/images/journal/poster-journal-5.jpg" alt="" title="Building a Career From My Bedroom" width="1600" height="900">
+                    </div>
+                    -->
+
+                    <div class="article-content cs-anim-el" style="opacity: 0; margin-top: 60px;">
+                        <p class="lead-paragraph">Finding a different way to work, grow, and build something of my own.</p>
+
+                        <p>After my time at Observ, I found myself moving toward a different way of working. I stepped away from the traditional studio environment and shifted my focus to remote contract work while continuing to take on freelance projects.</p>
+
+                        <p>Most of my work now happens from my own room, collaborating remotely and working on projects beyond my local market. It's a different environment from what I was used to, but one that gives me more room to explore, take responsibility, and manage my own direction.</p>
+
+                        <p>Working independently comes with its own challenges. There's no office to return to, no team sitting beside you, and no clear boundary between work and personal time. Staying productive, managing multiple projects, and maintaining consistency become responsibilities of their own.</p>
+
+                        <p>But I've come to appreciate the flexibility and independence this way of working offers. It has also changed how I think about career growth. Progress doesn't always have to follow a conventional path or happen within a particular organization.</p>
+
+                        <p>I'm still figuring things out, learning through different projects, and finding a rhythm that works for me. For now, I'm enjoying this chapter and seeing where it takes me.<span class="end-mark">◼</span></p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Injection -->
+        <div id="footer-container"><Footer /></div>
+    </main>
+
+    <script is:inline>
+        // Auto trigger fade-in elements sequentially (matches portfolio UX)
+        document.addEventListener('DOMContentLoaded', () => {
+            const initAnim = () => {
+                if (typeof gsap === 'undefined') { setTimeout(initAnim, 50); return; }
+                gsap.fromTo('.cs-anim-el', { y: 30, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.15, ease: "power2.out", delay: 0.1 });
+            };
+            initAnim();
+        });
+    </script>
+</BaseLayout>
