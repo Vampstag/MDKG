@@ -688,9 +688,6 @@ function initPageTransitions() {
 
         e.preventDefault();
 
-        // A project card hands its picture over to the case study (interactions.js); no curtain then.
-        if (window.mdkgMorph?.(link)) { window.location.href = targetUrl; return; }
-
         // [NEW] Narrative transition: if the clicked link (or an ancestor, e.g. a project
         // card) carries a data-accent-color, tint the overlay with it instead of always
         // using plain black — the outgoing page's own color briefly "carries through" to

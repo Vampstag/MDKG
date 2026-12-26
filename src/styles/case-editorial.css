@@ -76,7 +76,7 @@ html body .cs-ed #impact.data-validation-section { background-color: var(--ink) 
 .cs-ed .cs-testimonial-attribution { justify-content: flex-start; text-align: left; }
 
 /* ---- Next project: the title at display size. */
-.cs-ed .next-title { font-size: clamp(3.5rem, 11vw, 12rem); font-weight: 500; letter-spacing: -.06em; line-height: .88; }
+.cs-ed .next-title { font-size: clamp(2.25rem, 11vw, 12rem); font-weight: 500; letter-spacing: -.06em; line-height: .88; }
 
 @media (max-width: 767px) {
     .cs-ed .ed-hero-tagline { grid-column: 1 / -1; }
@@ -120,3 +120,59 @@ html body .cs-ed #impact.data-validation-section { background-color: var(--ink) 
     .cs-ed .audio-player-container.is-sticky .play-pause-btn { width: 36px; height: 36px; }
     .cs-ed .audio-player-container.is-sticky .play-pause-btn svg { width: 14px; height: 14px; }
 }
+
+/* ==== Second pass: hero, process, testimonial, insights, credits ==== */
+
+/* Hero: the name on the left, the line about the work set against it on the right, its last line
+   level with the foot of the name; the facts run full width below. */
+@media (min-width: 992px) {
+    .cs-ed .ed-hero-inner {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); column-gap: 6vw; align-items: end;
+    }
+    .cs-ed .ed-hero-band, .cs-ed .ed-hero-lead { display: contents; }
+    .cs-ed .ed-hero-title { grid-column: 1; grid-row: 1; }
+    .cs-ed .ed-hero-tagline { grid-column: 2; grid-row: 1; max-width: none; padding-bottom: .35em; }
+    .cs-ed .ed-hero .cs-share-btn { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 18px; }
+    .cs-ed .ed-hero-meta { grid-column: 1 / -1; grid-row: 3; margin-top: clamp(56px, 9vh, 112px); }
+}
+
+/* Section numbers sit on their own line, flush left, even when the heading is split into words. */
+.cs-ed .section-headline-text::before { flex: 0 0 100%; width: 100%; text-align: left; }
+.cs-ed .section-headlne-content-wrapper.section-headline-margin { border-top: 1px solid var(--rule); padding-top: 20px; }
+
+/* Process & Craft: the photographs bare and larger. The ones either side of the current one rest
+   dimmed rather than blurred, and the arrows are quiet outlined circles. */
+.cs-ed .bits-slider .swiper-slide { filter: none; opacity: .32; transition: opacity .6s cubic-bezier(.19, 1, .22, 1); will-change: opacity; }
+.cs-ed .bits-slider .swiper-slide-active { opacity: 1; }
+@media (min-width: 992px) { .cs-ed .bits-slider .swiper-slide { width: clamp(320px, 32vw, 520px); } }
+.cs-ed .photo-card { padding: 0; background: none; border: 0; }
+.cs-ed .bits-slider .swiper-button-next, .cs-ed .bits-slider .swiper-button-prev {
+    width: 52px; height: 52px; background: transparent; color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.cs-ed .bits-slider .swiper-button-next:hover, .cs-ed .bits-slider .swiper-button-prev:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Testimonial: the words at display size, the person beside their picture underneath. */
+.cs-ed #testimonial .cs-testimonial-inner { max-width: none; padding: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
+.cs-ed #testimonial .cs-testimonial-icon { width: 28px; height: auto; margin-bottom: clamp(28px, 3vw, 48px); color: var(--ink); }
+.cs-ed #testimonial .cs-testimonial-quote { max-width: 24ch; font-size: clamp(1.9rem, 3.6vw, 3.75rem); font-weight: 400; line-height: 1.06; letter-spacing: -.04em; margin-bottom: clamp(36px, 4vw, 64px); }
+.cs-ed #testimonial .cs-testimonial-attribution {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 22px; row-gap: 3px; align-items: center; justify-items: start;
+}
+.cs-ed #testimonial .cs-testimonial-avatar-wrap { grid-row: 1 / span 3; }
+.cs-ed #testimonial .cs-testimonial-avatar { width: 56px; height: 56px; margin: 0; }
+.cs-ed #testimonial .cs-testimonial-brand-badge { height: 20px; right: -12px; bottom: -4px; padding: 3px 5px; border-color: var(--rule); }
+.cs-ed #testimonial .cs-testimonial-name { margin: 0; font-size: 16px; font-weight: 500; }
+.cs-ed #testimonial .cs-testimonial-role { font: 500 12px/1.3 Inter, sans-serif; letter-spacing: .01em; color: var(--ink); }
+.cs-ed #testimonial .cs-testimonial-translated { margin: 0; font-size: 12px; color: color-mix(in srgb, var(--ink) 50%, transparent); }
+
+/* Key insights: each one a short head at lead size over its line, between hairlines. */
+.cs-ed #key-takeaways .about-main-content h3 {
+    margin: 0 0 12px !important; font-size: clamp(1.35rem, 1.9vw, 2rem) !important; font-weight: 500 !important; line-height: 1.12 !important; letter-spacing: -.03em; color: var(--ink) !important;
+}
+.cs-ed #key-takeaways .about-main-content .about-paragraph { font-size: 16px; line-height: 1.55; max-width: 44ch; margin-left: 0; }
+
+/* Credits: legible, and only the section's own rule above them. */
+.cs-ed .credits-divider { display: none; }
+.cs-ed .credits-role { font: 500 12px/1.4 Inter, sans-serif; letter-spacing: .01em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 50%, transparent); }
+.cs-ed .credits-list { gap: 8px; }
+.cs-ed .credits-list li { font-size: 15px; line-height: 1.45; }

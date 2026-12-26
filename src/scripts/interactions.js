@@ -1,44 +1,12 @@
 // Small interactions shared by every page. They add motion to what is already there and change no
-// layout: card-to-case-study transition, press feedback, next project preview, picture reveals,
+// layout: press feedback, next project preview, picture reveals,
 // the sliding menu line, the contact button, the cursor, picture parallax and the hover reveal.
 // Styles are in src/styles/ux.css.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const EASE = 'cubic-bezier(.19, 1, .22, 1)';
 
-/* 1. Card to case study: the clicked picture grows to fill the screen and lands as the hero.
-   Runs only in browsers with cross-page view transitions; everywhere else script.js plays the
-   black curtain as before. The arriving half is in BaseLayout.astro. */
-const canMorph = !still && 'PageRevealEvent' in window && 'CSSViewTransitionRule' in window;
-let morphing = null;
-window.mdkgMorph = (link) => {
-    if (!canMorph || !/^\/portfolio\/\d{4}\//.test(link.pathname)) return false;
-    const card = link.closest('.x-card, .work-card, .blog-main-wrapper');
-    const picture = link.closest('.next-project-link') ? document.querySelector('.next-preview.is-visible')
-        : card?.matches('.x-card') ? card
-        : card?.querySelector('.portfolio-cycle-img.is-active, .work-card__image, img.paralax-image');
-    // A drifting picture (8. below) is drawn larger than its card: settle it first, so the morph
-    // starts from exactly the picture that was showing.
-    if (picture?.classList.contains('is-drift')) { picture.style.translate = '0 0'; picture.style.scale = '1'; picture.classList.remove('is-drift'); }
-    const r = picture?.getBoundingClientRect();
-    if (!r || r.width < 80 || r.height < 60 || r.bottom < 40 || r.top > innerHeight - 40) return false;
-    try { sessionStorage.setItem('mdkg-morph', JSON.stringify([r.left, r.top, r.width, r.height])); } catch { return false; }
-    const rule = document.createElement('style');
-    rule.textContent = '@view-transition { navigation: auto; }';
-    document.head.append(rule);
-    picture.style.viewTransitionName = 'case-hero';
-    morphing = { rule, picture };
-    return true;
-};
-// Coming back with the browser's back button can restore this page exactly as it was left.
-addEventListener('pageshow', (e) => {
-    if (!e.persisted || !morphing) return;
-    morphing.rule.remove();
-    morphing.picture.style.viewTransitionName = '';
-    morphing = null;
-});
-
-/* 2. Press feedback for touch, where hover effects never show. */
+/* 1. Press feedback for touch, where hover effects never show. */
 if (!still) {
     const PRESS = '.x-card, .work-card, .blog-main-wrapper .image-wrap, .next-project-link, .btn-submit, .premium-soft-cta-btn, '
         + '.button-normal-black-wrapper-2, .button-normal-white-wrapper-2, .back-to-top, .view-btn, .filter-trigger, .cs-share-btn';
@@ -67,7 +35,7 @@ if (!still) {
     addEventListener('pointercancel', () => { if (held) { clearTimeout(held.timer); release(); } });
 }
 
-/* 3. Next project: its picture follows the cursor sideways, always above the title or, when there is
+/* 2. Next project: its picture follows the cursor sideways, always above the title or, when there is
    no room there, below it. It never covers the words. */
 function nextPreview() {
     const link = document.querySelector('.next-project-link[data-preview]');
@@ -103,7 +71,7 @@ function nextPreview() {
     addEventListener('scroll', () => { if (on && !link.matches(':hover')) hide(); }, { passive: true });
 }
 
-/* 4. Case study pictures open from the bottom, once. The hidden state only exists inside a paused
+/* 3. Case study pictures open from the bottom, once. The hidden state only exists inside a paused
    animation, so a picture can never stay hidden if something here fails. */
 function pictureReveals() {
     if (still || !document.querySelector('.ed-hero')) return;
@@ -125,7 +93,7 @@ function pictureReveals() {
     });
 }
 
-/* 5. One line under the menu that slides between links and rests under the current page. */
+/* 4. One line under the menu that slides between links and rests under the current page. */
 function menuLine() {
     const nav = document.querySelector('.navbar .desktop.w-nav-menu');
     const links = nav && [...nav.querySelectorAll('.navigation-link')];
@@ -153,7 +121,7 @@ function menuLine() {
     document.fonts?.ready.then(() => to(current(), true));
 }
 
-/* 6. Contact form: sent in place on every page, and the button says what is happening.
+/* 5. Contact form: sent in place on every page, and the button says what is happening.
    Formspree loads when someone starts filling the form in. If it cannot load, the form still
    posts the ordinary way. */
 function contactForm() {
@@ -182,7 +150,7 @@ function contactForm() {
     });
 }
 
-/* 7. Cursor: a soft stroke that inverts what is under it trails the pointer like a comet: long when
+/* 6. Cursor: a soft stroke that inverts what is under it trails the pointer like a comet: long when
    it moves fast, a small point when it rests. Over links and buttons a ring joins it; over a card
    that can be opened ("View") or a clip in the hero carousel ("Drag") it gives way to a label.
    Mouse and trackpad only; the system pointer comes back over form fields. */
@@ -269,7 +237,7 @@ function cursor() {
     addEventListener('pointerup', () => el.classList.remove('is-down'));
 }
 
-/* 8. Pictures in cards drift a little slower than the page, so they read as a layer behind it.
+/* 7. Pictures in cards drift a little slower than the page, so they read as a layer behind it.
    The picture is drawn a touch larger and moved with the translate property, which composes with
    the hover zoom (transform) instead of fighting it. Cards rendered later (portfolio filters, the
    journal list) are picked up as they appear. */
@@ -306,7 +274,7 @@ function parallax() {
     window.lenis?.on?.('scroll', tick);
 }
 
-/* 9. Hovering a project or a journal entry: the picture eases in closer and the title rolls up to
+/* 8. Hovering a project or a journal entry: the picture eases in closer and the title rolls up to
    a fresh copy of itself. The title is split the first time it is hovered, so cards rendered
    later get it too. */
 function hoverReveal() {

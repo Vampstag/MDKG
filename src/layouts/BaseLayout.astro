@@ -92,54 +92,6 @@ const { htmlAttrs = { lang: 'en' }, bodyAttrs = {}, styles = [], scripts = [] } 
                 })));
             })();
         </script>
-        <!-- Arriving from a project card: its picture fills the screen, then settles as the hero
-             (interactions.js sends it, ux.css styles it). Without support nothing here runs. -->
-        <script is:inline>
-            (() => {
-                let from;
-                try { from = JSON.parse(sessionStorage.getItem('mdkg-morph')); sessionStorage.removeItem('mdkg-morph'); } catch { return; }
-                if (!from) return;
-                const root = document.documentElement;
-                const rule = document.createElement('style'), wait = document.createElement('link');
-                rule.textContent = '@view-transition { navigation: auto; }';
-                wait.rel = 'expect'; wait.href = '#top'; wait.setAttribute('blocking', 'render'); // hold the first frame until the hero is parsed
-                document.head.append(rule, wait);
-                root.classList.add('morph-in', 'morph-live');
-                const done = () => { rule.remove(); root.classList.remove('morph-live'); };
-                addEventListener('pagereveal', ({ viewTransition: vt }) => {
-                    if (!vt) return done();
-                    const hero = document.querySelector('.ed-hero-media');
-                    if (!hero) { vt.skipTransition(); return done(); }
-                    // Three beats, like a cut in motion graphics: the card bursts to the full screen and
-                    // brakes hard, holds for a breath, then drops into the hero with a fast middle and a
-                    // soft landing.
-                    const img = hero.querySelector('img');
-                    const ready = img && !img.complete ? img.decode().catch(() => {}) : Promise.resolve();
-                    const UP = 560, HOLD = 220, DOWN = 900, D = UP + HOLD + DOWN;
-                    vt.ready.then(() => {
-                        const r = hero.getBoundingClientRect();
-                        const box = ([x, y, w, h], s = 1) => ({ transform: `translate(${x + w * (1 - s) / 2}px, ${y + h * (1 - s) / 2}px)`, width: `${w * s}px`, height: `${h * s}px` });
-                        const full = [0, 0, root.clientWidth, innerHeight];
-                        const start = performance.now();
-                        root.animate([
-                            { ...box(from), offset: 0, easing: 'cubic-bezier(.16, 1, .3, 1)' },
-                            { ...box(full), offset: UP / D, easing: 'cubic-bezier(.4, 0, .6, 1)' },
-                            { ...box(full, 1.012), offset: (UP + HOLD) / D, easing: 'cubic-bezier(.87, 0, .13, 1)' },
-                            { ...box([r.left, r.top, r.width, r.height]), offset: 1 },
-                        ], { duration: D, fill: 'both', pseudoElement: '::view-transition-group(case-hero)' });
-                        // The new page goes in behind the picture once it covers the screen.
-                        root.animate({ opacity: [0, 1] }, { duration: 1, delay: UP, fill: 'both', pseudoElement: '::view-transition-new(root)' });
-                        // The card's picture turns into the hero's during the hold, so what drops into place
-                        // is already the real hero. A hero that is late fades in on arrival.
-                        ready.then(() => {
-                            const at = performance.now() - start, delay = Math.max(0, UP * .55 - at);
-                            root.animate({ opacity: [0, 1] }, { duration: at < UP + HOLD ? 360 : 260, delay, easing: 'ease-in-out', fill: 'both', pseudoElement: '::view-transition-new(case-hero)' });
-                        });
-                    }).catch(() => {});
-                    vt.finished.finally(done);
-                }, { once: true });
-            })();
-        </script>
         {styles.includes('swiper') && <link rel="stylesheet" href={swiperCss}>}
         {styles.includes('widget') && <link rel="stylesheet" href={widgetCss}>}
 

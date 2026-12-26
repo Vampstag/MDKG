@@ -33,20 +33,6 @@ main:focus { outline: none; }
     .footer-marquee-track { animation: none !important; }
 }
 
-/* Card to case study (interactions.js, BaseLayout.astro). The picture covers the screen half way,
-   which is where the old page is swapped for the new one. */
-.morph-in .ed-hero-media { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-.morph-live .ed-hero-media { view-transition-name: case-hero; }
-::view-transition { pointer-events: none; }
-::view-transition-group(case-hero) { animation: none; overflow: clip; }
-::view-transition-old(case-hero), ::view-transition-new(case-hero) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
-::view-transition-old(case-hero) { animation: none; }
-/* Both start hidden; BaseLayout.astro reveals them in time with the move. */
-::view-transition-new(case-hero) { animation: none; opacity: 0; }
-::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: none; opacity: 0; mix-blend-mode: normal; }
-@keyframes morph-show { from { opacity: 0; } }
-
 /* Menu line */
 .has-glide .navigation-link .line-below { visibility: hidden; }
 .nav-glide {
