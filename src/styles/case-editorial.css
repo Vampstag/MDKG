@@ -7,8 +7,9 @@
     counter-reset: cs;
 }
 /* The overview keeps its original design. */
-.cs-ed > :where(section:not(#overview)) .about-paragraph, .cs-ed .sol-desc, .cs-ed .bento-desc, .cs-ed .takeaway-text,
-.cs-ed .credits-list, .cs-ed .credits-list *, .cs-ed .data-label, .cs-ed .stat-label { color: var(--ink); }
+/* Only copy that sits on paper; the bento captions and stats sit on video and stay light. */
+.cs-ed > :where(section:not(#overview)) .about-paragraph, .cs-ed .sol-desc, .cs-ed .takeaway-text,
+.cs-ed .credits-list, .cs-ed .credits-list *, .cs-ed .data-label { color: var(--ink); }
 
 /* ---- Hero: the name as big as the screen allows, the line under it as a lead. */
 .cs-ed .ed-hero-title { font-size: clamp(3.25rem, min(10vw, 20vh), 11rem); font-weight: 500; letter-spacing: -.06em; line-height: .86; }
