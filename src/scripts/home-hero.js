@@ -65,6 +65,28 @@ const end = () => veil.classList.toggle('x-end', innerHeight + scrollY > documen
 addEventListener('scroll', end, { passive: true }); end();
 if (still) veil.style.setProperty('--fade', 1);
 
+// The ripple at the bottom of the screen (#x-warp): it breathes slowly at rest, and scrolling pulls
+// it harder and sets it flowing, then it settles. Only the noise and the pull strength change.
+const warp = document.getElementById('x-warp');
+if (warp && !still) {
+    const noise = warp.querySelector('feTurbulence'), pull = warp.querySelector('feDisplacementMap');
+    let y = scrollY, t = 0, s = 10, before = performance.now(), n = 0;
+    const flow = (now) => {
+        requestAnimationFrame(flow);
+        const dt = Math.min(.05, (now - before) / 1000); before = now;
+        const v = Math.abs(scrollY - y) / Math.max(dt, .001) / 1000; y = scrollY;
+        const busy = v > .05 || Math.abs(s - 10) > .5;
+        // At rest it only needs to change now and then; while scrolling, every frame.
+        if (!busy && ++n % 4) return;
+        if (document.hidden || veil.classList.contains('x-end')) return;
+        t += dt * (busy ? .6 + Math.min(3, v) : .25) * (busy ? 1 : 4);
+        s += (10 + Math.min(46, v * 22) - s) * .1;
+        noise.setAttribute('baseFrequency', `${(.004 + Math.sin(t * .9) * .0009).toFixed(5)} ${(.03 + Math.sin(t * .6) * .007).toFixed(5)}`);
+        pull.setAttribute('scale', s.toFixed(1));
+    };
+    requestAnimationFrame(flow);
+}
+
 // Full showreel with sound and controls, loaded only on request.
 watch.addEventListener('click', () => {
     const box = document.createElement('dialog');

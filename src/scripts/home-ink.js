@@ -28,31 +28,52 @@ void main() {
 }`;
 
 const TITLE = `precision highp float;
-uniform sampler2D text, field; uniform vec2 reach, spread; uniform vec3 color;
+uniform sampler2D text, field; uniform vec2 reach, spread, res; uniform vec3 color;
 varying vec2 uv;
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y);
+}
+// Paper fibre: a few octaves of value noise, stretched a little across, like the grain of a sheet.
+float fibre(vec2 p) { p.x *= .7; return vn(p) * .5 + vn(p * 2.03) * .26 + vn(p * 4.1) * .15 + vn(p * 8.3) * .09; }
 void main() {
     vec4 f = texture2D(field, uv);
     vec2 v = f.rg * 2. - 1.;
     float ink = clamp(f.b * 1.3, 0., 1.);
     float base = texture2D(text, uv).a;
     if (ink < .004) { gl_FragColor = vec4(color * base, base); return; }
-    // The type is pushed along the pointer's path, and a short smear keeps it joined to where it was.
-    vec2 at = uv - v * reach * ink;
-    float pushed = texture2D(text, at).a;
-    for (int i = 1; i < 10; i++) pushed = max(pushed, texture2D(text, uv - v * reach * ink * (1. - float(i) / 10.)).a);
-    // A soft blur of the pushed type, cut at a threshold: strokes that come close pool into one drop.
+    vec2 px = uv * res;
+    float n = fibre(px / 7.), grain = h(floor(px));
+    // Diffusion, not a copy: the type is averaged back along the pointer's path, so it thins as it
+    // travels instead of being dragged whole.
+    vec2 dir = v * reach * ink;
+    float smear = 0., wsum = 0.;
+    for (int i = 0; i < 10; i++) {
+        float t = float(i) / 9., w = 1. - t * .55;
+        smear += texture2D(text, uv - dir * t).a * w; wsum += w;
+    }
+    smear /= wsum;
+    // Bleed: the ink wicks outward by an uneven reach, longer where the fibres run.
     float soft = 0.;
     for (int i = 0; i < 12; i++) {
-        float a = float(i) * .5236;
-        soft += texture2D(text, at + vec2(cos(a), sin(a)) * spread * ink).a;
+        float a = float(i) * .5236 + n * 2.5, r = .55 + n * 1.1;
+        soft += texture2D(text, uv - dir * .45 + vec2(cos(a), sin(a)) * spread * ink * r).a;
     }
     soft /= 12.;
-    float wet = smoothstep(.3, .52, max(pushed * .92, soft * 1.35));
-    float a = mix(base, max(base * (1. - ink), wet), smoothstep(0., .25, ink));
+    float body = max(smear * 1.12, soft * 1.3);
+    // The fibres decide where the ink stops: a ragged edge, with a thin speckled fringe past it.
+    float thr = .36 + (n - .5) * .5 + (grain - .5) * .1;
+    float wet = smoothstep(thr - .05, thr + .05, body);
+    float fringe = smoothstep(thr - .24, thr - .05, body) * step(.5, grain) * .6;
+    // Pooling: dense where the ink is thick, a shade lighter where it is spread thin.
+    float tone = mix(.8, 1., smoothstep(.45, .9, body));
+    float inked = max(wet, fringe) * tone;
+    float a = mix(base, max(base * (1. - ink * .92), inked), smoothstep(0., .25, ink));
     gl_FragColor = vec4(color * a, a);
 }`;
 
-export function createInk(pin, title, words) {
+export function createInk(pin, title, words, color = [17 / 255, 17 / 255, 16 / 255]) {
     const canvas = document.createElement('canvas');
     canvas.className = 'x-ink';
     canvas.setAttribute('aria-hidden', 'true');
@@ -145,7 +166,6 @@ export function createInk(pin, title, words) {
     addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
     addEventListener('resize', () => { stale = true; });
     document.fonts.ready.then(() => { stale = true; });
-    const color = [17 / 255, 17 / 255, 16 / 255];
 
     const show = (yes) => {
         if (on === yes) return;
@@ -195,6 +215,7 @@ export function createInk(pin, title, words) {
         gl.uniform2f(titleProg.u.reach, size * .4 / box.w, size * .4 / box.h);
         gl.uniform2f(titleProg.u.spread, size * .1 / box.w, size * .1 / box.h);
         gl.uniform3fv(titleProg.u.color, color);
+        gl.uniform2f(titleProg.u.res, box.w, box.h);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         show(true);
     }

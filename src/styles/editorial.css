@@ -9,6 +9,11 @@
    blocks, which load after the site CSS. */
 
 :root {
+    /* Paper grain: a still noise tile blended into the paper colour itself (soft-light), so the
+       paper has tooth while photos and video, which sit on top, stay clean. */
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.8' intercept='-.9'/><feFuncG type='linear' slope='2.8' intercept='-.9'/><feFuncB type='linear' slope='2.8' intercept='-.9'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --grain-size: 120px;
+   
     --gutter: clamp(16px, 2.5vw, 40px);
     --paper: #f4f3ef;
     --ink: #111110;
@@ -47,4 +52,9 @@ html body .navbar.scrolled { background-color: var(--paper); border-bottom-color
 /* ---- Portfolio: three across on wide screens now that the grid runs the full width */
 @media (min-width: 1200px) {
     #portfolio-grid:not(.is-list) { grid-template-columns: repeat(3, 1fr); gap: 72px 24px; }
+}
+
+/* The grain lives in the paper's own background, never over pictures. */
+html body, #content-reveal, .footer-2, #essence, #impact, .data-validation-section, .next-project-section {
+    background-image: var(--grain) !important; background-size: var(--grain-size) !important; background-blend-mode: soft-light !important;
 }

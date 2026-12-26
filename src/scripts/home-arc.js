@@ -12,7 +12,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export function createArc(root, caption, titleBottom, still) {
     const items = [...root.children].map((el) => ({ el, video: el.querySelector('video') }));
-    const N = items.length, name = caption.querySelector('b'), role = caption.querySelector('span'), count = caption.querySelector('.x-count'), wrap = (d) => mod(d + N / 2, N) - N / 2;
+    const N = items.length, name = caption.querySelector('b'), role = caption.querySelector('span'), wrap = (d) => mod(d + N / 2, N) - N / 2;
     let W, H, top, u = 0, goal = 0, vel = 0, lean = 0, rest = 0, clock = 0, drag = null, moved = false, lead = -1, box;
     const size = () => { W = root.clientWidth; H = root.clientHeight; top = titleBottom(); };
     size();
@@ -54,7 +54,6 @@ export function createArc(root, caption, titleBottom, still) {
         const now = mod(Math.round(u), N);
         if (now !== lead) {
             lead = now; name.textContent = items[now].el.dataset.name; role.textContent = items[now].el.dataset.role;
-            if (count) count.textContent = `${String(now + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
             items.forEach((it, i) => { it.el.tabIndex = i === now ? 0 : -1; });
         }
         return box;

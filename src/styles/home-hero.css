@@ -15,10 +15,8 @@ body.x { --soft: #555; }
 .x-fly .x-hero { height: 300vh; }
 .x-pin { --top: clamp(96px, 12vh, 128px); --size: min(8.2vw, 18vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); color: var(--ink); }
 .x-fly .x-pin { position: sticky; top: 0; }
-/* Paper grain: fine, sharp and grey, laid on with soft-light so it textures the paper and the clips
-   without dimming them. A still tile, drawn once: it costs nothing per frame. */
-.x-pin::before { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: .5; mix-blend-mode: soft-light; background-size: 160px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-.6'/><feFuncG type='linear' slope='2.2' intercept='-.6'/><feFuncB type='linear' slope='2.2' intercept='-.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* The paper grain is part of the paper (editorial.css), so it never lies over the clips. */
+.x-pin { background-image: var(--grain); background-size: var(--grain-size); background-blend-mode: soft-light; }
 
 /* The title: two words in capitals, held apart at the edges, above the arc. Inter is variable, so
    the weight moves smoothly on the wght axis while the arc is flung (see home-hero.js). */
@@ -39,12 +37,16 @@ body.x { --soft: #555; }
 .x-fly .x-in .x-notes { opacity: 1; }
 
 /* The bottom edge of the screen dissolves, on the whole homepage: what scrolls up comes out of a
-   blur and sharpens as it rises. Six blurs, each twice as strong as the last, each masked to a band
+   ripple and a blur and sharpens as it rises. The ripple is .x-warp, below. Six blurs, each twice as strong as the last, each masked to a band
    that overlaps its neighbours, so the blur grows with no visible step. In the hero an eased fade
    into the paper (--fade) is laid over it too. Fixed and low, so it never reaches the content
    being read, and it fades out at the very end of the page so the footer stays sharp. */
 .x-veil { position: fixed; inset: auto 0 0; z-index: 850; height: clamp(88px, 14vh, 150px); pointer-events: none; transition: opacity .4s; }
-.x-veil i, .x-veil::after { position: absolute; inset: 0; }
+.x-veil i, .x-veil b, .x-veil::after { position: absolute; inset: 0; }
+/* The ripple under the blur (filter #x-warp in index.astro). Browsers that cannot use an SVG filter
+   as a backdrop filter simply skip it and keep the blur. */
+.x-warp-defs { position: absolute; width: 0; height: 0; }
+.x-veil .x-warp { inset: -20% 0 0; backdrop-filter: url(#x-warp); }
 .x-veil i { --a: calc(var(--k) * 12.5%); backdrop-filter: blur(var(--b));
     mask: linear-gradient(transparent var(--a), #000 calc(var(--a) + 12.5%), #000 calc(var(--a) + 25%), transparent calc(var(--a) + 37.5%));
     -webkit-mask: linear-gradient(transparent var(--a), #000 calc(var(--a) + 12.5%), #000 calc(var(--a) + 25%), transparent calc(var(--a) + 37.5%)); }
@@ -67,7 +69,6 @@ body.x { --soft: #555; }
 /* Outside the pinned frame, and fixed while the hero is pinned, so it sits above the veil. */
 .x-caption { position: absolute; z-index: 860; inset: auto 0 48px; text-align: center; pointer-events: none; color: var(--ink); }
 .x-caption b { display: block; font-weight: 500; }
-.x-count { display: block; margin-bottom: 4px; font-style: normal; color: var(--soft); font-variant-numeric: tabular-nums; }
 .x-caption span { color: var(--soft); font-size: inherit; }
 .x-fly .x-caption { position: fixed; }
 .x-reel { position: absolute; inset: 0; z-index: 5; background: #000; visibility: hidden; pointer-events: none; }

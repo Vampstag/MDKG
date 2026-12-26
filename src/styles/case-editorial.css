@@ -1,0 +1,75 @@
+/* Case studies, editorial pass. Loaded by CaseStudyLayout after the site CSS. Type plays at three
+   sizes (display, lead, body) instead of one, everything is set in ink rather than grey, the
+   sections are numbered, and the impact block turns to black so the page has a beat in it. */
+.cs-ed {
+    --ink: #111110; --paper: #f4f3ef; --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+    --body-copy-color: var(--ink); --body-copy-color-hover: var(--ink);
+    counter-reset: cs;
+}
+.cs-ed .about-paragraph, .cs-ed .sol-desc, .cs-ed .bento-desc, .cs-ed .takeaway-text,
+.cs-ed .credits-list, .cs-ed .credits-list *, .cs-ed .data-label, .cs-ed .stat-label { color: var(--ink); }
+
+/* ---- Hero: the name as big as the screen allows, the line under it as a lead. */
+.cs-ed .ed-hero-title { font-size: clamp(4rem, min(16vw, 30vh), 19rem); font-weight: 500; letter-spacing: -.065em; line-height: .84; }
+.cs-ed .ed-hero-band { margin-top: clamp(56px, 10vh, 140px); }
+.cs-ed .ed-hero-tagline { grid-column: 1 / span 3; max-width: 20ch; font-size: clamp(1.75rem, 3.4vw, 3.5rem); line-height: 1.02; letter-spacing: -.04em; }
+.cs-ed .ed-hero-meta { padding-top: 16px; border-top: 1px solid var(--rule); }
+.cs-ed .ed-hero-meta dt { font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .01em; color: var(--ink); opacity: 1; }
+.cs-ed .ed-hero-meta dd { font-size: 15px; color: var(--ink); }
+
+/* ---- Section heads: a number over each, and two sizes so the page has rhythm. */
+.cs-ed > section.section-margin:not(.next-project-section) { counter-increment: cs; }
+.cs-ed .section-headline-text.text-3xl.text-weight-semibold.text-color-black-900,
+.cs-ed .section-headline-text.headline-lg { font-size: clamp(3rem, 8vw, 9rem); font-weight: 500; letter-spacing: -.055em; line-height: .88; color: var(--ink); max-width: none; }
+.cs-ed .section-headline-text.headline-sm { font-size: clamp(2.5rem, 5vw, 5.5rem); }
+.cs-ed .about-sidebar .section-headline-text.text-3xl.text-weight-semibold.text-color-black-900 { font-size: clamp(2.25rem, 4vw, 4.25rem); }
+.cs-ed .section-headline-text::before {
+    content: '(' counter(cs, decimal-leading-zero) ')'; display: block; margin-bottom: clamp(14px, 1.6vw, 24px);
+    font: 500 12px/1 Inter, sans-serif; letter-spacing: .01em; color: var(--ink);
+}
+.cs-ed .section-headline-content-wrapper.section-headline-margin { border-top: 1px solid var(--rule); padding-top: 20px; }
+
+/* ---- Overview and the other sidebar sections: a big lead, then the body set narrow and offset. */
+.cs-ed .about-layout-grid { border-top: 1px solid var(--rule); padding-top: 20px; }
+.cs-ed .about-text-block > .about-paragraph:first-child,
+.cs-ed .about-main-content > .about-paragraph:first-child {
+    max-width: 30ch; margin-bottom: clamp(32px, 4vw, 64px);
+    font-size: clamp(1.5rem, 2.5vw, 2.75rem); font-weight: 400; line-height: 1.14; letter-spacing: -.035em;
+}
+.cs-ed .about-paragraph { font-size: 17px; line-height: 1.6; max-width: 46ch; }
+@media (min-width: 992px) {
+    .cs-ed .about-text-block > .about-paragraph:not(:first-child) { margin-left: 40%; }
+}
+
+/* ---- Creative approach: the lead lines get the lead size. */
+.cs-ed .sol-desc { font-size: 17px; line-height: 1.6; }
+.cs-ed .sol-desc--lead, .cs-ed .solution-video-content--right .sol-desc:first-child {
+    font-size: clamp(1.5rem, 2.4vw, 2.6rem); font-weight: 400; line-height: 1.14; letter-spacing: -.035em; max-width: 26ch;
+}
+
+/* ---- The essence line: left-set, display size, in ink. */
+.cs-ed #essence blockquote { text-align: left !important; max-width: 16ch !important; margin: 0 !important; font-weight: 500 !important; letter-spacing: -.055em !important; line-height: .95 !important; font-size: clamp(3rem, 8.5vw, 9.5rem) !important; }
+
+/* ---- Impact: a black spread with the numbers as big as the headline. */
+html body .cs-ed #impact.data-validation-section { background-color: var(--ink) !important; color: var(--paper); padding: clamp(72px, 9vw, 150px) 0; }
+.cs-ed #impact .section-headline-content-wrapper { align-items: flex-start !important; text-align: left !important; border-top-color: color-mix(in srgb, var(--paper) 20%, transparent); }
+.cs-ed #impact :is(.section-headline-text, .about-paragraph, .data-number, .data-label) { color: var(--paper) !important; }
+.cs-ed #impact .section-headline-text::before { color: var(--paper); }
+.cs-ed #impact .about-paragraph { font-size: clamp(1.25rem, 1.8vw, 1.75rem) !important; line-height: 1.25; letter-spacing: -.02em; max-width: 34ch !important; }
+.cs-ed #impact .data-grid { gap: 0 24px; margin-top: clamp(48px, 6vw, 96px); }
+.cs-ed #impact .data-item { text-align: left; align-items: flex-start; padding: 20px 0 0; border-top: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); background: none; }
+.cs-ed #impact .data-number { font-size: clamp(4rem, 9vw, 10rem); font-weight: 500; letter-spacing: -.06em; line-height: .9; }
+.cs-ed #impact .data-label { font: 500 12px/1.45 Inter, sans-serif; letter-spacing: .01em; text-transform: uppercase; margin-top: 14px; }
+
+/* ---- Testimonial: a pull quote at lead size, set left. */
+.cs-ed .cs-testimonial-inner { text-align: left; align-items: flex-start; max-width: none; }
+.cs-ed .cs-testimonial-quote { font-size: clamp(1.6rem, 2.8vw, 3rem); font-weight: 400; line-height: 1.12; letter-spacing: -.035em; color: var(--ink); max-width: 30ch; text-align: left; }
+.cs-ed .cs-testimonial-attribution { justify-content: flex-start; text-align: left; }
+
+/* ---- Next project: the title at display size. */
+.cs-ed .next-title { font-size: clamp(3.5rem, 11vw, 12rem); font-weight: 500; letter-spacing: -.06em; line-height: .88; }
+
+@media (max-width: 767px) {
+    .cs-ed .ed-hero-tagline { grid-column: 1 / -1; }
+    .cs-ed #impact .data-grid { gap: 40px; }
+}

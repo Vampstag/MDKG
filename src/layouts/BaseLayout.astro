@@ -110,30 +110,30 @@ const { htmlAttrs = { lang: 'en' }, bodyAttrs = {}, styles = [], scripts = [] } 
                     if (!vt) return done();
                     const hero = document.querySelector('.ed-hero-media');
                     if (!hero) { vt.skipTransition(); return done(); }
-                    // One unbroken move: the card's box passes through the full screen at the halfway
-                    // point without stopping there, on a curve through all three boxes.
+                    // Three beats, like a cut in motion graphics: the card bursts to the full screen and
+                    // brakes hard, holds for a breath, then drops into the hero with a fast middle and a
+                    // soft landing.
                     const img = hero.querySelector('img');
                     const ready = img && !img.complete ? img.decode().catch(() => {}) : Promise.resolve();
-                    const D = 1300, steps = 48;
-                    const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+                    const UP = 560, HOLD = 220, DOWN = 900, D = UP + HOLD + DOWN;
                     vt.ready.then(() => {
                         const r = hero.getBoundingClientRect();
-                        const a = from, f = [0, 0, root.clientWidth, innerHeight], b = [r.left, r.top, r.width, r.height];
-                        const frames = [];
-                        for (let i = 0; i <= steps; i++) {
-                            const s = ease(i / steps), l0 = 2 * (s - .5) * (s - 1), l1 = -4 * s * (s - 1), l2 = 2 * s * (s - .5);
-                            const [x, y, w, h] = a.map((v, k) => v * l0 + f[k] * l1 + b[k] * l2);
-                            frames.push({ transform: `translate(${x}px, ${y}px)`, width: `${w}px`, height: `${h}px` });
-                        }
+                        const box = ([x, y, w, h], s = 1) => ({ transform: `translate(${x + w * (1 - s) / 2}px, ${y + h * (1 - s) / 2}px)`, width: `${w * s}px`, height: `${h * s}px` });
+                        const full = [0, 0, root.clientWidth, innerHeight];
                         const start = performance.now();
-                        root.animate(frames, { duration: D, fill: 'both', pseudoElement: '::view-transition-group(case-hero)' });
-                        // The new page goes in behind the picture at the moment it covers the screen.
-                        root.animate({ opacity: [0, 1] }, { duration: 1, delay: D / 2, fill: 'both', pseudoElement: '::view-transition-new(root)' });
-                        // The card's picture dissolves into the hero's while it grows, so what fills the
-                        // screen and settles is already the real hero. A hero that is late fades in on arrival.
+                        root.animate([
+                            { ...box(from), offset: 0, easing: 'cubic-bezier(.16, 1, .3, 1)' },
+                            { ...box(full), offset: UP / D, easing: 'cubic-bezier(.4, 0, .6, 1)' },
+                            { ...box(full, 1.012), offset: (UP + HOLD) / D, easing: 'cubic-bezier(.87, 0, .13, 1)' },
+                            { ...box([r.left, r.top, r.width, r.height]), offset: 1 },
+                        ], { duration: D, fill: 'both', pseudoElement: '::view-transition-group(case-hero)' });
+                        // The new page goes in behind the picture once it covers the screen.
+                        root.animate({ opacity: [0, 1] }, { duration: 1, delay: UP, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+                        // The card's picture turns into the hero's during the hold, so what drops into place
+                        // is already the real hero. A hero that is late fades in on arrival.
                         ready.then(() => {
-                            const at = performance.now() - start, delay = Math.max(0, D * .1 - at);
-                            root.animate({ opacity: [0, 1] }, { duration: at < D * .3 ? D * .22 : 260, delay, easing: 'ease-in-out', fill: 'both', pseudoElement: '::view-transition-new(case-hero)' });
+                            const at = performance.now() - start, delay = Math.max(0, UP * .55 - at);
+                            root.animate({ opacity: [0, 1] }, { duration: at < UP + HOLD ? 360 : 260, delay, easing: 'ease-in-out', fill: 'both', pseudoElement: '::view-transition-new(case-hero)' });
                         });
                     }).catch(() => {});
                     vt.finished.finally(done);

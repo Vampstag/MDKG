@@ -8,6 +8,7 @@ import { getEntry } from 'astro:content';
 import path from 'node:path';
 import sharp from 'sharp';
 import BaseLayout from './BaseLayout.astro';
+import caseCss from '../styles/case-editorial.css?url';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import type { ScriptName } from '../components/SiteScripts.astro';
@@ -105,7 +106,7 @@ if (page.waitForHeroImage) bodyAttrs['data-hero-image'] = hero.image.src;
         ))}
     </Fragment>
 
-    <Fragment slot="head"><slot name="head" /></Fragment>
+    <Fragment slot="head"><link rel="stylesheet" href={caseCss}><slot name="head" /></Fragment>
 
     <div id="preloader">
         <div class="top-corners">
@@ -129,7 +130,7 @@ if (page.waitForHeroImage) bodyAttrs['data-hero-image'] = hero.image.src;
         ))}
     </nav>
 
-    <main class="body-wrapper">
+    <main class="body-wrapper cs-ed">
         <div id="navbar-container"><Navbar /></div>
 
         <!-- Shared .ed-hero component (src/styles/style.css, region 49). Metadata fills row by row. -->

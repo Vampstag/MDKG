@@ -14,7 +14,9 @@ document.addEventListener("DOMContentLoaded", (event) => {
         // which is why reduced motion sets the end state instead of skipping the tween.
         const heroRevealed = { opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' };
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!document.querySelector('.home-hero-headline-wrapper.page-portfolio')) {
+            // The page head (components/PageHead.astro) brings itself in.
+        } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             gsap.set('.home-hero-headline-wrapper.page-portfolio', heroRevealed);
         } else {
             gsap.fromTo('.home-hero-headline-wrapper.page-portfolio',

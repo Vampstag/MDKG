@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 ---
@@ -104,6 +105,10 @@ import Footer from '../../components/Footer.astro';
             .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background: #1a1a1a; }
             .progress-fill { height: 100%; width: 0%; background: #ffffff; transition: width 0.2s ease; }
             @media (max-width: 767px) { #counter { font-size: 20vw; } .corner-text { font-size: 9px; } .top-corners, .bottom-corners { width: calc(100% - 40px); left: 20px; right: 20px; } .top-corners { top: 20px; } .bottom-corners { bottom: 25px; } }
+            .journal-jack { margin: 0; }
+            .journal-jack figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+            .journal-jack img { width: 44px; height: 55px; object-fit: cover; border-radius: 0; }
+            #jack-quote { font-style: italic; font-weight: 300; min-height: 1.35em; }
         </style>
     </Fragment>
 
@@ -206,22 +211,16 @@ import Footer from '../../components/Footer.astro';
         <div id="navbar-container"><Navbar /></div>
 
         <!-- Hero Section -->
-        <section id="top" class="portfolio-hero-section section-margin">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="home-hero-wrapper">
-                        <div class="home-hero-headline-wrapper page-portfolio journal-hero-anim" style="opacity: 0; transform: translateY(30px);">
-                            <h1 class="home-hero-headline-text-2">Journal</h1>
-                            <p id="jack-quote" style="font-family: var(--font-primary); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 300; font-style: italic; color: #333; letter-spacing: -0.02em; line-height: 1.3; max-width: 650px; margin: 0 auto; min-height: 3.2rem;">"Not all treasure is silver and gold, mate."</p>
-                            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; margin-top: 32px;">
-                                <img src="/assets/images/journal/jack-sparrow.avif" alt="Jack Sparrow" style="width: clamp(80px, 20vw, 120px); height: clamp(100px, 25vw, 150px); border-radius: 0; object-fit: cover; box-shadow: none; border: 1px solid rgba(0,0,0,0.04);">
-                                <span style="font-family: var(--font-primary); font-size: 0.75rem; font-weight: 600; color: #999; letter-spacing: 0.2em; text-transform: uppercase;">Jack Sparrow</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <PageHead id="top" title="Journal" meta={['(02) Notes', 'Work, process & the in-between', 'Bandung, ID']}>
+            <p class="ph-small ph-aside">Field notes</p>
+            <figure class="journal-jack">
+                <p id="jack-quote" class="ph-sub journal-hero-anim">"Not all treasure is silver and gold, mate."</p>
+                <figcaption class="ph-small">
+                    <img src="/assets/images/journal/jack-sparrow.avif" alt="Jack Sparrow" width="44" height="55">
+                    <span>Jack Sparrow</span>
+                </figcaption>
+            </figure>
+        </PageHead>
 
         <!-- Masonry Grid Section -->
         <section class="section-margin">
@@ -278,23 +277,30 @@ import Footer from '../../components/Footer.astro';
                 onStart: startTyping
             });
 
-            // Stagger animate masonry items
-            gsap.to('.journal-anim-item', {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                stagger: 0.1,
-                ease: "power2.out",
-                delay: 0.2
-            });
+            pageReady = true;
+            revealCards();
         });
+
+        // The cards arrive from data/journal.json, which can land before or after preloaderDone.
+        // Reveal whatever is in the grid once the page is ready, and again whenever cards are added.
+        let pageReady = false;
+        function revealCards() {
+            if (!pageReady) return;
+            const items = [...document.querySelectorAll('.journal-anim-item:not(.is-in)')];
+            if (!items.length) return;
+            items.forEach(el => el.classList.add('is-in'));
+            if (typeof gsap === 'undefined') { items.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; }); return; }
+            gsap.to(items, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power2.out", delay: 0.2 });
+        }
+        const journalGrid = document.getElementById('journal-grid');
+        if (journalGrid) new MutationObserver(revealCards).observe(journalGrid, { childList: true });
 
         // Fallback if preloader event fails to fire
         setTimeout(() => {
-            if(document.querySelector('.journal-hero-anim').style.opacity == 0) {
+            pageReady = true;
+            revealCards();
+            if(document.querySelector('.journal-hero-anim').style.opacity == 0 && typeof gsap !== 'undefined') {
                 gsap.to('.journal-hero-anim', { opacity: 1, y: 0, duration: 1 });
-                gsap.to('.journal-anim-item', { opacity: 1, y: 0, stagger: 0.1, duration: 1 });
-                startTyping();
             }
         }, 1500);
     </script>

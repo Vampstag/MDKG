@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
 import { getPortfolioCards } from '../../lib/caseStudies';
 
 // Grid cards, read by src/scripts/portfolio.js. "<" is escaped so no value can end the <script>.
-const projectsJson = JSON.stringify(await getPortfolioCards()).replace(/</g, '\\u003c');
+const cards = await getPortfolioCards();
+const projectsJson = JSON.stringify(cards).replace(/</g, '\\u003c');
 ---
 <BaseLayout
     bodyAttrs={{"class":"body-2"}}
@@ -284,18 +286,10 @@ const projectsJson = JSON.stringify(await getPortfolioCards()).replace(/</g, '\\
             <main class="body-wrapper">
                 <!-- navbar will be injected here via fetch -->
                 <div id="navbar-container"><Navbar /></div>
-                <section id="top" class="portfolio-hero-section">
-                    <div class="w-layout-blockcontainer global-wrapper w-container">
-                        <div class="global-padding">
-                            <div class="home-hero-wrapper">
-                                <div style="opacity:0" class="home-hero-headline-wrapper page-portfolio">
-                                    <h1 class="home-hero-headline-text-2">Portfolio</h1>
-                                    <div class="subtitle">Building digital experiences rooted in human insight and bold creative work.</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <PageHead id="top" title="Portfolio" meta={['(01) Index', `${cards.length} case studies`, 'Video, motion & web', `${Math.min(...cards.map((c) => Number(c.year)))} — ${Math.max(...cards.map((c) => Number(c.year)))}`]}>
+                    <p class="ph-small ph-aside">Selected work</p>
+                    <p class="ph-sub">Building digital experiences rooted in human insight and bold creative work.</p>
+                </PageHead>
                 <section id="portfolio-selection" class="portfolio-selection section-margin">
                     <div class="w-layout-blockcontainer global-wrapper w-container">
                         <div class="global-padding">

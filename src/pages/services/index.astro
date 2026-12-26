@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
 ---
 <BaseLayout
     bodyAttrs={{"class":"body-2"}}
@@ -232,16 +233,10 @@ import Footer from '../../components/Footer.astro';
         <div id="navbar-container"><Navbar /></div>
 
         <!-- 1. HERO SECTION -->
-        <section id="top" class="portfolio-hero-section section-margin">
-            <div class="w-layout-blockcontainer global-wrapper w-container">
-                <div class="global-padding">
-                    <div class="home-hero-wrapper">
-                        <div class="home-hero-headline-wrapper page-portfolio">
-                            <h1 class="home-hero-headline-text-2 cs-anim-el" style="opacity: 0;">Services</h1>
-                    <p class="subtitle cs-anim-el" style="opacity: 0;">Transparent pricing for video production and visual content. Clear deliverables and direct collaboration for your brand.</p>
-                </div>
-            </div>
-        </div></div></section>
+        <PageHead id="top" title="Services" meta={['(03) Offer', 'Video, motion & visual content', 'Clear pricing, direct work']}>
+            <p class="ph-small ph-aside">Pricing & scope</p>
+            <p class="ph-sub">Transparent pricing for video production and visual content. Clear deliverables and direct collaboration for your brand.</p>
+        </PageHead>
 
         <!-- 2. THE SPECIALIST PILLARS (BENTO GRID) -->
         <section id="core-services" class="section-margin fade-in-section">
@@ -940,21 +935,6 @@ import Footer from '../../components/Footer.astro';
         });
     </script>
     <script is:inline>
-        // Script for Premium Hero Entrance Animation
-        window.addEventListener('preloaderDone', () => {
-            const initServicesHero = () => {
-                if (typeof gsap === 'undefined') {
-                    setTimeout(initServicesHero, 50);
-                    return;
-                }
-                gsap.fromTo('.cs-anim-el',
-                    { y: 30, opacity: 0, filter: 'blur(10px)', scale: 0.98 },
-                    { y: 0, opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.5, stagger: 0.2, ease: "power2.out", delay: 0.1 }
-                );
-            };
-            initServicesHero();
-        });
-
         // Script for Premium GSAP Accordion (Ensures smooth height calculation)
         window.addEventListener('preloaderDone', () => {
             const items = document.querySelectorAll('.service-accordion__item');
