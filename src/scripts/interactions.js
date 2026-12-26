@@ -1,6 +1,7 @@
 // Small interactions shared by every page. They add motion to what is already there and change no
 // layout: card-to-case-study transition, press feedback, next project preview, picture reveals,
-// the sliding menu line and the contact button. Styles are in src/styles/ux.css.
+// the sliding menu line, the contact button, the cursor, picture parallax and the hover reveal.
+// Styles are in src/styles/ux.css.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const EASE = 'cubic-bezier(.19, 1, .22, 1)';
@@ -16,6 +17,9 @@ window.mdkgMorph = (link) => {
     const picture = link.closest('.next-project-link') ? document.querySelector('.next-preview.is-visible')
         : card?.matches('.x-card') ? card
         : card?.querySelector('.portfolio-cycle-img.is-active, .work-card__image, img.paralax-image');
+    // A drifting picture (8. below) is drawn larger than its card: settle it first, so the morph
+    // starts from exactly the picture that was showing.
+    if (picture?.classList.contains('is-drift')) { picture.style.translate = '0 0'; picture.style.scale = '1'; picture.classList.remove('is-drift'); }
     const r = picture?.getBoundingClientRect();
     if (!r || r.width < 80 || r.height < 60 || r.bottom < 40 || r.top > innerHeight - 40) return false;
     try { sessionStorage.setItem('mdkg-morph', JSON.stringify([r.left, r.top, r.width, r.height])); } catch { return false; }
@@ -178,7 +182,130 @@ function contactForm() {
     });
 }
 
-const start = () => [nextPreview, pictureReveals, menuLine, contactForm].forEach((run) => {
+/* 7. Cursor: a thin stroke that inverts what is under it trails the pointer like a comet: long when
+   it moves fast, a small point when it rests. Over links and buttons a ring joins it; over a card
+   that can be opened ("View") or a clip in the hero carousel ("Drag") it gives way to a label.
+   Mouse and trackpad only; the system pointer comes back over form fields. */
+function cursor() {
+    if (still || !canHover) return;
+    const LABELS = [['.x-card', 'Drag'], ['.work-card, .blog-main-wrapper .image-wrap, .journal-card, .next-project-link', 'View']];
+    const el = document.createElement('div');
+    el.className = 'mdkg-cursor';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span></span>';
+    const trail = document.createElement('canvas');
+    trail.className = 'mdkg-trail';
+    trail.setAttribute('aria-hidden', 'true');
+    document.body.append(trail, el);
+    document.documentElement.classList.add('has-cursor');
+    const text = el.firstChild, pen = trail.getContext('2d');
+    const fit = () => {
+        const d = Math.min(devicePixelRatio || 1, 2);
+        trail.width = innerWidth * d; trail.height = innerHeight * d;
+        pen.setTransform(d, 0, 0, d, 0, 0);
+    };
+    fit(); addEventListener('resize', fit);
+
+    // The stroke is the pointer's last few positions; its head chases the pointer a little, so a
+    // flick draws out a long tail and stopping pulls it back into a point.
+    const N = 14, pts = [];
+    let x = -100, y = -100, hx = x, hy = y, running = false, idle = 0, hidden = false;
+    const draw = () => {
+        hx += (x - hx) * .45; hy += (y - hy) * .45;
+        el.style.translate = `${hx}px ${hy}px`;
+        pts.unshift([hx, hy]); pts.length = Math.min(pts.length, N);
+        pen.clearRect(0, 0, innerWidth, innerHeight);
+        if (!hidden) {
+            pen.lineCap = 'round'; pen.strokeStyle = '#fff';
+            for (let i = pts.length - 1; i > 0; i--) {
+                pen.lineWidth = 3.6 * (1 - i / N) ** 1.3;
+                pen.beginPath(); pen.moveTo(pts[i][0], pts[i][1]); pen.lineTo(pts[i - 1][0], pts[i - 1][1]); pen.stroke();
+            }
+            pen.fillStyle = '#fff'; pen.beginPath(); pen.arc(hx, hy, 1.8, 0, 7); pen.fill();
+        }
+        const settled = Math.abs(x - hx) + Math.abs(y - hy) < .2 && pts.every(([a, b]) => Math.abs(a - hx) + Math.abs(b - hy) < .2);
+        idle = settled ? idle + 1 : 0;
+        running = idle < 3;
+        if (running) requestAnimationFrame(draw);
+    };
+    const wake = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
+    addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        x = e.clientX; y = e.clientY;
+        // A jump (first move, or coming back into the window) starts a fresh stroke, not a streak across the page.
+        if (hx < -50 || Math.hypot(x - hx, y - hy) > 400) { hx = x; hy = y; pts.length = 0; }
+        el.classList.remove('is-out'); trail.classList.remove('is-out');
+        wake();
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { el.classList.add('is-out'); trail.classList.add('is-out'); });
+    document.addEventListener('pointerover', (e) => {
+        const t = e.target;
+        const label = LABELS.find(([sel]) => t.closest?.(sel))?.[1];
+        el.classList.toggle('is-label', !!label);
+        if (label) text.textContent = label;
+        el.classList.toggle('is-link', !label && !!t.closest?.('a, button, [role="button"], label, select, summary'));
+        const off = !!t.closest?.('input, textarea, iframe');
+        el.classList.toggle('is-off', off);
+        hidden = !!label || off;
+        wake();
+    });
+    addEventListener('pointerdown', () => el.classList.add('is-down'));
+    addEventListener('pointerup', () => el.classList.remove('is-down'));
+}
+
+/* 8. Pictures in cards drift a little slower than the page, so they read as a layer behind it.
+   The picture is drawn a touch larger and moved with the translate property, which composes with
+   the hover zoom (transform) instead of fighting it. Cards rendered later (portfolio filters, the
+   journal list) are picked up as they appear. */
+function parallax() {
+    if (still) return;
+    const SEL = '.work-card__image-wrapper > img, .work-card__image-wrapper > picture > img, .work-card__image-wrapper > video, '
+        + '.blog-main-wrapper .image-wrap img, .journal-card__image-wrapper img';
+    const live = new Set(), seen = new WeakSet();
+    let ticking = false;
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+        tick();
+    });
+    const draw = () => {
+        ticking = false;
+        const H = innerHeight;
+        live.forEach((img) => {
+            const r = img.parentElement.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, (H - r.top) / (H + r.height)));
+            img.style.translate = `0 ${((p - .5) * -r.height * .08).toFixed(1)}px`;
+        });
+    };
+    const tick = () => { if (!ticking && live.size) { ticking = true; requestAnimationFrame(draw); } };
+    const scan = () => document.querySelectorAll(SEL).forEach((img) => {
+        if (seen.has(img)) return;
+        seen.add(img);
+        img.classList.add('is-drift');
+        io.observe(img);
+    });
+    scan();
+    let later;
+    new MutationObserver(() => { clearTimeout(later); later = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
+    addEventListener('scroll', tick, { passive: true });
+    window.lenis?.on?.('scroll', tick);
+}
+
+/* 9. Hovering a project or a journal entry: the picture eases in closer and the title rolls up to
+   a fresh copy of itself. The title is split the first time it is hovered, so cards rendered
+   later get it too. */
+function hoverReveal() {
+    if (still || !canHover) return;
+    const CARDS = '.work-card, .blog-main-wrapper, .journal-card';
+    const TITLES = '.work-card__title, .portfolio-title-link, .journal-card__title';
+    document.addEventListener('pointerover', (e) => {
+        const title = e.target.closest?.(CARDS)?.querySelector(TITLES);
+        if (!title || title.querySelector('.roll')) return;
+        const html = title.innerHTML.trim();
+        title.innerHTML = `<span class="roll"><span>${html}</span><span aria-hidden="true">${html}</span></span>`;
+    });
+}
+
+const start = () => [nextPreview, pictureReveals, menuLine, contactForm, cursor, parallax, hoverReveal].forEach((run) => {
     try { run(); } catch (err) { console.error(err); }
 });
 if (document.readyState === 'complete') start(); else addEventListener('load', start);

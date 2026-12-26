@@ -40,9 +40,10 @@ main:focus { outline: none; }
 ::view-transition-group(case-hero) { animation: none; overflow: clip; }
 ::view-transition-old(case-hero), ::view-transition-new(case-hero) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
 ::view-transition-old(case-hero) { animation: none; }
-::view-transition-new(case-hero) { animation: morph-show .35s .45s ease both; }
+/* Both start hidden; BaseLayout.astro reveals them in time with the move. */
+::view-transition-new(case-hero) { animation: none; opacity: 0; }
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: morph-show 1ms .6s both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: none; opacity: 0; mix-blend-mode: normal; }
 @keyframes morph-show { from { opacity: 0; } }
 
 /* Menu line */
@@ -56,3 +57,32 @@ main:focus { outline: none; }
 /* The press effect replaces the browser's grey tap flash. */
 .x-card, .work-card, .blog-main-wrapper a, .next-project-link, .btn-submit, .premium-soft-cta-btn, .back-to-top,
 .button-normal-black-wrapper-2, .button-normal-white-wrapper-2 { -webkit-tap-highlight-color: transparent; }
+
+/* Cursor (interactions.js 7). The stroke is drawn white on .mdkg-trail and inverts what is under it. .mdkg-cursor is one 88px
+   circle: hidden at rest, scaled to a ring over links, full size with a label over what can be
+   opened or dragged. The ring inverts what is under it, so it shows on paper and pictures alike. */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor :is(input, textarea, select, iframe) { cursor: auto !important; }
+.mdkg-trail { position: fixed; inset: 0; mix-blend-mode: difference; width: 100vw; height: 100vh; z-index: 100001; pointer-events: none; transition: opacity .3s; }
+.mdkg-cursor { position: fixed; left: -44px; top: -44px; z-index: 100002; width: 88px; height: 88px; border-radius: 50%; pointer-events: none;
+    display: grid; place-items: center; background: transparent; box-shadow: inset 0 0 0 2.5px #fff; mix-blend-mode: difference; scale: 0;
+    transition: scale .6s cubic-bezier(.19, 1, .22, 1), background-color .3s, box-shadow .3s, opacity .3s; will-change: translate; }
+.mdkg-cursor span { font: 500 13px/1 Inter, sans-serif; letter-spacing: -.01em; color: #f4f3ef; opacity: 0; transition: opacity .25s; }
+.mdkg-cursor.is-link { scale: .42; }
+.mdkg-cursor.is-label { scale: 1; background: #111110; box-shadow: none; mix-blend-mode: normal; }
+.mdkg-cursor.is-label span { opacity: 1; transition-delay: .1s; }
+.mdkg-cursor.is-link.is-down { scale: .34; }
+.mdkg-cursor.is-label.is-down { scale: .9; }
+.mdkg-cursor.is-out, .mdkg-cursor.is-off, .mdkg-trail.is-out { opacity: 0; }
+
+/* Parallax (interactions.js 8): drawn a touch larger so the drift never shows an edge. */
+img.is-drift, video.is-drift { scale: 1.1; will-change: translate; }
+
+/* Hover reveal (interactions.js 9): a slow push in on the picture and a title that rolls up. */
+.work-card:hover .work-card__image, .work-card:hover .work-card__video, .journal-card:hover .journal-card__image { transform: scale(1.05); }
+.journal-card__image { transition: transform 1.2s cubic-bezier(.19, 1, .22, 1); }
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; }
+.roll > span { grid-area: 1 / 1; transition: translate .7s cubic-bezier(.19, 1, .22, 1); }
+.roll > span + span { translate: 0 105%; }
+:is(.work-card, .blog-main-wrapper, .journal-card):hover .roll > span:first-child { translate: 0 -105%; }
+:is(.work-card, .blog-main-wrapper, .journal-card):hover .roll > span + span { translate: 0 0; }

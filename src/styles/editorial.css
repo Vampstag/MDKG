@@ -1,0 +1,50 @@
+/* Site-wide editorial layout, loaded last of the site CSS.
+   Layout only: the type keeps its own sizes, weights and case.
+   - Full width: content runs edge to edge inside one gutter, the same gutter the menu and the
+     homepage hero use, instead of sitting in a 1240px box in the middle.
+   - One paper tone, the hero's off-white, on every page.
+   - Section heads sit on a full-width hairline; cards lose their boxes, so a project is its
+     picture with a line of text under it.
+   Some rules use !important because pages restate these classes in their own inline <style>
+   blocks, which load after the site CSS. */
+
+:root {
+    --gutter: clamp(16px, 2.5vw, 40px);
+    --paper: #f4f3ef;
+    --ink: #111110;
+    --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+/* ---- Paper everywhere: the page, and the sections and cards that painted their own white */
+html body { background-color: var(--paper) !important; }
+#content-reveal, .footer-2, #essence, #impact, .data-validation-section, .next-project-section { background-color: var(--paper) !important; }
+
+/* ---- Full width */
+html body .global-wrapper { max-width: none; }
+html body .global-padding { padding-left: var(--gutter); padding-right: var(--gutter); }
+html body .navbar, html body .navbar.scrolled { padding-left: var(--gutter); padding-right: var(--gutter); }
+html body .navbar.scrolled { background-color: var(--paper); border-bottom-color: var(--rule); }
+.navbar .global-padding { padding: 0 !important; }
+
+/* ---- Section heads sit on a hairline that runs the full width */
+.section-headline-margin, .headline-with-cta { border-top: 1px solid var(--rule); padding-top: 20px; align-items: flex-end !important; }
+.marquee-heading { text-align: left !important; }
+
+/* ---- Buttons read as underlined links, not boxes */
+.button-normal-white-wrapper-2 { border: 0 !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important;
+    padding: 0 0 4px !important; background: none !important; }
+.button-normal-black-wrapper-2 { border-radius: 0 !important; }
+
+/* ---- Cards lose their boxes: the picture, then a line of text under it */
+.work-card, .journal-card, .blog-main-wrapper, .blog-main-wrapper .margin-15px.right { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.work-card__info { background: none !important; border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.blog-main-wrapper .margin-15px.right { padding-left: 0 !important; padding-right: 0 !important; }
+.work-card__image-wrapper, .work-card__image, .journal-card img { border-radius: 0 !important; }
+.pricing-tier, .why-item { background: none !important; border-color: var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; }
+.faq__item { border-color: var(--rule) !important; }
+.input, .w-input, .w-select { background-color: transparent !important; border-color: var(--rule) !important; border-radius: 0 !important; }
+
+/* ---- Portfolio: three across on wide screens now that the grid runs the full width */
+@media (min-width: 1200px) {
+    #portfolio-grid:not(.is-list) { grid-template-columns: repeat(3, 1fr); gap: 72px 24px; }
+}

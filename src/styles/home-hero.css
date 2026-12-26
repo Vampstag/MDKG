@@ -11,24 +11,65 @@ body.x { --soft: #555; }
 .x-hero :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 /* ---- Hero */
+.x-hero { --ink: #111110; --soft: #77756f; --paper: #f4f3ef; }
 .x-fly .x-hero { height: 300vh; }
-.x-pin { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
-    background: #fff linear-gradient(rgb(0 0 0 / .03) 1px, transparent 1px) 0 0 / 60px 60px; background-image: linear-gradient(rgb(0 0 0 / .03) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / .03) 1px, transparent 1px); }
+.x-pin { --top: clamp(96px, 12vh, 128px); --size: min(8.2vw, 18vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--paper); color: var(--ink); }
 .x-fly .x-pin { position: sticky; top: 0; }
-.x h1.x-title { position: absolute; inset: clamp(88px, 13vh, 140px) 0 auto; text-align: center; font-size: min(12.6vw, 21vh); font-weight: 800; letter-spacing: -.045em; line-height: .9; user-select: none; -webkit-user-select: none; }
-/* webflow.css has its own .line: a 2px grey bar at full width. Undo it here, or each title line draws a rule across the page. */
-.x-title .line { display: inline-block; width: auto; height: auto; background: none; font: inherit; letter-spacing: inherit; color: inherit; }
-.x h1.x-title.is3d { color: transparent; }
-.x-gl { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
-.x-spark { position: absolute; width: clamp(26px, 3.4vw, 58px); aspect-ratio: 1; left: 17%; top: 27vh; }
-.x-spark + .x-spark { left: auto; right: 16%; top: 21vh; }
+/* Paper grain: fine, sharp and grey, laid on with soft-light so it textures the paper and the clips
+   without dimming them. A still tile, drawn once: it costs nothing per frame. */
+.x-pin::before { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: .5; mix-blend-mode: soft-light; background-size: 160px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-.6'/><feFuncG type='linear' slope='2.2' intercept='-.6'/><feFuncB type='linear' slope='2.2' intercept='-.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* The title: two words in capitals, held apart at the edges, above the arc. Inter is variable, so
+   the weight moves smoothly on the wght axis while the arc is flung (see home-hero.js). */
+.x-head { position: absolute; z-index: 1; inset: var(--top) var(--gutter, 5%) auto; pointer-events: none; }
+.x h1.x-title { display: flex; justify-content: space-between; align-items: flex-start; font: 500 var(--size)/.88 Inter, sans-serif; font-variation-settings: 'wght' var(--w, 500); letter-spacing: -.055em; text-transform: uppercase; color: var(--ink); user-select: none; -webkit-user-select: none; }
+/* Each word rises out of its own mask. */
+.x-word { display: block; line-height: inherit; overflow: clip; padding: .04em .04em .06em; margin: -.04em -.04em -.06em; }
+.x-word > span { display: block; font: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; }
+.x-fly .x-word > span { transform: translateY(110%); }
+.x-fly .x-in .x-word > span { transform: none; transition: transform 1.25s cubic-bezier(.19, 1, .22, 1) .1s; }
+.x-fly .x-in .x-word + .x-word > span { transition-delay: .18s; }
+/* Small capitals for everything around the title, as on a label. */
+.x-ink { position: absolute; z-index: 1; pointer-events: none; visibility: hidden; } /* home-ink.js */
+.x-notes { position: absolute; z-index: 2; inset: calc(var(--top) + var(--size) * .88 + 22px) var(--gutter, 5%) auto; display: flex; justify-content: space-between; pointer-events: none; }
+.x .x-notes p, .x-caption { font: 500 12px/1.45 Inter, sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.x .x-notes p { color: var(--soft); }
+.x-fly .x-notes { opacity: 0; transition: opacity .8s ease .7s; }
+.x-fly .x-in .x-notes { opacity: 1; }
+
+/* The bottom edge of the screen dissolves, on the whole homepage: what scrolls up comes out of a
+   blur and sharpens as it rises. Six blurs, each twice as strong as the last, each masked to a band
+   that overlaps its neighbours, so the blur grows with no visible step. In the hero an eased fade
+   into the paper (--fade) is laid over it too. Fixed and low, so it never reaches the content
+   being read, and it fades out at the very end of the page so the footer stays sharp. */
+.x-veil { position: fixed; inset: auto 0 0; z-index: 850; height: clamp(88px, 14vh, 150px); pointer-events: none; transition: opacity .4s; }
+.x-veil i, .x-veil::after { position: absolute; inset: 0; }
+.x-veil i { --a: calc(var(--k) * 12.5%); backdrop-filter: blur(var(--b));
+    mask: linear-gradient(transparent var(--a), #000 calc(var(--a) + 12.5%), #000 calc(var(--a) + 25%), transparent calc(var(--a) + 37.5%));
+    -webkit-mask: linear-gradient(transparent var(--a), #000 calc(var(--a) + 12.5%), #000 calc(var(--a) + 25%), transparent calc(var(--a) + 37.5%)); }
+.x-veil i:nth-child(1) { --k: 0; --b: .5px; }
+.x-veil i:nth-child(2) { --k: 1; --b: 1px; }
+.x-veil i:nth-child(3) { --k: 2; --b: 2px; }
+.x-veil i:nth-child(4) { --k: 3; --b: 4px; }
+.x-veil i:nth-child(5) { --k: 4; --b: 8px; }
+.x-veil i:nth-child(6) { --k: 5; --b: 16px; mask: linear-gradient(transparent 62.5%, #000 75%); -webkit-mask: linear-gradient(transparent 62.5%, #000 75%); }
+.x-veil::after { content: ''; opacity: var(--fade, 0); --p: #f4f3ef;
+    background: linear-gradient(color-mix(in srgb, var(--p) 0%, transparent) 10%, color-mix(in srgb, var(--p) 6%, transparent) 30%,
+        color-mix(in srgb, var(--p) 18%, transparent) 48%, color-mix(in srgb, var(--p) 38%, transparent) 64%,
+        color-mix(in srgb, var(--p) 62%, transparent) 79%, color-mix(in srgb, var(--p) 82%, transparent) 91%, color-mix(in srgb, var(--p) 92%, transparent)); }
+.x-veil.x-end { opacity: 0; }
 .x-arc { position: absolute; inset: 0; z-index: 2; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .x-arc:active { cursor: grabbing; }
-.x-card { position: absolute; left: 0; top: 0; overflow: hidden; background: #ddd; will-change: transform; -webkit-user-drag: none; }
+.x-card { position: absolute; left: 0; top: 0; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); will-change: transform; -webkit-user-drag: none; }
 .x-card > * { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.x-caption { position: absolute; z-index: 4; inset: auto 0 56px; text-align: center; pointer-events: none; font-size: 15px; line-height: 1.4; }
-.x-caption b { display: block; font-weight: 600; }
+.x-hero { position: relative; }
+/* Outside the pinned frame, and fixed while the hero is pinned, so it sits above the veil. */
+.x-caption { position: absolute; z-index: 860; inset: auto 0 48px; text-align: center; pointer-events: none; color: var(--ink); }
+.x-caption b { display: block; font-weight: 500; }
+.x-count { display: block; margin-bottom: 4px; font-style: normal; color: var(--soft); font-variant-numeric: tabular-nums; }
 .x-caption span { color: var(--soft); font-size: inherit; }
+.x-fly .x-caption { position: fixed; }
 .x-reel { position: absolute; inset: 0; z-index: 5; background: #000; visibility: hidden; pointer-events: none; }
 .x-reel.open { pointer-events: auto; }
 .x-reel video { width: 100%; height: 100%; object-fit: cover; }
@@ -40,8 +81,9 @@ body.x { --soft: #555; }
 
 @media (max-width: 767px) {
     .x-fly .x-hero { height: 240vh; }
-    .x h1.x-title { font-size: min(20vw, 17vh); inset-block-start: clamp(96px, 14.5vh, 130px); }
-    .x-spark { left: 7%; top: 84px; }
-    .x-spark + .x-spark { right: 7%; top: 146px; }
+    .x-pin { --top: clamp(92px, 13vh, 120px); --size: 15.5vw; }
+    .x h1.x-title { flex-direction: column; }
+    .x-title .x-word + .x-word { align-self: flex-end; margin-top: .1em; }
+    .x-notes { display: none; }
     .x-caption { bottom: 84px; } /* above the floating widget */
 }

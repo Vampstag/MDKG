@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-// The hero (3D title, arc of clips, opening into the showreel) lives in styles/home-hero.css and
-// scripts/home-hero.js, home-arc.js and home-title.js.
+// The hero (title, arc of clips, opening into the showreel) lives in styles/home-hero.css and
+// scripts/home-hero.js and home-arc.js.
 import { getCollection } from 'astro:content';
 import { caseStudyPath } from '../lib/caseStudies';
 import heroCss from '../styles/home-hero.css?url';
@@ -357,8 +357,10 @@ const cards = [
                 <div id="navbar-container"><Navbar /></div>
                 <section class="x-hero" id="top">
             <div class="x-pin">
-                <h1 class="x-title" aria-label="Digital Creative"><span class="line">Digital</span><br><span class="line">Creative</span></h1>
-                <i class="x-spark"></i><i class="x-spark"></i>
+                <div class="x-head">
+                    <h1 class="x-title" aria-label="Digital Creative"><span class="x-word" aria-hidden="true"><span>Digital</span></span><span class="x-word" aria-hidden="true"><span>Creative</span></span></h1>
+                </div>
+                <div class="x-notes"><p>Short-form video, motion &amp; web</p><p>Bandung, Indonesia</p></div>
                 <div class="x-arc" role="group" aria-label="Selected clips. Drag, or use the arrow keys.">
                     {cards.map((c) => (
                         <a class="x-card" href={link(c.id)} data-name={c.name} data-role={c.role} aria-label={c.name} draggable="false">
@@ -368,13 +370,12 @@ const cards = [
                         </a>
                     ))}
                 </div>
-                <canvas class="x-gl" aria-hidden="true"></canvas>
-                <p class="x-caption"><b></b><span></span></p>
                 <div class="x-reel">
                     <video muted loop playsinline preload="none" poster={A + 'reel.jpg'} data-src={A + 'reel.mp4'}></video>
                     <button class="x-watch" type="button" data-full="/assets/videos/project/torch/showreel_torchxgundam.webm">Watch Showreel</button>
                 </div>
             </div>
+            <p class="x-caption"><i class="x-count"></i><b></b><span></span></p>
         </section>
                 <!-- [NEW] Content Reveal Wrapper: rises over the pinned hero as one block while
                      scrolling, instead of scrolling away flat. See #content-reveal in style.css
@@ -804,6 +805,9 @@ const cards = [
                 });
             </script>
     </main>
+    <!-- The bottom edge of the screen: what scrolls up into view comes out of a blur. -->
+    <div class="x-veil" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
     <script>
         import '../scripts/home-hero.js';
     </script>
