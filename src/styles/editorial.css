@@ -65,3 +65,40 @@ html body .navbar.scrolled { background-color: var(--paper); border-bottom-color
 .premium-soft-cta-btn:hover svg { color: #fff; stroke: currentColor; }
 /* Photographs stand bare, without a white mat. */
 .photo-card { background: none !important; padding: 0 !important; border: 0 !important; }
+
+/* ---- Essence quotes are <blockquote>s: Webflow's default blockquote rule gave them a grey
+   left rule and 20px side padding, which showed as a stray vertical line beside the centred
+   quote and pushed its lines off centre (and into an extra wrap on phones). */
+#essence-quote { border-left: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* ---- Phones */
+@media (max-width: 767px) {
+    /* Masthead: the 40px wordmark was bigger on a phone than on desktop and the bar ate ~100px. */
+    .navbar .text-block-4 { font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+    .navbar, .navbar.scrolled { padding: 14px 16px; }
+
+    /* Portfolio cards: picture, title and year, one quiet line of disciplines, the client note. */
+    #portfolio-grid:not(.is-list) { gap: 56px; }
+    .blog-main-wrapper .margin-15px.right { padding-top: 16px !important; padding-bottom: 0 !important; gap: 6px; }
+    .blog-main-wrapper .margin-15px.right .text-block-3 { font-size: 1.35rem; }
+    .blog-main-wrapper .margin-15px.right .portfolio-card-year { font-size: .9rem; font-weight: 500; }
+    .portfolio-card-head { align-items: baseline; gap: 16px; }
+    .portfolio-card-badges { gap: 0; }
+    .portfolio-card-category-badge {
+        border: 0; padding: 0; font-size: .8rem; font-weight: 400; text-transform: none; letter-spacing: 0;
+        color: color-mix(in srgb, var(--ink, #111) 55%, transparent);
+    }
+    .portfolio-card-category-badge + .portfolio-card-category-badge::before { content: "·"; margin: 0 6px; }
+    .client-accordion-trigger { margin-top: 10px; padding-top: 12px; font-family: var(--font-primary); font-size: .75rem; letter-spacing: .04em; }
+
+    /* List view: thumbnail, then title and disciplines, year on the right, all on one rhythm. */
+    #portfolio-grid.is-list .blog-main-wrapper { padding: 14px 0; align-items: center; }
+    #portfolio-grid.is-list .blog-main-wrapper > .image-wrap { width: 76px !important; flex: 0 0 76px !important; margin: 0 !important; }
+    #portfolio-grid.is-list .blog-main-wrapper .margin-15px.right {
+        padding: 0 0 0 14px !important; row-gap: 4px; column-gap: 12px; align-items: baseline;
+    }
+    #portfolio-grid.is-list .portfolio-title-link { font-size: 1.05rem !important; line-height: 1.25; }
+    #portfolio-grid.is-list .portfolio-card-year { font-size: .8rem !important; }
+    #portfolio-grid.is-list .portfolio-card-badges { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+    #portfolio-grid.is-list .portfolio-card-category-badge { font-size: .75rem; }
+}
